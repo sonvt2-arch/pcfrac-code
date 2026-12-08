@@ -17,3 +17,4 @@ Chuỗi cạn chặng mà chưa qua đỉnh / chưa "fracture peak confirmed" th
 
 ## Theo dõi
 - 08/12: ghi trước; kích hoạt run.
+- 08/12 18:35: kích hoạt run 48131992657 (chay-noi-11D.yml, ds=.github/chay-noi-vong11-I.json), 3 ca chặng 1.
