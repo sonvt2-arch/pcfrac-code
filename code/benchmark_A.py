@@ -1092,8 +1092,9 @@ if args.hspace == "cg1nmax_xtip":
         _ip0t = _ip0t()
     _psi0t = fem.Expression(psi_pos(u), _ip0t)
     _tipown = np.nonzero(_tipn[:_nown])[0]
+    _ntip = int(comm.allreduce(len(_tipown)))   # tap the: moi nhan phai goi
     if comm.rank == 0:
-        print(f"  XTIP: {int(comm.allreduce(len(_tipown)))} nut trong 2h quanh (0.5, 0.5) dung "
+        print(f"  XTIP: {_ntip} nut trong 2h quanh (0.5, 0.5) dung "
               f"TB psi+ tam phan tu", flush=True)
 
 

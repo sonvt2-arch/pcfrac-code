@@ -56,9 +56,13 @@ jobs:
             cd - >/dev/null
           done
           for np_ in 1 2; do
-            T=HG_xtip_khoi_n$np_; mpirun -n $np_ python3 -u benchmark_A.py ${M/--steps 40/--steps 5} --hspace cg1nmax_xtip --out $T > $D/A_$T.log 2>&1
+            T=HG_xtip_khoi_n$np_; timeout 30m mpirun -n $np_ python3 -u benchmark_A.py ${M/--steps 40/--steps 5} --hspace cg1nmax_xtip --out $T > $D/A_$T.log 2>&1
             echo "--- $T EXIT=$?" | tee -a $D/ket-luan.txt; cp -f loaddisp_$T.txt $D/; grep -h "KHONG GIAN H\|XTIP\|H-INVARIANT" $D/A_$T.log | tee -a $D/ket-luan.txt; tail -3 $D/loaddisp_$T.txt | tee -a $D/ket-luan.txt
           done
+          git show 0af537165f:code/benchmark_A.py > benchmark_A_0af5371.py
+          T=HG_xtip_khoi_n1_0af5371; mpirun -n 1 python3 -u benchmark_A_0af5371.py ${M/--steps 40/--steps 5} --hspace cg1nmax_xtip --out $T > $D/A_$T.log 2>&1
+          echo "--- $T EXIT=$?" | tee -a $D/ket-luan.txt; cp -f loaddisp_$T.txt $D/
+          cmp -s $D/loaddisp_HG_xtip_khoi_n1.txt $D/loaddisp_HG_xtip_khoi_n1_0af5371.txt && diff <(grep H-INVARIANT $D/A_HG_xtip_khoi_n1.log) <(grep H-INVARIANT $D/A_HG_xtip_khoi_n1_0af5371.log) >/dev/null && echo "xtip n1 0af5371 (ban ca chinh) vs sua: TRUNG TUNG BYTE" | tee -a $D/ket-luan.txt || echo "xtip n1 0af5371 vs sua: KHAC" | tee -a $D/ket-luan.txt
           cmp -s $D/loaddisp_HG_xtip_khoi_n1.txt $D/loaddisp_HG_xtip_khoi_n2.txt && echo "xtip n1 vs n2: TRUNG TUNG BYTE" | tee -a $D/ket-luan.txt || echo "xtip n1 vs n2: KHAC (xem so)" | tee -a $D/ket-luan.txt
       - name: Commit
         if: always()
