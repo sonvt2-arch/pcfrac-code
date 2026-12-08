@@ -677,8 +677,8 @@ model=AT2  ell=0.01 mm  nx=800  h=0.0013 mm  h/ell=0.12
 [0]PETSC ERROR: to get more information on the crash.
 Abort(59) on node 0 (rank 0 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 59) - process 0
 === EXIT=124 2026-11-25T13:01:11Z
-=== CHANG 1 2026-11-25T14:05:58Z --resume (GitHub Actions)
-=== MAY: 4 nhan;  Intel(R) Xeon(R) 6975P-C
+=== CHANG 1 2026-12-08T06:31:16Z --resume (GitHub Actions)
+=== MAY: 4 nhan;  AMD EPYC 7763 64-Core Processor
 [warn] nx = 800 (nguoi dung dat, vuot tran cu 400); so nut = 641601 -- theo doi RAM
   w_c = 2Gc/ft = 1.54286 mm ; elastic limit = 1.667e-05 mm (92571x smaller)
   ramp: 100 fine steps to 1.000e-03 (step 1.00e-05), then 700 steps to 8.000e-03 (step 1.00e-05)
@@ -693,170 +693,26 @@ model=AT2  ell=0.01 mm  nx=800  h=0.0013 mm  h/ell=0.12
   NOTCH DOFS (nhan 0, cuc bo) = 0   --notch geom
   DMAXIT: tran vong bo giai hu hong = 200 (mac dinh 40)
   damage threshold H_crit = 1.3500e+02 ; ft^2/(2E) = 2.9167e-05
-  RESUME: thu tu bac tu do khac, anh xa lai theo toa do
   RESUME: chay tiep tu buoc 482 (diem kiem buoc 481)
   step 482  u = 4.820e-03  F = 645.8063  d_tip = 0.091  a = 0.0165  H/Hc =     0.09  stagg = 13  SNES=-5
-  step 483  u = 4.830e-03  F = 646.9797  d_tip = 0.091  a = 0.0166  H/Hc =     0.09  stagg = 13
-  step 484  u = 4.840e-03  F = 648.1517  d_tip = 0.092  a = 0.0168  H/Hc =     0.09  stagg = 13  SNES=-5
+  step 483  u = 4.830e-03  F = 646.9797  d_tip = 0.091  a = 0.0166  H/Hc =     0.09  stagg = 13  SNES=-5
+  step 484  u = 4.840e-03  F = 648.1517  d_tip = 0.092  a = 0.0168  H/Hc =     0.09  stagg = 13
   step 485  u = 4.850e-03  F = 649.3223  d_tip = 0.092  a = 0.0169  H/Hc =     0.09  stagg = 13  SNES=-5
   step 486  u = 4.860e-03  F = 650.4915  d_tip = 0.093  a = 0.0171  H/Hc =     0.09  stagg = 13  SNES=-5
-  step 487  u = 4.870e-03  F = 651.6593  d_tip = 0.093  a = 0.0172  H/Hc =     0.09  stagg = 13
-  step 488  u = 4.880e-03  F = 652.8257  d_tip = 0.094  a = 0.0174  H/Hc =     0.09  stagg = 13
-  step 489  u = 4.890e-03  F = 653.9906  d_tip = 0.095  a = 0.0175  H/Hc =     0.09  stagg = 13
+  step 487  u = 4.870e-03  F = 651.6593  d_tip = 0.093  a = 0.0172  H/Hc =     0.09  stagg = 13  SNES=-5
+  step 488  u = 4.880e-03  F = 652.8257  d_tip = 0.094  a = 0.0174  H/Hc =     0.09  stagg = 13  SNES=-5
+  step 489  u = 4.890e-03  F = 653.9906  d_tip = 0.095  a = 0.0175  H/Hc =     0.09  stagg = 13  SNES=-5
   step 490  u = 4.900e-03  F = 655.1541  d_tip = 0.095  a = 0.0177  H/Hc =     0.09  stagg = 14  SNES=-5
   step 491  u = 4.910e-03  F = 656.3160  d_tip = 0.096  a = 0.0179  H/Hc =     0.09  stagg = 14  SNES=-5
   step 492  u = 4.920e-03  F = 657.4765  d_tip = 0.096  a = 0.0180  H/Hc =     0.09  stagg = 14  SNES=-5
   step 493  u = 4.930e-03  F = 658.6354  d_tip = 0.097  a = 0.0182  H/Hc =     0.09  stagg = 14  SNES=-5
   step 494  u = 4.940e-03  F = 659.7928  d_tip = 0.097  a = 0.0183  H/Hc =     0.09  stagg = 14  SNES=-5
-  step 495  u = 4.950e-03  F = 660.9486  d_tip = 0.098  a = 0.0185  H/Hc =     0.10  stagg = 14
+  step 495  u = 4.950e-03  F = 660.9486  d_tip = 0.098  a = 0.0185  H/Hc =     0.10  stagg = 14  SNES=-5
   step 496  u = 4.960e-03  F = 662.1029  d_tip = 0.099  a = 0.0187  H/Hc =     0.10  stagg = 14  SNES=-5
-  step 497  u = 4.970e-03  F = 663.2555  d_tip = 0.099  a = 0.0188  H/Hc =     0.10  stagg = 15  SNES=-5
-  step 498  u = 4.980e-03  F = 664.4065  d_tip = 0.100  a = 0.0190  H/Hc =     0.10  stagg = 15  SNES=-5
-  step 499  u = 4.990e-03  F = 665.5558  d_tip = 0.100  a = 0.0192  H/Hc =     0.10  stagg = 15
-  step 500  u = 5.000e-03  F = 666.7035  d_tip = 0.101  a = 0.0193  H/Hc =     0.10  stagg = 15  SNES=-5
-  step 501  u = 5.010e-03  F = 667.8494  d_tip = 0.102  a = 0.0195  H/Hc =     0.10  stagg = 15  SNES=-5
-[0]PETSC ERROR: ------------------------------------------------------------------------
-[0]PETSC ERROR: Caught signal number 15 Terminate: Some process (or the batch system) has told this process to end
-[0]PETSC ERROR: Try option -start_in_debugger or -on_error_attach_debugger
-[0]PETSC ERROR: or see https://petsc.org/release/faq/#valgrind and https://petsc.org/release/faq/
-[0]PETSC ERROR: configure using --with-debugging=yes, recompile, link, and run 
-[0]PETSC ERROR: to get more information on the crash.
-Abort(59) on node 0 (rank 0 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 59) - process 0
-=== EXIT=124 2026-11-25T19:25:58Z
-=== CHANG 2 2026-11-25T19:27:57Z --resume (GitHub Actions)
-=== MAY: 4 nhan;  AMD EPYC 9V74 80-Core Processor
-[warn] nx = 800 (nguoi dung dat, vuot tran cu 400); so nut = 641601 -- theo doi RAM
-  w_c = 2Gc/ft = 1.54286 mm ; elastic limit = 1.667e-05 mm (92571x smaller)
-  ramp: 100 fine steps to 1.000e-03 (step 1.00e-05), then 700 steps to 8.000e-03 (step 1.00e-05)
-model=AT2  ell=0.01 mm  nx=800  h=0.0013 mm  h/ell=0.12
-  KHIA: --notch geom  khe hinh hoc, 400 nut nhan doi tren y = 0.5, x < 0.5 (ban sao y + 1e-08); khong dat d = 1
-  PHAN HOACH: --phanhoach mac-dinh --xao 0  nhan = 4  o so huu/ghost = [160554, 160022, 159537, 159887]/[854, 419, 512, 817]  thieu = 0  crc = 3e4ef347  cot qua y=0.5 khac nhan = 402/800
-  LUOI: --cell quad  (tu giac Q1)  so phan tu = 640000  so dinh = 642001
-  NHIEU LUOI: --jitter 0 --seed 0   (tat)
-  KHONG GIAN H: --hspace dg0
-  PHEP TACH NANG LUONG: --split amor
-  DIEU KIEN NGAM: --grip clamp  (u_x = 0 tren ca hai canh)
-  NOTCH DOFS (nhan 0, cuc bo) = 0   --notch geom
-  DMAXIT: tran vong bo giai hu hong = 200 (mac dinh 40)
-  damage threshold H_crit = 1.3500e+02 ; ft^2/(2E) = 2.9167e-05
-  RESUME: thu tu bac tu do khac, anh xa lai theo toa do
-  RESUME: chay tiep tu buoc 502 (diem kiem buoc 501)
-  step 502  u = 5.020e-03  F = 668.9936  d_tip = 0.102  a = 0.0197  H/Hc =     0.10  stagg = 15  SNES=-5
-  step 503  u = 5.030e-03  F = 670.1361  d_tip = 0.103  a = 0.0199  H/Hc =     0.10  stagg = 16
-  step 504  u = 5.040e-03  F = 671.2767  d_tip = 0.104  a = 0.0200  H/Hc =     0.10  stagg = 16  SNES=-5
-  step 505  u = 5.050e-03  F = 672.4155  d_tip = 0.104  a = 0.0202  H/Hc =     0.10  stagg = 16  SNES=-5
-  step 506  u = 5.060e-03  F = 673.5524  d_tip = 0.105  a = 0.0204  H/Hc =     0.10  stagg = 16
-  step 507  u = 5.070e-03  F = 674.6875  d_tip = 0.106  a = 0.0206  H/Hc =     0.10  stagg = 16
-  step 508  u = 5.080e-03  F = 675.8205  d_tip = 0.106  a = 0.0208  H/Hc =     0.10  stagg = 17  SNES=-5
-  step 509  u = 5.090e-03  F = 676.9516  d_tip = 0.107  a = 0.0210  H/Hc =     0.11  stagg = 17
-  step 510  u = 5.100e-03  F = 678.0807  d_tip = 0.108  a = 0.0211  H/Hc =     0.11  stagg = 17  SNES=-5
-  step 511  u = 5.110e-03  F = 679.2077  d_tip = 0.108  a = 0.0213  H/Hc =     0.11  stagg = 17  SNES=-5
-  step 512  u = 5.120e-03  F = 680.3326  d_tip = 0.109  a = 0.0215  H/Hc =     0.11  stagg = 18
-  step 513  u = 5.130e-03  F = 681.4553  d_tip = 0.110  a = 0.0217  H/Hc =     0.11  stagg = 18
-  step 514  u = 5.140e-03  F = 682.5757  d_tip = 0.111  a = 0.0219  H/Hc =     0.11  stagg = 18  SNES=-5
-[0]PETSC ERROR: ------------------------------------------------------------------------
-[0]PETSC ERROR: Caught signal number 15 Terminate: Some process (or the batch system) has told this process to end
-[0]PETSC ERROR: Try option -start_in_debugger or -on_error_attach_debugger
-[0]PETSC ERROR: or see https://petsc.org/release/faq/#valgrind and https://petsc.org/release/faq/
-[0]PETSC ERROR: configure using --with-debugging=yes, recompile, link, and run 
-[0]PETSC ERROR: to get more information on the crash.
-Abort(59) on node 0 (rank 0 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 59) - process 0
-=== EXIT=124 2026-11-26T00:47:57Z
-=== CHANG 3 2026-11-26T00:49:53Z --resume (GitHub Actions)
-=== MAY: 4 nhan;  Intel(R) Xeon(R) 6973P-C
-[warn] nx = 800 (nguoi dung dat, vuot tran cu 400); so nut = 641601 -- theo doi RAM
-  w_c = 2Gc/ft = 1.54286 mm ; elastic limit = 1.667e-05 mm (92571x smaller)
-  ramp: 100 fine steps to 1.000e-03 (step 1.00e-05), then 700 steps to 8.000e-03 (step 1.00e-05)
-model=AT2  ell=0.01 mm  nx=800  h=0.0013 mm  h/ell=0.12
-  KHIA: --notch geom  khe hinh hoc, 400 nut nhan doi tren y = 0.5, x < 0.5 (ban sao y + 1e-08); khong dat d = 1
-  PHAN HOACH: --phanhoach mac-dinh --xao 0  nhan = 4  o so huu/ghost = [160554, 160022, 159537, 159887]/[854, 419, 512, 817]  thieu = 0  crc = 3e4ef347  cot qua y=0.5 khac nhan = 402/800
-  LUOI: --cell quad  (tu giac Q1)  so phan tu = 640000  so dinh = 642001
-  NHIEU LUOI: --jitter 0 --seed 0   (tat)
-  KHONG GIAN H: --hspace dg0
-  PHEP TACH NANG LUONG: --split amor
-  DIEU KIEN NGAM: --grip clamp  (u_x = 0 tren ca hai canh)
-  NOTCH DOFS (nhan 0, cuc bo) = 0   --notch geom
-  DMAXIT: tran vong bo giai hu hong = 200 (mac dinh 40)
-  damage threshold H_crit = 1.3500e+02 ; ft^2/(2E) = 2.9167e-05
-  RESUME: thu tu bac tu do khac, anh xa lai theo toa do
-  RESUME: chay tiep tu buoc 515 (diem kiem buoc 514)
-  step 515  u = 5.150e-03  F = 683.6939  d_tip = 0.111  a = 0.0221  H/Hc =     0.11  stagg = 19  SNES=-5
-  step 516  u = 5.160e-03  F = 684.8097  d_tip = 0.112  a = 0.0223  H/Hc =     0.11  stagg = 19  SNES=-5
-  step 517  u = 5.170e-03  F = 685.9230  d_tip = 0.113  a = 0.0225  H/Hc =     0.11  stagg = 19
-  step 518  u = 5.180e-03  F = 687.0339  d_tip = 0.114  a = 0.0227  H/Hc =     0.11  stagg = 20  SNES=-5
-  step 519  u = 5.190e-03  F = 688.1421  d_tip = 0.114  a = 0.0229  H/Hc =     0.11  stagg = 20  SNES=-5
-  step 520  u = 5.200e-03  F = 689.2477  d_tip = 0.115  a = 0.0231  H/Hc =     0.11  stagg = 20
-  step 521  u = 5.210e-03  F = 690.3505  d_tip = 0.116  a = 0.0233  H/Hc =     0.12  stagg = 21
-  step 522  u = 5.220e-03  F = 691.4504  d_tip = 0.117  a = 0.0236  H/Hc =     0.12  stagg = 21  SNES=-5
-  step 523  u = 5.230e-03  F = 692.5474  d_tip = 0.118  a = 0.0238  H/Hc =     0.12  stagg = 22  SNES=-5
-  step 524  u = 5.240e-03  F = 693.6412  d_tip = 0.118  a = 0.0240  H/Hc =     0.12  stagg = 22  SNES=-5
-  step 525  u = 5.250e-03  F = 694.7317  d_tip = 0.119  a = 0.0242  H/Hc =     0.12  stagg = 23  SNES=-5
-  step 526  u = 5.260e-03  F = 695.8188  d_tip = 0.120  a = 0.0245  H/Hc =     0.12  stagg = 23
-  step 527  u = 5.270e-03  F = 696.9022  d_tip = 0.121  a = 0.0247  H/Hc =     0.12  stagg = 24  SNES=-5
-[0]PETSC ERROR: ------------------------------------------------------------------------
-[0]PETSC ERROR: Caught signal number 15 Terminate: Some process (or the batch system) has told this process to end
-[0]PETSC ERROR: Try option -start_in_debugger or -on_error_attach_debugger
-[0]PETSC ERROR: or see https://petsc.org/release/faq/#valgrind and https://petsc.org/release/faq/
-[0]PETSC ERROR: configure using --with-debugging=yes, recompile, link, and run 
-[0]PETSC ERROR: to get more information on the crash.
-Abort(59) on node 0 (rank 0 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 59) - process 0
-=== EXIT=124 2026-11-26T06:09:54Z
-=== CHANG 4 2026-11-26T06:12:19Z --resume (GitHub Actions)
-=== MAY: 4 nhan;  AMD EPYC 9V74 80-Core Processor
-[warn] nx = 800 (nguoi dung dat, vuot tran cu 400); so nut = 641601 -- theo doi RAM
-  w_c = 2Gc/ft = 1.54286 mm ; elastic limit = 1.667e-05 mm (92571x smaller)
-  ramp: 100 fine steps to 1.000e-03 (step 1.00e-05), then 700 steps to 8.000e-03 (step 1.00e-05)
-model=AT2  ell=0.01 mm  nx=800  h=0.0013 mm  h/ell=0.12
-  KHIA: --notch geom  khe hinh hoc, 400 nut nhan doi tren y = 0.5, x < 0.5 (ban sao y + 1e-08); khong dat d = 1
-  PHAN HOACH: --phanhoach mac-dinh --xao 0  nhan = 4  o so huu/ghost = [160554, 160022, 159537, 159887]/[854, 419, 512, 817]  thieu = 0  crc = 3e4ef347  cot qua y=0.5 khac nhan = 402/800
-  LUOI: --cell quad  (tu giac Q1)  so phan tu = 640000  so dinh = 642001
-  NHIEU LUOI: --jitter 0 --seed 0   (tat)
-  KHONG GIAN H: --hspace dg0
-  PHEP TACH NANG LUONG: --split amor
-  DIEU KIEN NGAM: --grip clamp  (u_x = 0 tren ca hai canh)
-  NOTCH DOFS (nhan 0, cuc bo) = 0   --notch geom
-  DMAXIT: tran vong bo giai hu hong = 200 (mac dinh 40)
-  damage threshold H_crit = 1.3500e+02 ; ft^2/(2E) = 2.9167e-05
-  RESUME: chay tiep tu buoc 528 (diem kiem buoc 527)
-  step 528  u = 5.280e-03  F = 697.9819  d_tip = 0.122  a = 0.0249  H/Hc =     0.12  stagg = 24
-  step 529  u = 5.290e-03  F = 699.0575  d_tip = 0.123  a = 0.0252  H/Hc =     0.12  stagg = 25
-  step 530  u = 5.300e-03  F = 700.1289  d_tip = 0.124  a = 0.0254  H/Hc =     0.12  stagg = 26
-  step 531  u = 5.310e-03  F = 701.1957  d_tip = 0.125  a = 0.0256  H/Hc =     0.13  stagg = 27
-  step 532  u = 5.320e-03  F = 702.2576  d_tip = 0.126  a = 0.0259  H/Hc =     0.13  stagg = 27  SNES=-5
-  step 533  u = 5.330e-03  F = 703.3142  d_tip = 0.127  a = 0.0262  H/Hc =     0.13  stagg = 28  SNES=-5
-  step 534  u = 5.340e-03  F = 704.3650  d_tip = 0.128  a = 0.0264  H/Hc =     0.13  stagg = 29
-  step 535  u = 5.350e-03  F = 705.4095  d_tip = 0.129  a = 0.0267  H/Hc =     0.13  stagg = 31
-  step 536  u = 5.360e-03  F = 706.4472  d_tip = 0.130  a = 0.0270  H/Hc =     0.13  stagg = 32  SNES=-5
-[0]PETSC ERROR: ------------------------------------------------------------------------
-[0]PETSC ERROR: Caught signal number 15 Terminate: Some process (or the batch system) has told this process to end
-[0]PETSC ERROR: === EXIT=124 2026-11-26T11:32:19Z
-=== CHANG 5 2026-11-26T11:33:44Z --resume (GitHub Actions)
-=== MAY: 4 nhan;  AMD EPYC 7763 64-Core Processor
-[warn] nx = 800 (nguoi dung dat, vuot tran cu 400); so nut = 641601 -- theo doi RAM
-  w_c = 2Gc/ft = 1.54286 mm ; elastic limit = 1.667e-05 mm (92571x smaller)
-  ramp: 100 fine steps to 1.000e-03 (step 1.00e-05), then 700 steps to 8.000e-03 (step 1.00e-05)
-model=AT2  ell=0.01 mm  nx=800  h=0.0013 mm  h/ell=0.12
-  KHIA: --notch geom  khe hinh hoc, 400 nut nhan doi tren y = 0.5, x < 0.5 (ban sao y + 1e-08); khong dat d = 1
-  PHAN HOACH: --phanhoach mac-dinh --xao 0  nhan = 4  o so huu/ghost = [160554, 160022, 159537, 159887]/[854, 419, 512, 817]  thieu = 0  crc = 3e4ef347  cot qua y=0.5 khac nhan = 402/800
-  LUOI: --cell quad  (tu giac Q1)  so phan tu = 640000  so dinh = 642001
-  NHIEU LUOI: --jitter 0 --seed 0   (tat)
-  KHONG GIAN H: --hspace dg0
-  PHEP TACH NANG LUONG: --split amor
-  DIEU KIEN NGAM: --grip clamp  (u_x = 0 tren ca hai canh)
-  NOTCH DOFS (nhan 0, cuc bo) = 0   --notch geom
-  DMAXIT: tran vong bo giai hu hong = 200 (mac dinh 40)
-  damage threshold H_crit = 1.3500e+02 ; ft^2/(2E) = 2.9167e-05
-  RESUME: thu tu bac tu do khac, anh xa lai theo toa do
-  RESUME: chay tiep tu buoc 537 (diem kiem buoc 536)
-  step 537  u = 5.370e-03  F = 707.4770  d_tip = 0.131  a = 0.0272  H/Hc =     0.13  stagg = 33  SNES=-5
-  step 538  u = 5.380e-03  F = 708.4982  d_tip = 0.133  a = 0.0275  H/Hc =     0.14  stagg = 35  SNES=-5
-  step 539  u = 5.390e-03  F = 709.5095  d_tip = 0.134  a = 0.0278  H/Hc =     0.14  stagg = 37
-  step 540  u = 5.400e-03  F = 710.5092  d_tip = 0.135  a = 0.0281  H/Hc =     0.14  stagg = 40  SNES=-5
-  step 541  u = 5.410e-03  F = 711.4953  d_tip = 0.137  a = 0.0285  H/Hc =     0.14  stagg = 42  SNES=-5
 
 ===================================================================================
 =   BAD TERMINATION OF ONE OF YOUR APPLICATION PROCESSES
-=   PID 193 RUNNING AT 29f909266d03
+=   PID 166 RUNNING AT f66f0d94a9af
 =   EXIT CODE: 15
 =   CLEANING UP REMAINING PROCESSES
 =   YOU CAN IGNORE THE BELOW CLEANUP MESSAGES
@@ -864,90 +720,4 @@ model=AT2  ell=0.01 mm  nx=800  h=0.0013 mm  h/ell=0.12
 YOUR APPLICATION TERMINATED WITH THE EXIT STRING: Terminated (signal 15)
 This typically refers to a problem with your application.
 Please see the FAQ page for debugging suggestions
-=== EXIT=124 2026-11-26T16:53:44Z
-=== CHANG 6 2026-11-26T16:56:20Z --resume (GitHub Actions)
-=== MAY: 4 nhan;  AMD EPYC 7763 64-Core Processor
-[warn] nx = 800 (nguoi dung dat, vuot tran cu 400); so nut = 641601 -- theo doi RAM
-  w_c = 2Gc/ft = 1.54286 mm ; elastic limit = 1.667e-05 mm (92571x smaller)
-  ramp: 100 fine steps to 1.000e-03 (step 1.00e-05), then 700 steps to 8.000e-03 (step 1.00e-05)
-model=AT2  ell=0.01 mm  nx=800  h=0.0013 mm  h/ell=0.12
-  KHIA: --notch geom  khe hinh hoc, 400 nut nhan doi tren y = 0.5, x < 0.5 (ban sao y + 1e-08); khong dat d = 1
-  PHAN HOACH: --phanhoach mac-dinh --xao 0  nhan = 4  o so huu/ghost = [160554, 160022, 159537, 159887]/[854, 419, 512, 817]  thieu = 0  crc = 3e4ef347  cot qua y=0.5 khac nhan = 402/800
-  LUOI: --cell quad  (tu giac Q1)  so phan tu = 640000  so dinh = 642001
-  NHIEU LUOI: --jitter 0 --seed 0   (tat)
-  KHONG GIAN H: --hspace dg0
-  PHEP TACH NANG LUONG: --split amor
-  DIEU KIEN NGAM: --grip clamp  (u_x = 0 tren ca hai canh)
-  NOTCH DOFS (nhan 0, cuc bo) = 0   --notch geom
-  DMAXIT: tran vong bo giai hu hong = 200 (mac dinh 40)
-  damage threshold H_crit = 1.3500e+02 ; ft^2/(2E) = 2.9167e-05
-  RESUME: chay tiep tu buoc 542 (diem kiem buoc 541)
-  step 542  u = 5.420e-03  F = 712.4648  d_tip = 0.138  a = 0.0288  H/Hc =     0.14  stagg = 46  SNES=-5
-  step 543  u = 5.430e-03  F = 713.4136  d_tip = 0.140  a = 0.0292  H/Hc =     0.14  stagg = 51
-  step 544  u = 5.440e-03  F = 714.3351  d_tip = 0.142  a = 0.0296  H/Hc =     0.15  stagg = 57  SNES=-5
-[0]PETSC ERROR: ------------------------------------------------------------------------
-[0]PETSC ERROR: Caught signal number 15 Terminate: Some process (or the batch system) has told this process to end
-[0]PETSC ERROR: Try option -start_in_debugger or -on_error_attach_debugger
-[0]PETSC ERROR: or see https://petsc.org/release/faq/#valgrind and https://petsc.org/release/faq/
-[0]PETSC ERROR: configure using --with-debugging=yes, recompile, link, and run 
-[0]PETSC ERROR: to get more information on the crash.
-Abort(59) on node 0 (rank 0 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 59) - process 0
-=== EXIT=124 2026-11-26T22:16:20Z
-=== CHANG 7 2026-11-26T22:18:05Z --resume (GitHub Actions)
-=== MAY: 4 nhan;  AMD EPYC 7763 64-Core Processor
-[warn] nx = 800 (nguoi dung dat, vuot tran cu 400); so nut = 641601 -- theo doi RAM
-  w_c = 2Gc/ft = 1.54286 mm ; elastic limit = 1.667e-05 mm (92571x smaller)
-  ramp: 100 fine steps to 1.000e-03 (step 1.00e-05), then 700 steps to 8.000e-03 (step 1.00e-05)
-model=AT2  ell=0.01 mm  nx=800  h=0.0013 mm  h/ell=0.12
-  KHIA: --notch geom  khe hinh hoc, 400 nut nhan doi tren y = 0.5, x < 0.5 (ban sao y + 1e-08); khong dat d = 1
-  PHAN HOACH: --phanhoach mac-dinh --xao 0  nhan = 4  o so huu/ghost = [160554, 160022, 159537, 159887]/[854, 419, 512, 817]  thieu = 0  crc = 3e4ef347  cot qua y=0.5 khac nhan = 402/800
-  LUOI: --cell quad  (tu giac Q1)  so phan tu = 640000  so dinh = 642001
-  NHIEU LUOI: --jitter 0 --seed 0   (tat)
-  KHONG GIAN H: --hspace dg0
-  PHEP TACH NANG LUONG: --split amor
-  DIEU KIEN NGAM: --grip clamp  (u_x = 0 tren ca hai canh)
-  NOTCH DOFS (nhan 0, cuc bo) = 0   --notch geom
-  DMAXIT: tran vong bo giai hu hong = 200 (mac dinh 40)
-  damage threshold H_crit = 1.3500e+02 ; ft^2/(2E) = 2.9167e-05
-  RESUME: chay tiep tu buoc 545 (diem kiem buoc 544)
-  step 545  u = 5.450e-03  F = 715.2176  d_tip = 0.144  a = 0.0300  H/Hc =     0.15  stagg = 66  SNES=-5
-  step 546  u = 5.460e-03  F = 716.0388  d_tip = 0.146  a = 0.0305  H/Hc =     0.15  stagg = 81
-
-===================================================================================
-=   BAD TERMINATION OF ONE OF YOUR APPLICATION PROCESSES
-=   PID 192 RUNNING AT 33ab89014eac
-=   EXIT CODE: 15
-=   CLEANING UP REMAINING PROCESSES
-=   YOU CAN IGNORE THE BELOW CLEANUP MESSAGES
-===================================================================================
-YOUR APPLICATION TERMINATED WITH THE EXIT STRING: Terminated (signal 15)
-This typically refers to a problem with your application.
-Please see the FAQ page for debugging suggestions
-=== EXIT=124 2026-11-27T03:38:05Z
-=== CHANG 8 2026-11-27T03:39:55Z --resume (GitHub Actions)
-=== MAY: 4 nhan;  Intel(R) Xeon(R) 6973P-C
-[warn] nx = 800 (nguoi dung dat, vuot tran cu 400); so nut = 641601 -- theo doi RAM
-  w_c = 2Gc/ft = 1.54286 mm ; elastic limit = 1.667e-05 mm (92571x smaller)
-  ramp: 100 fine steps to 1.000e-03 (step 1.00e-05), then 700 steps to 8.000e-03 (step 1.00e-05)
-model=AT2  ell=0.01 mm  nx=800  h=0.0013 mm  h/ell=0.12
-  KHIA: --notch geom  khe hinh hoc, 400 nut nhan doi tren y = 0.5, x < 0.5 (ban sao y + 1e-08); khong dat d = 1
-  PHAN HOACH: --phanhoach mac-dinh --xao 0  nhan = 4  o so huu/ghost = [160554, 160022, 159537, 159887]/[854, 419, 512, 817]  thieu = 0  crc = 3e4ef347  cot qua y=0.5 khac nhan = 402/800
-  LUOI: --cell quad  (tu giac Q1)  so phan tu = 640000  so dinh = 642001
-  NHIEU LUOI: --jitter 0 --seed 0   (tat)
-  KHONG GIAN H: --hspace dg0
-  PHEP TACH NANG LUONG: --split amor
-  DIEU KIEN NGAM: --grip clamp  (u_x = 0 tren ca hai canh)
-  NOTCH DOFS (nhan 0, cuc bo) = 0   --notch geom
-  DMAXIT: tran vong bo giai hu hong = 200 (mac dinh 40)
-  damage threshold H_crit = 1.3500e+02 ; ft^2/(2E) = 2.9167e-05
-  RESUME: thu tu bac tu do khac, anh xa lai theo toa do
-  RESUME: chay tiep tu buoc 547 (diem kiem buoc 546)
-  step 547  u = 5.470e-03  F = 716.7355  d_tip = 0.149  a = 0.0311  H/Hc =     0.16  stagg = 117
-[0]PETSC ERROR: ------------------------------------------------------------------------
-[0]PETSC ERROR: Caught signal number 15 Terminate: Some process (or the batch system) has told this process to end
-[0]PETSC ERROR: Try option -start_in_debugger or -on_error_attach_debugger
-[0]PETSC ERROR: or see https://petsc.org/release/faq/#valgrind and https://petsc.org/release/faq/
-[0]PETSC ERROR: configure using --with-debugging=yes, recompile, link, and run 
-[0]PETSC ERROR: to get more information on the crash.
-Abort(59) on node 0 (rank 0 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 59) - process 0
-=== EXIT=124 2026-11-27T08:59:55Z
+=== EXIT=124 2026-12-08T11:51:16Z
