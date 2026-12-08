@@ -91,7 +91,7 @@ p.add_argument("--sharpnotch", action="store_true",
                help="vet khia sac: mot hang nut thay cho dai notchw")
 p.add_argument("--plane", choices=["strain", "stress"],
                default="strain")
-p.add_argument("--hspace", choices=["dg0", "cg1", "cg1l2", "cg1avg", "quad", "cg1nmax", "cg1nmean"],
+p.add_argument("--hspace", choices=["dg0", "cg1", "cg1l2", "cg1avg", "quad", "cg1nmax", "cg1nmean", "dg1nut"],
                default="dg0",
                help="khong gian cua H va psi+: dg0 la ban da sua; cg1 tai lap "
                     "dung ban TRUOC khi sua (chi de do tat, khong dung cho ket qua); "
@@ -491,6 +491,13 @@ V_d = functionspace(domain, ("Lagrange", 1))
 _QDEG = 2
 if args.hspace == "dg0":
     V_H = functionspace(domain, ("DG", 0))
+elif args.hspace == "dg1nut":
+    # Vong 11-F (08/12/2026): H trong DG1 (tren tu giac la DQ1): bac tu do tai
+    # cac nut cua TUNG phan tu, khong dung chung.  psi+ danh gia tai nut cua tung
+    # phan tu (diem noi suy cua V_H, nhanh mac dinh psi_fn.interpolate), H = max
+    # diem-diem; so hang g(d) H dung ufl.dx mac dinh: uoc luong bac cua UFL
+    # (g'(d) H q: 1+1+1 = 3 theo moi huong) la dung bac, tich phan chinh xac.
+    V_H = functionspace(domain, ("DG", 1))
 elif args.hspace == "quad":
     import basix, basix.ufl
     V_H = functionspace(domain, basix.ufl.quadrature_element(
@@ -505,7 +512,8 @@ _HSPACE_NOTE = {"dg0": "", "cg1": "   *** BAN TRUOC KHI SUA -- CHI DE DO TAT",
                 "cg1avg": "   (psi+ tam phan tu, trung binh ve nut theo dien tich)",
                 "quad": f"   (H tai diem cau phuong, bac {_QDEG})",
                 "cg1nmax": "   (psi+ tai nut cua TUNG phan tu ke, max qua phan tu, H = max tung nut)",
-                "cg1nmean": "   (psi+ tai nut cua TUNG phan tu ke, trung binh qua phan tu, H = max tung nut)"}
+                "cg1nmean": "   (psi+ tai nut cua TUNG phan tu ke, trung binh qua phan tu, H = max tung nut)",
+                "dg1nut": "   (H trong DG1/DQ1, psi+ tai nut cua TUNG phan tu, KHONG chia se, H = max diem-diem)"}
 if comm.rank == 0:
     print(f"  KHONG GIAN H: --hspace {args.hspace}" + _HSPACE_NOTE[args.hspace],
           flush=True)
