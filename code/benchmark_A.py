@@ -91,7 +91,7 @@ p.add_argument("--sharpnotch", action="store_true",
                help="vet khia sac: mot hang nut thay cho dai notchw")
 p.add_argument("--plane", choices=["strain", "stress"],
                default="strain")
-p.add_argument("--hspace", choices=["dg0", "cg1", "cg1l2", "cg1avg", "quad", "cg1nmax", "cg1nmean", "dg1nut"],
+p.add_argument("--hspace", choices=["dg0", "cg1", "cg1l2", "cg1avg", "quad", "cg1nmax", "cg1nmean", "dg1nut", "cg1nmax_xtip"],
                default="dg0",
                help="khong gian cua H va psi+: dg0 la ban da sua; cg1 tai lap "
                     "dung ban TRUOC khi sua (chi de do tat, khong dung cho ket qua); "
@@ -513,7 +513,9 @@ _HSPACE_NOTE = {"dg0": "", "cg1": "   *** BAN TRUOC KHI SUA -- CHI DE DO TAT",
                 "quad": f"   (H tai diem cau phuong, bac {_QDEG})",
                 "cg1nmax": "   (psi+ tai nut cua TUNG phan tu ke, max qua phan tu, H = max tung nut)",
                 "cg1nmean": "   (psi+ tai nut cua TUNG phan tu ke, trung binh qua phan tu, H = max tung nut)",
-                "dg1nut": "   (H trong DG1/DQ1, psi+ tai nut cua TUNG phan tu, KHONG chia se, H = max diem-diem)"}
+                "dg1nut": "   (H trong DG1/DQ1, psi+ tai nut cua TUNG phan tu, KHONG chia se, H = max diem-diem)",
+                "cg1nmax_xtip": "   (nhu cg1nmax, nhung nut trong ban kinh 2h quanh mui khia (0.5, 0.5): "
+                                "TB psi+ tam cac phan tu ke)"}
 if comm.rank == 0:
     print(f"  KHONG GIAN H: --hspace {args.hspace}" + _HSPACE_NOTE[args.hspace],
           flush=True)
@@ -1057,7 +1059,7 @@ if args.hspace == "cg1avg":
 # qua MPI vi la.InsertMode chi co add/insert; mean: scatter_reverse cong), roi
 # scatter_forward.  max khong phu thuoc phan hoach toi tung bit; mean chi khac
 # thu tu cong (sai so lam tron).
-if args.hspace in ("cg1nmax", "cg1nmean"):
+if args.hspace in ("cg1nmax", "cg1nmean", "cg1nmax_xtip"):
     from dolfinx import la as _la
     _ncn = domain.topology.index_map(domain.topology.dim).size_local
     _celln = np.arange(_ncn, dtype=np.int32)
@@ -1076,6 +1078,35 @@ if args.hspace in ("cg1nmax", "cg1nmean"):
     else:
         _gsel = [np.nonzero(_own_rk == r)[0] for r in range(comm.size)]
 
+# --hspace cg1nmax_xtip (vong 11-G, 08/12/2026): nhu cg1nmax, tru cac nut V_d
+# trong ban kinh 2h (Euclid) quanh mui khia (0.5, 0.5): o do psi+ = trung binh
+# so hoc (luoi deu: = trong so dien tich) cua psi+ tai TAM cac phan tu chua nut
+# (diem cua dg0).  Bo han gia tri nut ky di ~1/h o mui khia khoi phep lay max.
+if args.hspace == "cg1nmax_xtip":
+    _xd = V_d.tabulate_dof_coordinates()
+    _tipn = np.hypot(_xd[:, 0] - 0.5, _xd[:, 1] - 0.5) <= 2.0 * (L / nx) * (1.0 + 1e-9)
+    _ctip = np.nonzero(_tipn[_dln].any(axis=1))[0].astype(np.int32)
+    _dtip = _dln[_ctip]
+    _ip0t = V0.element.interpolation_points
+    if callable(_ip0t):
+        _ip0t = _ip0t()
+    _psi0t = fem.Expression(psi_pos(u), _ip0t)
+    _tipown = np.nonzero(_tipn[:_nown])[0]
+    if comm.rank == 0:
+        print(f"  XTIP: {int(comm.allreduce(len(_tipown)))} nut trong 2h quanh (0.5, 0.5) dung "
+              f"TB psi+ tam phan tu", flush=True)
+
+
+def _gop_ghost_cong(a):
+    """Cong phan ghost cua mang cuc bo a ve nut so huu (cung kenh voi max)."""
+    gv = a[_nown:]
+    nhan = comm.alltoall([(_ghn[_gsel[r]], gv[_gsel[r]]) for r in range(comm.size)])
+    loc = a[:_nown].copy()
+    for gi, gval in nhan:
+        if len(gi):
+            np.add.at(loc, (gi - _l0n).astype(np.int64), gval)
+    return loc
+
 
 def _psi_nodal_cells():
     v = np.asarray(psi_expr.eval(domain, _celln)).reshape(_ncn, -1)
@@ -1086,7 +1117,7 @@ def _psi_nodal_cells():
 
 def _psi_update():
     """psi+ cua vong so le hien tai vao psi_fn (tren V_H)."""
-    if args.hspace == "cg1nmax":
+    if args.hspace in ("cg1nmax", "cg1nmax_xtip"):
         v = _psi_nodal_cells()
         a = np.full(len(psi_fn.x.array), -np.inf)
         np.maximum.at(a, _dln.ravel(), v.ravel())
@@ -1097,6 +1128,15 @@ def _psi_update():
         for gi, gval in nhan:
             if len(gi):
                 np.maximum.at(loc, (gi - _l0n).astype(np.int64), gval)
+        if args.hspace == "cg1nmax_xtip":
+            pc = (np.asarray(_psi0t.eval(domain, _ctip)).reshape(len(_ctip), -1)[:, 0]
+                  if len(_ctip) else np.zeros(0))
+            sm = np.zeros(len(psi_fn.x.array))
+            ct = np.zeros(len(psi_fn.x.array))
+            np.add.at(sm, _dtip.ravel(), np.repeat(pc, _dtip.shape[1]))
+            np.add.at(ct, _dtip.ravel(), 1.0)
+            sm, ct = _gop_ghost_cong(sm), _gop_ghost_cong(ct)
+            loc[_tipown] = sm[_tipown] / ct[_tipown]
         psi_fn.x.array[:_nown] = np.where(np.isfinite(loc), loc, 0.0)
         psi_fn.x.scatter_forward()
     elif args.hspace == "cg1nmean":
