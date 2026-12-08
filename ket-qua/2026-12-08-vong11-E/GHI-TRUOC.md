@@ -24,3 +24,4 @@ Trước khi chạy cả bốn: thử cục bộ 2 bước hoặc 1 job ngắn �
 
 ## Theo dõi
 - 08/12: ghi trước (bản gốc Pervious-Concrete doc/CA-VONG11-E-2026-12-08.md), chép sang đây; session con chạy tiếp từ pcfrac-code.
+- 08/12 (session con): không có dolfinx cục bộ → không thử cục bộ; chọn tham số WU theo mã (ft mặc định 3,5; w_c = 2Gc/ft = 0,00154 mm; u đàn hồi ≈1,7e-5): `--n1 100 --u1 0.0003` (bước 3e-6 ≈ 0,2·u_el, phân giải đỉnh), `--steps 700 --umax 0.005` (≈3,2 w_c, qua đỉnh và kéo nứt qua ligament). Không đặt --ft (mặc định 3,5). Lý do: mặc định mã `umax=3w_c`; các tham số AT2 (u1 0,001, umax 0,008) quá lớn cho WU. Kiểm bằng log chặng 1 sau khi kích hoạt; nếu lỗi/không qua đỉnh sẽ ghi và chỉnh trước khi đo (không đổi ngưỡng).
