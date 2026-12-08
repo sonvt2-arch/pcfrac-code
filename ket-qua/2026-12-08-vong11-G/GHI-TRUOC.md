@@ -39,3 +39,9 @@ Chuỗi cạn mà chưa qua đỉnh → kích hoạt lại cùng `ds`.
   - còn lại (2 % ≤ |e| ≤ 5 %): "lẫn".
 - Kết luận chung: hai lưới cùng phán quyết thì lấy phán quyết đó; khác nhau → "lẫn (phụ thuộc lưới)".
   θ báo kèm, không vào phán quyết. Ca không xong: báo, không vào phán quyết. Không viết vào bài báo.
+
+## Bổ sung trước khi có kết quả (08/12, 20:35 UTC)
+Hồi quy lần 1 (run 48132114890) treo ở thử khói 2 nhân: `comm.allreduce` trong dòng in XTIP nằm trong
+`if comm.rank == 0` (bế tắc khi > 1 nhân; 1 nhân không ảnh hưởng). Đã hủy, sửa (gọi allreduce ở mọi nhân).
+Ca chính 1 nhân đang chạy trên bản 0af5371; hồi quy lần 2 thêm phép so từng byte thử khói 1 nhân bản 0af5371 vs
+bản sửa — ca chính chỉ dùng khi TRÙNG TỪNG BYTE (cùng các điều kiện cũ); không thì chạy lại ca chính bằng bản sửa.
