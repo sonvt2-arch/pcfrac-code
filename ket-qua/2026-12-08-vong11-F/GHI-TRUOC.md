@@ -11,8 +11,8 @@ không dùng chung. ψ0+ đánh giá tại điểm nội suy của V_H (= nút c
 ước lượng bậc của UFL cho g'(d)·H·q là 1+1+1 = 3 mỗi hướng, đúng bằng bậc đa thức nên tích phân chính xác.
 Các đường cũ không đổi lệnh nào (chỉ thêm nhánh `elif` và lựa chọn mới).
 Hồi quy: `.github/workflows/hoi-quy-dg1nut.yml` — mã cũ (6b28f62) vs mới, 40 bước, nx200 khe hình học, dg0 và cg1nmax,
-so từng byte loaddisp và H-INVARIANT; kèm thử khói dg1nut 5 bước. Kết quả: `hoi-quy/ket-luan.txt`. Chỉ chạy ca chính khi
-cả hai TRÙNG TỪNG BYTE và thử khói EXIT=0.
+so từng byte loaddisp và H-INVARIANT; kèm thử khói dg1nut 5 bước. Kết quả: `hoi-quy/ket-luan.txt`. Ca chính chạy song song để đỡ một vòng chờ; kết quả ca chính CHỈ dùng khi
+cả hai TRÙNG TỪNG BYTE và thử khói EXIT=0 (không thì bỏ, sửa mã, chạy lại).
 
 ## Ca (ghi trước)
 Danh sách `.github/chay-noi-vong11-F.json`, workflow `chay-noi-11D.yml` (ghi log vào `ket-qua/2026-11-24-vong11-D` — chấp nhận):
