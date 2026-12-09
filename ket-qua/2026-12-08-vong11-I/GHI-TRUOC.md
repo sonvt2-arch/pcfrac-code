@@ -18,3 +18,4 @@ Chuỗi cạn chặng mà chưa qua đỉnh / chưa "fracture peak confirmed" th
 ## Theo dõi
 - 08/12: ghi trước; kích hoạt run.
 - 08/12 18:35: kích hoạt run 48131992657 (chay-noi-11D.yml, ds=.github/chay-noi-vong11-I.json), 3 ca chặng 1.
+- 09/12 00:07: chặng 1 xong. cg1nmean xong (EXIT=0, peak confirmed, step 774). dg0 (step 133, u 0,074) và cg1nmax (step 216, u 0,25) hết giờ chặng 1 (EXIT=124), đang chạy chặng 2 trong cùng run.
