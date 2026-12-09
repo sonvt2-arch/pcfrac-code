@@ -971,3 +971,96 @@ model=AT2  ell=0.01 mm  nx=800  h=0.0013 mm  h/ell=0.12
 [0]PETSC ERROR: or see https://petsc.org/release/faq/#valgrind and https://petsc.org/release/faq/
 [0]PETSC ERROR: configure using --with-debugging=yes, recompile, link, and run 
 === EXIT=124 2026-12-09T15:24:09Z
+=== CHANG 7 2026-12-09T15:26:23Z --resume (GitHub Actions)
+=== MAY: 4 nhan;  Intel(R) Xeon(R) 6975P-C
+[warn] nx = 800 (nguoi dung dat, vuot tran cu 400); so nut = 641601 -- theo doi RAM
+  w_c = 2Gc/ft = 1.54286 mm ; elastic limit = 1.667e-05 mm (92571x smaller)
+  ramp: 100 fine steps to 1.000e-03 (step 1.00e-05), then 700 steps to 8.000e-03 (step 1.00e-05)
+model=AT2  ell=0.01 mm  nx=800  h=0.0013 mm  h/ell=0.12
+  KHIA: --notch geom  khe hinh hoc, 400 nut nhan doi tren y = 0.5, x < 0.5 (ban sao y + 1e-08); khong dat d = 1
+  PHAN HOACH: --phanhoach mac-dinh --xao 0  nhan = 4  o so huu/ghost = [160554, 160022, 159537, 159887]/[854, 419, 512, 817]  thieu = 0  crc = 3e4ef347  cot qua y=0.5 khac nhan = 402/800
+  LUOI: --cell quad  (tu giac Q1)  so phan tu = 640000  so dinh = 642001
+  NHIEU LUOI: --jitter 0 --seed 0   (tat)
+  KHONG GIAN H: --hspace cg1   *** BAN TRUOC KHI SUA -- CHI DE DO TAT
+  PHEP TACH NANG LUONG: --split amor
+  DIEU KIEN NGAM: --grip clamp  (u_x = 0 tren ca hai canh)
+  NOTCH DOFS (nhan 0, cuc bo) = 0   --notch geom
+  DMAXIT: tran vong bo giai hu hong = 200 (mac dinh 40)
+  damage threshold H_crit = 1.3500e+02 ; ft^2/(2E) = 2.9167e-05
+  RESUME: chay tiep tu buoc 405 (diem kiem buoc 404)
+  B NGUOI GHI (XUOI <- dung): nut tren n=1056 f_gan(T)=0.014; nut duoi n=1056 f_gan(B)=1.000; W=f_gan(B)-f_gan(T)=+0.986; nut tren mat n=33 ti le nguoi ghi o tren=1.000; ti le nguoi ghi phia x lon=0.765
+  B NGUOI GHI (NGUOC): nut tren n=1056 f_gan(T)=0.988; nut duoi n=1056 f_gan(B)=0.000; W=f_gan(B)-f_gan(T)=-0.988; nut tren mat n=33 ti le nguoi ghi o tren=0.030; ti le nguoi ghi phia x lon=0.239
+  step 405  u = 4.050e-03  F = 551.8412  d_tip = 0.059  a = 0.0081  H/Hc =     0.06  stagg = 8  SNES=-5
+  B buoc 405: A_H=-2.168e-02 A_psiS=-2.168e-02 A_psiU=-3.248e-03 a_tip=0.00 ell tip=(nan,nan)
+  step 406  u = 4.060e-03  F = 553.0933  d_tip = 0.059  a = 0.0082  H/Hc =     0.06  stagg = 9  SNES=-5
+  B buoc 406: A_H=-2.180e-02 A_psiS=-2.180e-02 A_psiU=-3.293e-03 a_tip=0.00 ell tip=(nan,nan)
+  step 407  u = 4.070e-03  F = 554.3446  d_tip = 0.060  a = 0.0083  H/Hc =     0.06  stagg = 9  SNES=-5
+  B buoc 407: A_H=-2.192e-02 A_psiS=-2.192e-02 A_psiU=-3.339e-03 a_tip=0.00 ell tip=(nan,nan)
+  step 408  u = 4.080e-03  F = 555.5950  d_tip = 0.060  a = 0.0084  H/Hc =     0.06  stagg = 9  SNES=-5
+  B buoc 408: A_H=-2.204e-02 A_psiS=-2.204e-02 A_psiU=-3.386e-03 a_tip=0.00 ell tip=(nan,nan)
+  step 409  u = 4.090e-03  F = 556.8445  d_tip = 0.060  a = 0.0085  H/Hc =     0.06  stagg = 9
+  B buoc 409: A_H=-2.217e-02 A_psiS=-2.217e-02 A_psiU=-3.433e-03 a_tip=0.00 ell tip=(nan,nan)
+  step 410  u = 4.100e-03  F = 558.0930  d_tip = 0.061  a = 0.0086  H/Hc =     0.06  stagg = 9  SNES=-5
+  B buoc 410: A_H=-2.230e-02 A_psiS=-2.230e-02 A_psiU=-3.482e-03 a_tip=0.00 ell tip=(nan,nan)
+  step 411  u = 4.110e-03  F = 559.3406  d_tip = 0.061  a = 0.0086  H/Hc =     0.06  stagg = 9  SNES=-5
+  B buoc 411: A_H=-2.242e-02 A_psiS=-2.243e-02 A_psiU=-3.531e-03 a_tip=0.00 ell tip=(nan,nan)
+  step 412  u = 4.120e-03  F = 560.5874  d_tip = 0.061  a = 0.0087  H/Hc =     0.06  stagg = 9  SNES=-5
+  B buoc 412: A_H=-2.255e-02 A_psiS=-2.256e-02 A_psiU=-3.582e-03 a_tip=0.00 ell tip=(nan,nan)
+  step 413  u = 4.130e-03  F = 561.8332  d_tip = 0.062  a = 0.0088  H/Hc =     0.06  stagg = 9  SNES=-5
+  B buoc 413: A_H=-2.269e-02 A_psiS=-2.269e-02 A_psiU=-3.633e-03 a_tip=0.00 ell tip=(nan,nan)
+  step 414  u = 4.140e-03  F = 563.0780  d_tip = 0.062  a = 0.0089  H/Hc =     0.06  stagg = 9  SNES=-5
+  B buoc 414: A_H=-2.282e-02 A_psiS=-2.282e-02 A_psiU=-3.685e-03 a_tip=0.00 ell tip=(nan,nan)
+  step 415  u = 4.150e-03  F = 564.3220  d_tip = 0.062  a = 0.0090  H/Hc =     0.06  stagg = 9  SNES=-5
+  B buoc 415: A_H=-2.296e-02 A_psiS=-2.296e-02 A_psiU=-3.738e-03 a_tip=0.00 ell tip=(nan,nan)
+  step 416  u = 4.160e-03  F = 565.5650  d_tip = 0.063  a = 0.0091  H/Hc =     0.06  stagg = 9  SNES=-5
+  B buoc 416: A_H=-2.309e-02 A_psiS=-2.309e-02 A_psiU=-3.792e-03 a_tip=0.00 ell tip=(nan,nan)
+  step 417  u = 4.170e-03  F = 566.8070  d_tip = 0.063  a = 0.0092  H/Hc =     0.06  stagg = 9
+  B buoc 417: A_H=-2.323e-02 A_psiS=-2.323e-02 A_psiU=-3.847e-03 a_tip=0.00 ell tip=(nan,nan)
+  step 418  u = 4.180e-03  F = 568.0481  d_tip = 0.064  a = 0.0093  H/Hc =     0.06  stagg = 9  SNES=-5
+  B buoc 418: A_H=-2.337e-02 A_psiS=-2.338e-02 A_psiU=-3.903e-03 a_tip=0.00 ell tip=(nan,nan)
+  step 419  u = 4.190e-03  F = 569.2883  d_tip = 0.064  a = 0.0094  H/Hc =     0.06  stagg = 9  SNES=-5
+  B buoc 419: A_H=-2.352e-02 A_psiS=-2.352e-02 A_psiU=-3.960e-03 a_tip=0.00 ell tip=(nan,nan)
+  step 420  u = 4.200e-03  F = 570.5275  d_tip = 0.064  a = 0.0095  H/Hc =     0.06  stagg = 9  SNES=-5
+  B buoc 420: A_H=-2.366e-02 A_psiS=-2.366e-02 A_psiU=-4.018e-03 a_tip=0.00 ell tip=(nan,nan)
+  step 421  u = 4.210e-03  F = 571.7658  d_tip = 0.065  a = 0.0096  H/Hc =     0.06  stagg = 9
+  B buoc 421: A_H=-2.381e-02 A_psiS=-2.381e-02 A_psiU=-4.077e-03 a_tip=0.00 ell tip=(nan,nan)
+  step 422  u = 4.220e-03  F = 573.0030  d_tip = 0.065  a = 0.0096  H/Hc =     0.06  stagg = 9  SNES=-5
+  B buoc 422: A_H=-2.396e-02 A_psiS=-2.396e-02 A_psiU=-4.137e-03 a_tip=0.00 ell tip=(nan,nan)
+  step 423  u = 4.230e-03  F = 574.2393  d_tip = 0.066  a = 0.0097  H/Hc =     0.06  stagg = 9  SNES=-5
+  B buoc 423: A_H=-2.411e-02 A_psiS=-2.411e-02 A_psiU=-4.198e-03 a_tip=0.00 ell tip=(nan,nan)
+  step 424  u = 4.240e-03  F = 575.4747  d_tip = 0.066  a = 0.0098  H/Hc =     0.06  stagg = 9
+  B buoc 424: A_H=-2.426e-02 A_psiS=-2.426e-02 A_psiU=-4.261e-03 a_tip=0.00 ell tip=(nan,nan)
+  step 425  u = 4.250e-03  F = 576.7090  d_tip = 0.066  a = 0.0099  H/Hc =     0.07  stagg = 9  SNES=-5
+  B buoc 425: A_H=-2.442e-02 A_psiS=-2.442e-02 A_psiU=-4.325e-03 a_tip=0.00 ell tip=(nan,nan)
+  step 426  u = 4.260e-03  F = 577.9424  d_tip = 0.067  a = 0.0100  H/Hc =     0.07  stagg = 10  SNES=-5
+  B buoc 426: A_H=-2.458e-02 A_psiS=-2.458e-02 A_psiU=-4.390e-03 a_tip=0.00 ell tip=(nan,nan)
+  step 427  u = 4.270e-03  F = 579.1747  d_tip = 0.067  a = 0.0101  H/Hc =     0.07  stagg = 10  SNES=-5
+  B buoc 427: A_H=-2.474e-02 A_psiS=-2.474e-02 A_psiU=-4.456e-03 a_tip=0.00 ell tip=(nan,nan)
+  step 428  u = 4.280e-03  F = 580.4061  d_tip = 0.067  a = 0.0102  H/Hc =     0.07  stagg = 10  SNES=-5
+  B buoc 428: A_H=-2.490e-02 A_psiS=-2.490e-02 A_psiU=-4.524e-03 a_tip=0.00 ell tip=(nan,nan)
+  step 429  u = 4.290e-03  F = 581.6365  d_tip = 0.068  a = 0.0103  H/Hc =     0.07  stagg = 10  SNES=-5
+  B buoc 429: A_H=-2.506e-02 A_psiS=-2.507e-02 A_psiU=-4.593e-03 a_tip=0.00 ell tip=(nan,nan)
+  step 430  u = 4.300e-03  F = 582.8658  d_tip = 0.068  a = 0.0104  H/Hc =     0.07  stagg = 10
+  B buoc 430: A_H=-2.523e-02 A_psiS=-2.523e-02 A_psiU=-4.663e-03 a_tip=0.00 ell tip=(nan,nan)
+  step 431  u = 4.310e-03  F = 584.0942  d_tip = 0.069  a = 0.0105  H/Hc =     0.07  stagg = 10
+  B buoc 431: A_H=-2.540e-02 A_psiS=-2.540e-02 A_psiU=-4.735e-03 a_tip=0.00 ell tip=(nan,nan)
+  step 432  u = 4.320e-03  F = 585.3215  d_tip = 0.069  a = 0.0106  H/Hc =     0.07  stagg = 10
+  B buoc 432: A_H=-2.557e-02 A_psiS=-2.557e-02 A_psiU=-4.808e-03 a_tip=0.00 ell tip=(nan,nan)
+  step 433  u = 4.330e-03  F = 586.5478  d_tip = 0.069  a = 0.0107  H/Hc =     0.07  stagg = 10  SNES=-5
+  B buoc 433: A_H=-2.575e-02 A_psiS=-2.575e-02 A_psiU=-4.882e-03 a_tip=0.00 ell tip=(nan,nan)
+  step 434  u = 4.340e-03  F = 587.7730  d_tip = 0.070  a = 0.0108  H/Hc =     0.07  stagg = 10  SNES=-5
+  B buoc 434: A_H=-2.592e-02 A_psiS=-2.593e-02 A_psiU=-4.959e-03 a_tip=0.00 ell tip=(nan,nan)
+  step 435  u = 4.350e-03  F = 588.9972  d_tip = 0.070  a = 0.0110  H/Hc =     0.07  stagg = 10  SNES=-5
+  B buoc 435: A_H=-2.611e-02 A_psiS=-2.611e-02 A_psiU=-5.036e-03 a_tip=0.00 ell tip=(nan,nan)
+
+===================================================================================
+=   BAD TERMINATION OF ONE OF YOUR APPLICATION PROCESSES
+=   PID 192 RUNNING AT 32e21a403b0d
+=   EXIT CODE: 15
+=   CLEANING UP REMAINING PROCESSES
+=   YOU CAN IGNORE THE BELOW CLEANUP MESSAGES
+===================================================================================
+YOUR APPLICATION TERMINATED WITH THE EXIT STRING: Terminated (signal 15)
+This typically refers to a problem with your application.
+Please see the FAQ page for debugging suggestions
+=== EXIT=124 2026-12-09T20:46:24Z
