@@ -11,9 +11,9 @@ do workflow chạy), log/loaddisp ở `ket-qua/2026-11-24-vong11-D`.
 | ca | lưới | F_init (δ 0,10) | F_max | cg1nmax | DG0 | e | r | phán quyết | θ 6ℓ |
 |---|---|---|---|---|---|---|---|---|---|
 | KG_xtip_geo_n1 | nx200 | 768,06 | 768,06 | 638,44 | 768,10 | −0,005 % | 1,000 | chênh lệch do các nút sát đầu khe | 0,37° |
-| KG_xtip_geo_nx400_n1 | nx400 | chờ (run 48132120403, chặng 2) | | 632,49 | 733,41 | | | | |
+| KG_xtip_geo_nx400_n1 | nx400 | 719,36 | 719,36 | 632,49 | 733,41 | −1,92 % | 0,861 | chênh lệch do các nút sát đầu khe | 0,14° |
 
 e = (F_max − F_DG0)/F_DG0; r = (F_xtip − F_nmax)/(F_DG0 − F_nmax) (phần chênh được lấp). u tại đỉnh:
 xtip 5,950e-3, DG0 5,940e-3, cg1nmax 4,830e-3 mm.
 
-Kết luận chung: chờ nx400. Không viết vào bài báo.
+Kết luận chung (hai lưới cùng phán quyết): chênh lệch tải đỉnh của cực đại nút do các nút sát đầu khe. nx400 đo bởi session mẹ 09/12 (|e| sát ngưỡng 2 %). Không viết vào bài báo.
