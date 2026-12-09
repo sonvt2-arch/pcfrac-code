@@ -1138,3 +1138,53 @@ model=AT2  ell=0.01 mm  nx=400  h=0.0025 mm  h/ell=0.25
 [0]PETSC ERROR: to get more information on the crash.
 Abort(59) on node 0 (rank 0 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 59) - process 0
 === EXIT=124 2026-12-09T05:21:04Z
+=== CHANG 3 2026-12-09T05:23:05Z --resume (GitHub Actions)
+=== MAY: 4 nhan;  Intel(R) Xeon(R) 6975P-C
+  w_c = 2Gc/ft = 1.54286 mm ; elastic limit = 1.667e-05 mm (92571x smaller)
+  ramp: 100 fine steps to 1.000e-03 (step 1.00e-05), then 700 steps to 8.000e-03 (step 1.00e-05)
+model=AT2  ell=0.01 mm  nx=400  h=0.0025 mm  h/ell=0.25
+  KHIA: --notch geom  khe hinh hoc, 200 nut nhan doi tren y = 0.5, x < 0.5 (ban sao y + 1e-08); khong dat d = 1
+  PHAN HOACH: --phanhoach mac-dinh --xao 0  nhan = 1  o so huu/ghost = [160000]/[0]  thieu = 0  crc = 3cc785af  cot qua y=0.5 khac nhan = 0/400
+  LUOI: --cell quad  (tu giac Q1)  so phan tu = 160000  so dinh = 161001
+  NHIEU LUOI: --jitter 0 --seed 0   (tat)
+  KHONG GIAN H: --hspace cg1nmax_xtip   (nhu cg1nmax, nhung nut trong ban kinh 2h quanh mui khia (0.5, 0.5): TB psi+ tam cac phan tu ke)
+  PHEP TACH NANG LUONG: --split amor
+  DIEU KIEN NGAM: --grip clamp  (u_x = 0 tren ca hai canh)
+  NOTCH DOFS (nhan 0, cuc bo) = 0   --notch geom
+  damage threshold H_crit = 1.3500e+02 ; ft^2/(2E) = 2.9167e-05
+  RESUME: chay tiep tu buoc 544 (diem kiem buoc 543)
+  XTIP: 15 nut trong 2h quanh (0.5, 0.5) dung TB psi+ tam phan tu
+  B NGUOI GHI (XUOI <- dung): nut tren n=272 f_gan(T)=0.000; nut duoi n=272 f_gan(B)=1.000; W=f_gan(B)-f_gan(T)=+1.000; nut tren mat n=17 ti le nguoi ghi o tren=1.000; ti le nguoi ghi phia x lon=0.970
+  B NGUOI GHI (NGUOC): nut tren n=272 f_gan(T)=1.000; nut duoi n=272 f_gan(B)=0.000; W=f_gan(B)-f_gan(T)=-1.000; nut tren mat n=17 ti le nguoi ghi o tren=0.000; ti le nguoi ghi phia x lon=0.029
+  step 544  u = 5.440e-03  F = 713.9530  d_tip = 0.138  a = 0.0306  H/Hc =     0.14  stagg = 38
+  B buoc 544: A_H=+2.671e-07 A_psiS=+2.679e-07 A_psiU=+2.767e-07 a_tip=0.00 ell tip=(nan,nan)
+  step 545  u = 5.450e-03  F = 714.9109  d_tip = 0.140  a = 0.0310  H/Hc =     0.14  stagg = 41
+  B buoc 545: A_H=+2.773e-07 A_psiS=+2.782e-07 A_psiU=+2.874e-07 a_tip=0.00 ell tip=(nan,nan)
+  step 546  u = 5.460e-03  F = 715.8494  d_tip = 0.141  a = 0.0313  H/Hc =     0.14  stagg = 44
+  B buoc 546: A_H=+2.879e-07 A_psiS=+2.890e-07 A_psiU=+2.987e-07 a_tip=0.00 ell tip=(nan,nan)
+  step 547  u = 5.470e-03  F = 716.7665  d_tip = 0.143  a = 0.0317  H/Hc =     0.14  stagg = 48
+  B buoc 547: A_H=+3.016e-07 A_psiS=+3.030e-07 A_psiU=+3.130e-07 a_tip=0.00 ell tip=(nan,nan)
+  step 548  u = 5.480e-03  F = 717.6488  d_tip = 0.145  a = 0.0322  H/Hc =     0.15  stagg = 55
+  B buoc 548: A_H=+3.128e-07 A_psiS=+3.145e-07 A_psiU=+3.278e-07 a_tip=0.00 ell tip=(nan,nan)
+  step 549  u = 5.490e-03  F = 718.4830  d_tip = 0.147  a = 0.0327  H/Hc =     0.15  stagg = 64
+  B buoc 549: A_H=+3.316e-07 A_psiS=+3.338e-07 A_psiU=+3.488e-07 a_tip=0.00 ell tip=(nan,nan)
+  step 550  u = 5.500e-03  F = 719.2024  d_tip = 0.150  a = 0.0333  H/Hc =     0.15  stagg = 90
+  B buoc 550: A_H=+3.492e-07 A_psiS=+3.520e-07 A_psiU=+3.738e-07 a_tip=0.00 ell tip=(nan,nan)
+  step 551  u = 5.510e-03  F = 719.3630  d_tip = 0.156  a = 0.0345  H/Hc =     0.16  stagg = 200
+  B buoc 551: A_H=+3.821e-07 A_psiS=+3.877e-07 A_psiU=+4.275e-07 a_tip=0.00 ell tip=(nan,nan)
+  step 552  u = 5.520e-03  F = 400.5119  d_tip = 1.000  a = 0.3984  H/Hc =  3330.00  stagg = 200
+  B buoc 552: A_H=+4.451e-01 A_psiS=+4.870e-01 A_psiU=+9.486e-01 a_tip=22.60 ell tip=(0.7250,0.5025)
+  step 553  u = 5.530e-03  F =   0.0312  d_tip = 1.000  a = 0.8035  H/Hc =  5113.63  stagg = 184
+  B buoc 553: A_H=+4.566e-01 A_psiS=+4.828e-01 A_psiU=+9.386e-01 a_tip=50.31 ell tip=(1.0000,0.5075)
+  load has fallen below 25 % of peak -- stopping
+
+============================================================
+  model AT2   ell = 0.01 mm
+  PEAK LOAD = 719.3630 N/mm   at step 551 of 553
+  nominal peak stress = 719.3630 MPa   (f_t = 3.5 MPa)
+  expected for a half-ligament notch: 1.750 MPa
+  final load = 0.0 % of peak ; final d ahead of the tip = 1.000 ; crack extension = 0.8035 mm (80.4 ell)
+  fracture peak confirmed: load fell past 60 % and a crack ran
+  wrote loaddisp_KG_xtip_geo_nx400_n1.txt
+============================================================
+=== EXIT=0 2026-12-09T08:44:37Z
