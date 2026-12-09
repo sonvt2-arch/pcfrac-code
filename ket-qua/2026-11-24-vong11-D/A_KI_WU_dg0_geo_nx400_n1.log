@@ -1623,3 +1623,56 @@ model=WU  ell=0.01 mm  nx=400  h=0.0025 mm  h/ell=0.25
 [0]PETSC ERROR: to get more information on the crash.
 Abort(59) on node 0 (rank 0 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 59) - process 0
 === EXIT=124 2026-12-09T10:42:22Z
+=== CHANG 4 2026-12-09T10:44:25Z --resume (GitHub Actions)
+=== MAY: 4 nhan;  AMD EPYC 9V74 80-Core Processor
+  w_c = 2Gc/ft = 1.54286 mm ; elastic limit = 1.667e-05 mm (92571x smaller)
+  ramp: 100 fine steps to 3.000e-03 (step 3.00e-05), then 1400 steps to 3.000e+00 (step 2.14e-03)
+model=WU  ell=0.01 mm  nx=400  h=0.0025 mm  h/ell=0.25
+  KHIA: --notch geom  khe hinh hoc, 200 nut nhan doi tren y = 0.5, x < 0.5 (ban sao y + 1e-08); khong dat d = 1
+  PHAN HOACH: --phanhoach mac-dinh --xao 0  nhan = 1  o so huu/ghost = [160000]/[0]  thieu = 0  crc = 3cc785af  cot qua y=0.5 khac nhan = 0/400
+  LUOI: --cell quad  (tu giac Q1)  so phan tu = 160000  so dinh = 161001
+  NHIEU LUOI: --jitter 0 --seed 0   (tat)
+  KHONG GIAN H: --hspace dg0
+  PHEP TACH NANG LUONG: --split amor
+  Wu cohesive: a1 = 5893280.18
+  DIEU KIEN NGAM: --grip clamp  (u_x = 0 tren ca hai canh)
+  NOTCH DOFS (nhan 0, cuc bo) = 0   --notch geom
+  damage threshold H_crit = 2.9167e-05 ; ft^2/(2E) = 2.9167e-05
+  RESUME: thu tu bac tu do khac, anh xa lai theo toa do
+  RESUME: chay tiep tu buoc 773 (diem kiem buoc 772)
+  B NGUOI GHI (XUOI <- dung): nut tren n=272 f_gan(T)=0.000; nut duoi n=272 f_gan(B)=1.000; W=f_gan(B)-f_gan(T)=+1.000; nut tren mat n=17 ti le nguoi ghi o tren=1.000; ti le nguoi ghi phia x lon=0.970
+  B NGUOI GHI (NGUOC): nut tren n=272 f_gan(T)=1.000; nut duoi n=272 f_gan(B)=0.000; W=f_gan(B)-f_gan(T)=-1.000; nut tren mat n=17 ti le nguoi ghi o tren=0.000; ti le nguoi ghi phia x lon=0.029
+  step 773  u = 1.444e+00  F =   0.5197  d_tip = 0.771  a = 0.6121  H/Hc = 95295043790980.73  stagg = 28
+  B buoc 773: A_H=+7.554e-01 A_psiS=+8.529e-01 A_psiU=+8.529e-01 a_tip=0.00 ell tip=(nan,nan)
+  step 774  u = 1.446e+00  F =   0.5135  d_tip = 0.774  a = 0.6140  H/Hc = 97224918711307.97  stagg = 27
+  B buoc 774: A_H=+7.585e-01 A_psiS=+8.563e-01 A_psiU=+8.564e-01 a_tip=0.00 ell tip=(nan,nan)
+  step 775  u = 1.448e+00  F =   0.5072  d_tip = 0.777  a = 0.6159  H/Hc = 99215246035564.12  stagg = 27
+  B buoc 775: A_H=+7.616e-01 A_psiS=+8.597e-01 A_psiU=+8.598e-01 a_tip=0.00 ell tip=(nan,nan)
+  step 776  u = 1.450e+00  F =   0.5009  d_tip = 0.780  a = 0.6178  H/Hc = 101264601724135.39  stagg = 27
+  B buoc 776: A_H=+7.645e-01 A_psiS=+8.630e-01 A_psiU=+8.631e-01 a_tip=0.00 ell tip=(nan,nan)
+  step 777  u = 1.452e+00  F =   0.4945  d_tip = 0.783  a = 0.6198  H/Hc = 103374822360435.55  stagg = 27
+  B buoc 777: A_H=+7.674e-01 A_psiS=+8.662e-01 A_psiU=+8.663e-01 a_tip=0.00 ell tip=(nan,nan)
+  step 778  u = 1.454e+00  F =   0.4881  d_tip = 0.786  a = 0.6218  H/Hc = 105548081115623.05  stagg = 27
+  B buoc 778: A_H=+7.703e-01 A_psiS=+8.693e-01 A_psiU=+8.694e-01 a_tip=0.00 ell tip=(nan,nan)
+  step 779  u = 1.457e+00  F =   0.4816  d_tip = 0.788  a = 0.6238  H/Hc = 107786570446661.77  stagg = 27
+  B buoc 779: A_H=+7.731e-01 A_psiS=+8.724e-01 A_psiU=+8.724e-01 a_tip=0.00 ell tip=(nan,nan)
+  step 780  u = 1.459e+00  F =   0.4752  d_tip = 0.791  a = 0.6258  H/Hc = 110095359257775.67  stagg = 28
+  B buoc 780: A_H=+7.758e-01 A_psiS=+8.753e-01 A_psiU=+8.753e-01 a_tip=0.00 ell tip=(nan,nan)
+  step 781  u = 1.461e+00  F =   0.4686  d_tip = 0.794  a = 0.6278  H/Hc = 112471437346739.84  stagg = 28
+  B buoc 781: A_H=+7.785e-01 A_psiS=+8.782e-01 A_psiU=+8.782e-01 a_tip=0.00 ell tip=(nan,nan)
+  step 782  u = 1.463e+00  F =   0.4620  d_tip = 0.797  a = 0.6298  H/Hc = 114919823666698.11  stagg = 28
+  B buoc 782: A_H=+7.811e-01 A_psiS=+8.810e-01 A_psiU=+8.810e-01 a_tip=0.00 ell tip=(nan,nan)
+  step 783  u = 1.465e+00  F =   0.4554  d_tip = 0.800  a = 0.6319  H/Hc = 117443547935348.17  stagg = 28
+  B buoc 783: A_H=+7.837e-01 A_psiS=+8.837e-01 A_psiU=+8.837e-01 a_tip=0.00 ell tip=(nan,nan)
+  load has fallen below 25 % of peak -- stopping
+
+============================================================
+  model WU   ell = 0.01 mm
+  PEAK LOAD = 1.8478 N/mm   at step 72 of 783
+  nominal peak stress = 1.8478 MPa   (f_t = 3.5 MPa)
+  expected for a half-ligament notch: 1.750 MPa
+  final load = 24.6 % of peak ; final d ahead of the tip = 0.800 ; crack extension = 0.6319 mm (63.2 ell)
+  fracture peak confirmed: load fell past 60 % and a crack ran
+  wrote loaddisp_KI_WU_dg0_geo_nx400_n1.txt
+============================================================
+=== EXIT=0 2026-12-09T11:16:58Z
