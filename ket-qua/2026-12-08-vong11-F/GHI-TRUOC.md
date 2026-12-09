@@ -30,3 +30,9 @@ Chuỗi cạn mà chưa xong → kích hoạt lại cùng `ds`.
   - còn lại: "lẫn".
 - Kết luận chung: hai lưới cùng phán quyết thì lấy phán quyết đó; khác nhau → "lẫn (phụ thuộc lưới)". θ báo kèm, không vào phán quyết.
 - Ca không xong: báo, không vào phán quyết. Không viết vào bài báo.
+
+## Theo dõi
+- 09/12 10h30 (session mẹ): KF nx400 chạy lại từ đầu ở chặng 3, 5 ("PHAN HOACH KHAC"): với dg1nut mỗi nút có 4 bậc tự do H trùng toạ độ,
+  `_ck_remap` không ánh xạ được khi máy khác đổi thứ tự bậc tự do. Sửa `_H_xyz` (chỉ nhánh dg1nut): khoá điểm kiểm = toạ độ bậc tự do đẩy 1/4 về tâm
+  phần tử của nó (duy nhất). Không đổi phép tính nào (chỉ khoá ghi/đọc điểm kiểm); các sơ đồ khác không đổi. Huỷ run 48008564077 (nx200 đã xong ở run đó),
+  chạy lại riêng nx400 từ đầu: `.github/chay-noi-vong11-F2.json`. Quy tắc đo không đổi.

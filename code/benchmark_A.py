@@ -525,6 +525,12 @@ def _H_xyz():
     """Toa do bac tu do cua V_H.  Phan tu cau phuong khong co toa do bac tu do
     trong DOLFINx, nen voi quad tinh toa do vat ly cua tung diem cau phuong qua
     phep anh xa hinh hoc, xep theo dofmap (cuc bo, ca ghost)."""
+    if args.hspace == "dg1nut":
+        # Nut dung chung cho 4 bac tu do trung toa do -> _ck_remap khong anh xa duoc khi
+        # doi may; day moi bac tu do 1/4 ve tam phan tu cua no de toa do thanh duy nhat.
+        _c = V_H.tabulate_dof_coordinates(); _dm = V_H.dofmap.list
+        _x = _c.copy(); _x[_dm] = _c[_dm] + 0.25 * (_c[_dm].mean(axis=1, keepdims=True) - _c[_dm])
+        return _x
     if args.hspace != "quad":
         return V_H.tabulate_dof_coordinates()
     _pts = _QPTS
