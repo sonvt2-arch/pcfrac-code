@@ -66,7 +66,7 @@ except ImportError:
 
 # ---------------------------------------------------------------- parameters
 p = argparse.ArgumentParser()
-p.add_argument("--model", choices=["AT2", "WU"], default="WU")
+p.add_argument("--model", choices=["AT2", "WU", "AT1"], default="WU")
 p.add_argument("--ell", type=float, default=0.02, help="mm")
 p.add_argument("--nx", type=int, default=0, help="0 = choose from ell")
 p.add_argument("--steps", type=int, default=60)
@@ -750,6 +750,17 @@ if args.model == "AT2":
         return dd ** 2
     def g(dd):
         return (1.0 - dd) ** 2 + 1e-7
+elif args.model == "AT1":
+    # Vong 12-J: AT1 (Pham-Amor-Marigo-Maurini 2011): w(d) = d, c_w = 8/3, g nhu AT2.
+    # Co nguong dan hoi: d = 0 cho den khi H = 3 Gc/(16 ell), tuc sigma_c = sqrt(3 E Gc/(8 ell))
+    # mot truc.  Can rang buoc 0 <= d <= 1 trong bo giai (vinewtonrsls, chan duoi d_old >= 0).
+    if not _SNES_STYLE:
+        raise SystemExit("AT1 can bo giai bat dang thuc vinewtonrsls (_SNES_STYLE)")
+    c_w = 8.0 / 3.0                             # normalisation for w(d)=d
+    def w(dd):
+        return dd
+    def g(dd):
+        return (1.0 - dd) ** 2 + 1e-7
 else:
     # Wu (2017) cohesive: g(d) = (1-d)^2 / [(1-d)^2 + a1 d (1 + a2 d)]
     # with a1 = 4 E Gc / (pi ell ft^2).  a2 = -0.5 gives linear softening.
@@ -769,6 +780,8 @@ def _g_num(arr):
     """g(d) evaluated on a numpy array -- used only for the staggered
     convergence test, so it must match g() above exactly."""
     a = np.clip(arr, 0.0, 1.0)
+    if args.model == "AT1":
+        return (1.0 - a) ** 2 + 1e-7
     if args.model == "AT2":
         return (1.0 - a) ** 2 + 1e-7
     num = (1.0 - a) ** 2
@@ -1039,6 +1052,11 @@ Gamma0 = None
 # normalisation a1 and the constant c_w belong to the same model.
 if args.model == "WU":
     H_crit = 2.0 * Gc / (np.pi * ell * a1)
+elif args.model == "AT1":
+    H_crit = 3.0 * Gc / (16.0 * ell)
+    if comm.rank == 0:
+        print(f"  AT1: nguong H_c = 3Gc/(16 ell) = {H_crit:.4e} ; "
+              f"sigma_c = sqrt(3 E Gc/(8 ell)) = {np.sqrt(3*E0*Gc/(8*ell)):.4f}")
 else:
     H_crit = Gc / (2.0 * ell)
 if comm.rank == 0:
