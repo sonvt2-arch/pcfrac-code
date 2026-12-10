@@ -147,6 +147,9 @@ p.add_argument("--maxbad", type=int, default=20,
 p.add_argument("--dmaxit", type=int, default=40,
                help="(vong 11-C) tran so vong SNES/Newton cua bai toan hu hong (mac dinh 40 nhu cu). "
                     "Vong 11-A nx800: nhieu buoc SNES=-5 (het 40 vong); co nay de kiem anh huong toi dinh tai")
+p.add_argument("--stagtol", type=float, default=None,
+               help="(vong 12-I) dung sai so le CHAT HON: thoat khi max|dg| < 1e-6 VA < STAGTOL; "
+                    "mac dinh tat (giu nguyen 1e-6 nhu cu)")
 p.add_argument("--out", default=None)
 args = p.parse_args()
 if args.ghi_nguoc and (args.hspace != "cg1" or not args.do_B):
@@ -1209,7 +1212,7 @@ for step in range(start_step, args.steps + 1):
         go = _g_num(d_old.x.array)
         dd = float(np.max(np.abs(gn - go))) if gn.size else 0.0
         dd = comm.allreduce(dd, op=MPI.MAX)
-        if dd < 1e-6:
+        if dd < 1e-6 and (args.stagtol is None or dd < args.stagtol):
             break
 
     if step in (1, 40):
