@@ -38,3 +38,6 @@ các bước trước đó nên không đổi F_max); ca nx400 chạy 4 nhân (1
   - còn lại → **"lẫn"**; báo kèm max|Δe_A| và max|Δe_B| (mô tả, không đổi phán quyết).
 - Kết luận chung dựa trên cg1nmax; cg1nmean báo kèm. Ca không xong (chưa qua đỉnh): báo, cặp liên quan bỏ khỏi phán
   quyết (phán quyết dựa trên các cặp còn lại nếu còn ≥ 1 cặp A và ≥ 1 cặp B, không thì "chưa đủ"). Không viết vào bài báo.
+
+## Theo dõi
+Run chính: 48601682975 (chặng 1 bắt đầu 10/12 17:16 UTC, 9 ca đang chạy).
