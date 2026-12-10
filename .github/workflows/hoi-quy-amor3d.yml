@@ -29,7 +29,7 @@ jobs:
         run: |
           set +e
           git config --global --add safe.directory "$GITHUB_WORKSPACE"
-          git show ac6833a3195f56cfb29705f0a9d68ff540d5d563:code/benchmark_A.py > benchmark_A_cu.py; git fetch -q origin claude/split-amor3d && git show FETCH_HEAD:code/benchmark_A.py > benchmark_A_p.py
+          git show 3604f95e6cc22b0dd26836e175073a2b8f13212f:code/benchmark_A.py > benchmark_A_cu.py; git fetch -q origin claude/split-amor3d && git show FETCH_HEAD:code/benchmark_A.py > benchmark_A_p.py
           D=../ket-qua/2026-12-10-vong12-P/hoi-quy; mkdir -p $D
           echo "=== MAY: $(nproc) nhan; $(grep -m1 "model name" /proc/cpuinfo | cut -d: -f2)" | tee $D/ket-luan.txt
           M="--model AT2 --ell 0.01 --nx 200 --grip clamp --split amor --sharpnotch --E 210000 --nu 0.3 --Gc 2.7 --n1 100 --u1 0.001 --load tension --steps 40 --umax 0.008 --notch geom"

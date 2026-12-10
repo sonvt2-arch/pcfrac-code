@@ -10,6 +10,7 @@ amor: μ(|ε|² − tr²/2)).
 ## Mã
 `code/benchmark_A.py`: thêm "amor3d" vào choices của `--split` và một nhánh `if args.split == "amor3d"` trước nhánh amor; không đổi lệnh nào khác.
 Nhánh `claude/split-amor3d`. Hồi quy `.github/workflows/hoi-quy-amor3d.yml`: mã cũ (ac6833a3195f56cfb29705f0a9d68ff540d5d563) vs mới, 40 bước nx200 khe hình học,
+- 10/12 18h45: lần hồi quy 1 (run 48607124231) trùng từng byte nhưng gốc ac6833a đã cũ (main có thêm AT1, udeg…); dựng lại nhánh trên main 3604f95e6cc22b0dd26836e175073a2b8f13212f, chạy lại hồi quy với gốc đó trước khi gộp.
 dg0 và cg1nmax, so từng byte loaddisp và H-INVARIANT; thử khói amor3d 5 bước. Gộp vào main CHỈ khi trùng từng byte và khói EXIT=0.
 (Dòng in "BIEN THE CHAN DOAN" vẫn in cho amor3d vì không đổi lệnh in cũ — bỏ qua.)
 
