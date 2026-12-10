@@ -1,0 +1,70 @@
+name: Hoi quy ft (vong 12-E)
+
+# Vong 12-E (10/12/2026): them --ft.  Hoi quy ma CU (0261b8b) vs MOI (ref chay), 1 nhan, nx200 khe hinh hoc,
+# 20 buoc, KHONG dat --ft; so tung byte loaddisp va H-INVARIANT.  Kem thu khoi bo tham so nhat quan 8 buoc.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  hoi-quy:
+    runs-on: ubuntu-latest
+    container: dolfinx/dolfinx:stable
+    timeout-minutes: 300
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Cai git
+        run: (command -v git || (apt-get update -qq && apt-get install -y -qq git)) >/dev/null
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Hoi quy cu / moi
+        working-directory: code
+        run: |
+          set +e
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          git show 0261b8bff37fa43663559fa84ac1cb4f2e939146:code/benchmark_A.py > benchmark_A_cu.py
+          D=../ket-qua/2026-12-10-vong12-E/hoi-quy; mkdir -p $D
+          echo "=== MAY: $(nproc) nhan; ma moi = $(git rev-parse HEAD)" | tee $D/ket-luan.txt
+          G="--ell 0.01 --nx 200 --grip clamp --split amor --sharpnotch --load tension --notch geom"
+          declare -A CA
+          CA[WUmd_dg0]="--model WU $G --n1 15 --steps 20 --hspace dg0"
+          CA[WUmd_cg1]="--model WU $G --n1 15 --steps 20 --hspace cg1"
+          CA[WUmd_cg1nmax]="--model WU $G --n1 15 --steps 20 --hspace cg1nmax"
+          CA[WUmd_cg1nmean]="--model WU $G --n1 15 --steps 20 --hspace cg1nmean"
+          CA[WUlai_dg0]="--model WU $G --E 210000 --nu 0.3 --Gc 2.7 --n1 100 --u1 0.003 --steps 20 --umax 3.0 --hspace dg0"
+          CA[AT2_dg0]="--model AT2 $G --E 210000 --nu 0.3 --Gc 2.7 --n1 100 --u1 0.001 --steps 20 --umax 0.008 --hspace dg0"
+          for k in WUmd_dg0 WUmd_cg1 WUmd_cg1nmax WUmd_cg1nmean WUlai_dg0 AT2_dg0; do
+            for n in cu moi; do
+              s=benchmark_A.py; [ $n = cu ] && s=benchmark_A_cu.py
+              T=HE_${k}_$n
+              mpirun -n 1 python3 -u $s ${CA[$k]} --out $T > $D/A_$T.log 2>&1
+              echo "--- $T EXIT=$?" | tee -a $D/ket-luan.txt
+              cp -f loaddisp_$T.txt $D/
+            done
+            B=HE_$k
+            if cmp -s $D/loaddisp_${B}_cu.txt $D/loaddisp_${B}_moi.txt && \
+               diff <(grep H-INVARIANT $D/A_${B}_cu.log) <(grep H-INVARIANT $D/A_${B}_moi.log) >/dev/null && \
+               [ -n "$(grep H-INVARIANT $D/A_${B}_cu.log)" ] && [ -s $D/loaddisp_${B}_cu.txt ]; then
+              echo "$B: cu vs moi: TRUNG TUNG BYTE (loaddisp va H-INVARIANT)" | tee -a $D/ket-luan.txt
+            else
+              echo "$B: cu vs moi: KHAC" | tee -a $D/ket-luan.txt
+            fi
+          done
+          T=HE_khoi_ft
+          mpirun -n 1 python3 -u benchmark_A.py --model WU --ell 0.01 --nx 200 --grip clamp --split amor --sharpnotch --E 33000 --nu 0.2 --Gc 2.55e-4 --ft 2.9 --n1 200 --u1 2e-4 --load tension --steps 600 --umax 1.4e-3 --notch geom --hspace cg1nmax --dung-buoc 8 --out $T > $D/A_$T.log 2>&1
+          echo "--- $T EXIT=$?" | tee -a $D/ket-luan.txt; cp -f loaddisp_$T.txt $D/ 2>/dev/null
+          grep -h "w_c\|H_crit\|Wu cohesive\|step   8" $D/A_$T.log | tee -a $D/ket-luan.txt
+      - name: Commit
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add ket-qua/2026-12-10-vong12-E || exit 0
+          git commit -qm "Actions: hoi quy ft vong 12-E (run ${{ github.run_id }})" || exit 0
+          for i in 1 2 3 4 5; do (git pull -q --rebase -X theirs || git rebase --abort) && git push -q && break; sleep $((3*i)); done
