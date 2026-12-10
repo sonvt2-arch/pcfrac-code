@@ -1537,3 +1537,42 @@ model=AT2  ell=0.01 mm  nx=800  h=0.0013 mm  h/ell=0.12
 [0]PETSC ERROR: to get more information on the crash.
 Abort(59) on node 0 (rank 0 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 59) - process 0
 === EXIT=124 2026-12-10T01:27:00Z
+=== CHANG 1 2026-12-10T02:27:37Z --resume (GitHub Actions)
+=== MAY: 4 nhan;  AMD EPYC 9V45 96-Core Processor
+[warn] nx = 800 (nguoi dung dat, vuot tran cu 400); so nut = 641601 -- theo doi RAM
+  w_c = 2Gc/ft = 1.54286 mm ; elastic limit = 1.667e-05 mm (92571x smaller)
+  ramp: 100 fine steps to 1.000e-03 (step 1.00e-05), then 700 steps to 8.000e-03 (step 1.00e-05)
+model=AT2  ell=0.01 mm  nx=800  h=0.0013 mm  h/ell=0.12
+  KHIA: --notch geom  khe hinh hoc, 400 nut nhan doi tren y = 0.5, x < 0.5 (ban sao y + 1e-08); khong dat d = 1
+  PHAN HOACH: --phanhoach mac-dinh --xao 0  nhan = 4  o so huu/ghost = [160554, 160022, 159537, 159887]/[854, 419, 512, 817]  thieu = 0  crc = 3e4ef347  cot qua y=0.5 khac nhan = 402/800
+  LUOI: --cell quad  (tu giac Q1)  so phan tu = 640000  so dinh = 642001
+  NHIEU LUOI: --jitter 0 --seed 0   (tat)
+  KHONG GIAN H: --hspace quad   (H tai diem cau phuong, bac 2)
+  PHEP TACH NANG LUONG: --split amor
+  DIEU KIEN NGAM: --grip clamp  (u_x = 0 tren ca hai canh)
+  NOTCH DOFS (nhan 0, cuc bo) = 0   --notch geom
+  damage threshold H_crit = 1.3500e+02 ; ft^2/(2E) = 2.9167e-05
+  RESUME: chay tiep tu buoc 540 (diem kiem buoc 539)
+  B NGUOI GHI (XUOI <- dung): nut tren n=1056 f_gan(T)=0.014; nut duoi n=1056 f_gan(B)=1.000; W=f_gan(B)-f_gan(T)=+0.986; nut tren mat n=33 ti le nguoi ghi o tren=1.000; ti le nguoi ghi phia x lon=0.765
+  B NGUOI GHI (NGUOC): nut tren n=1056 f_gan(T)=0.988; nut duoi n=1056 f_gan(B)=0.000; W=f_gan(B)-f_gan(T)=-0.988; nut tren mat n=33 ti le nguoi ghi o tren=0.030; ti le nguoi ghi phia x lon=0.239
+  step 540  u = 5.400e-03  F = 595.3962  d_tip = 1.000  a = 0.1339  H/Hc =  6221.00  stagg = 200  SNES=-5
+  B buoc 540: A_H=+8.636e-01 A_psiS=+9.994e-01 A_psiU=+9.994e-01 a_tip=7.43 ell tip=(0.5737,0.5012)
+  step 541  u = 5.410e-03  F = 405.8092  d_tip = 1.000  a = 0.3097  H/Hc = 14781.03  stagg = 200  SNES=-5
+  B buoc 541: A_H=+9.339e-01 A_psiS=+9.999e-01 A_psiU=+9.999e-01 a_tip=21.93 ell tip=(0.7188,0.5012)
+  step 542  u = 5.420e-03  F = 263.6318  d_tip = 1.000  a = 0.4453  H/Hc = 17810.54  stagg = 200  SNES=-5
+  B buoc 542: A_H=+9.441e-01 A_psiS=+9.999e-01 A_psiU=+9.999e-01 a_tip=33.30 ell tip=(0.8325,0.5012)
+  step 543  u = 5.430e-03  F =   0.2663  d_tip = 1.000  a = 0.6441  H/Hc = 19721.82  stagg = 196  SNES=-5
+  B buoc 543: A_H=+9.487e-01 A_psiS=+1.000e+00 A_psiU=+1.000e+00 a_tip=50.26 ell tip=(1.0000,0.5062)
+  load has fallen below 25 % of peak -- stopping
+
+============================================================
+  model AT2   ell = 0.01 mm
+  PEAK LOAD = 707.4077 N/mm   at step 539 of 543
+  nominal peak stress = 707.4077 MPa   (f_t = 3.5 MPa)
+  expected for a half-ligament notch: 1.750 MPa
+  final load = 0.0 % of peak ; final d ahead of the tip = 1.000 ; crack extension = 0.6441 mm (64.4 ell)
+  fracture peak confirmed: load fell past 60 % and a crack ran
+  *** 319 of 543 steps had a failed damage solve
+  wrote loaddisp_KD_quad_geo_nx800_n4.txt
+============================================================
+=== EXIT=0 2026-12-10T07:46:03Z
