@@ -1,0 +1,72 @@
+name: Hoi quy udeg (vong 12-O)
+
+# Vong 12-O (10/12/2026): them --udeg 2 (chuyen vi bac hai).  Hoi quy ma CU (main 5094250) vs MOI,
+# 1 nhan, SENT amor nx200 khe hinh hoc 40 buoc, dg0 / cg1nmax / quad; so tung byte loaddisp va
+# H-INVARIANT.  Thu khoi --udeg 2: dg0/cg1nmax/quad 5 buoc 1 nhan, dg0 5 buoc 2 nhan.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  hoi-quy:
+    runs-on: ubuntu-latest
+    container: dolfinx/dolfinx:stable
+    timeout-minutes: 300
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Cai git
+        run: (command -v git || (apt-get update -qq && apt-get install -y -qq git)) >/dev/null
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Hoi quy cu / moi + khoi udeg 2
+        working-directory: code
+        run: |
+          set +e
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          git show 50942506ed1a355fe08a0400486f8c5f02751af3:code/benchmark_A.py > benchmark_A_cu.py
+          D=../ket-qua/2026-12-10-vong12-O/hoi-quy; mkdir -p $D
+          echo "=== MAY: $(nproc) nhan; $(grep -m1 "model name" /proc/cpuinfo | cut -d: -f2)" | tee $D/ket-luan.txt
+          M="--model AT2 --ell 0.01 --nx 200 --grip clamp --split amor --sharpnotch --E 210000 --nu 0.3 --Gc 2.7 --n1 100 --u1 0.001 --load tension --steps 40 --umax 0.008 --notch geom"
+          for c in dg0 cg1nmax quad; do
+            for n in cu moi; do
+              s=benchmark_A.py; [ $n = cu ] && s=benchmark_A_cu.py
+              T=HO_${c}_$n
+              mpirun -n 1 python3 -u $s $M --hspace $c --out $T > $D/A_$T.log 2>&1
+              echo "--- $T EXIT=$?" | tee -a $D/ket-luan.txt
+              cp -f loaddisp_$T.txt $D/
+            done
+            B=HO_${c}
+            if cmp -s $D/loaddisp_${B}_cu.txt $D/loaddisp_${B}_moi.txt && \
+               diff <(grep H-INVARIANT $D/A_${B}_cu.log) <(grep H-INVARIANT $D/A_${B}_moi.log) >/dev/null && \
+               [ -n "$(grep H-INVARIANT $D/A_${B}_cu.log)" ]; then
+              echo "$B: cu vs moi: TRUNG TUNG BYTE (loaddisp va H-INVARIANT)" | tee -a $D/ket-luan.txt
+            else
+              echo "$B: cu vs moi: KHAC" | tee -a $D/ket-luan.txt
+            fi
+          done
+          K=${M/--steps 40/--steps 5}
+          for c in dg0 cg1nmax quad; do
+            T=HO_u2_${c}_khoi
+            mpirun -n 1 python3 -u benchmark_A.py $K --hspace $c --udeg 2 --out $T > $D/A_$T.log 2>&1
+            echo "--- $T EXIT=$?" | tee -a $D/ket-luan.txt; cp -f loaddisp_$T.txt $D/
+            grep -h "CHUYEN VI\|UDEG2\|KHONG GIAN H\|step   1 " $D/A_$T.log | tee -a $D/ket-luan.txt
+          done
+          T=HO_u2_dg0_khoi_n2
+          mpirun -n 2 python3 -u benchmark_A.py $K --hspace dg0 --udeg 2 --out $T > $D/A_$T.log 2>&1
+          echo "--- $T EXIT=$?" | tee -a $D/ket-luan.txt; cp -f loaddisp_$T.txt $D/
+          grep -h "step   5 " $D/A_HO_u2_dg0_khoi.log $D/A_$T.log | tee -a $D/ket-luan.txt
+          echo "Q1 buoc 1: $(grep -h 'step   1 ' $D/A_HO_dg0_moi.log)" | tee -a $D/ket-luan.txt
+      - name: Commit
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add ket-qua/2026-12-10-vong12-O || exit 0
+          git commit -qm "Actions: hoi quy udeg (run ${{ github.run_id }})" || exit 0
+          for i in 1 2 3 4 5; do (git pull -q --rebase -X theirs || git rebase --abort) && git push -q && break; sleep $((3*i)); done
