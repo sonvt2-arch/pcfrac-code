@@ -1,0 +1,86 @@
+name: Hoi quy jitter-geom (vong 12-L)
+
+# Vong 12-L (10/12/2026): cho --jitter voi --notch geom (nhanh vong12-L-jitter-geom, d856537).
+# Hoi quy ma CU (a22b767) vs MOI, 1 nhan, SENT amor nx200 khe hinh hoc 40 buoc, jitter 0, dg0 va cg1nmax;
+# so tung byte loaddisp va H-INVARIANT.  Kem thu khoi --jitter 0.2 --seed 1 dg0 5 buoc 1 va 2 nhan,
+# va kiem toa do: hai ban sao nut khe cung (x), nut khe/mui khia khong dich, nut y=0.5 x>0.5 co dich.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  hoi-quy:
+    runs-on: ubuntu-latest
+    container: dolfinx/dolfinx:stable
+    timeout-minutes: 300
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Cai git
+        run: (command -v git || (apt-get update -qq && apt-get install -y -qq git)) >/dev/null
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Hoi quy cu / moi + khoi
+        working-directory: code
+        run: |
+          set +e
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          git fetch -q origin vong12-L-jitter-geom
+          git show a22b76791e13e7341e0b432f8fb07d8d5963d77a:code/benchmark_A.py > benchmark_A_cu.py
+          git show d8565371d70489389932796305ef15f5b437655f:code/benchmark_A.py > benchmark_A_moi.py
+          D=../ket-qua/2026-12-10-vong12-L/hoi-quy; mkdir -p $D
+          echo "=== MAY: $(nproc) nhan; $(grep -m1 "model name" /proc/cpuinfo | cut -d: -f2)" | tee $D/ket-luan.txt
+          M="--model AT2 --ell 0.01 --nx 200 --grip clamp --split amor --sharpnotch --E 210000 --nu 0.3 --Gc 2.7 --n1 100 --u1 0.001 --load tension --steps 40 --umax 0.008 --notch geom"
+          for c in dg0 cg1nmax; do
+            for n in cu moi; do
+              T=HL_${c}_$n
+              mpirun -n 1 python3 -u benchmark_A_$n.py $M --hspace $c --out $T > $D/A_$T.log 2>&1
+              echo "--- $T EXIT=$?" | tee -a $D/ket-luan.txt
+              cp -f loaddisp_$T.txt $D/
+            done
+            cd $D; B=HL_${c}
+            if cmp -s loaddisp_${B}_cu.txt loaddisp_${B}_moi.txt && \
+               diff <(grep H-INVARIANT A_${B}_cu.log) <(grep H-INVARIANT A_${B}_moi.log) >/dev/null && \
+               [ -n "$(grep H-INVARIANT A_${B}_cu.log)" ]; then
+              echo "$B: cu vs moi: TRUNG TUNG BYTE (loaddisp va H-INVARIANT)" | tee -a ket-luan.txt
+            else
+              echo "$B: cu vs moi: KHAC" | tee -a ket-luan.txt
+            fi
+            cd - >/dev/null
+          done
+          for np_ in 1 2; do
+            T=HL_khoi_j02_n$np_
+            timeout 30m mpirun -n $np_ python3 -u benchmark_A_moi.py ${M/--steps 40/--steps 5} --hspace dg0 --jitter 0.2 --seed 1 --out $T > $D/A_$T.log 2>&1
+            echo "--- $T EXIT=$?" | tee -a $D/ket-luan.txt; cp -f loaddisp_$T.txt $D/
+            grep -h "NHIEU LUOI\|KHIA" $D/A_$T.log | tee -a $D/ket-luan.txt; tail -2 $D/loaddisp_$T.txt | tee -a $D/ket-luan.txt
+          done
+          echo "ky vong so nut dich nx200 = (nx-1)^2 - nx/2 = 39501" | tee -a $D/ket-luan.txt
+          # kiem toa do bang cach goi lai ham bam cua ma moi tren toa do goc
+          python3 - <<'PY' 2>&1 | tee -a $D/ket-luan.txt
+          import numpy as np
+          nx=200; h=1/nx; m=nx//2; frac=0.2; seed=1
+          I,J=np.meshgrid(np.arange(nx+1),np.arange(nx+1))
+          X=np.stack([I.ravel()/nx,J.ravel()/nx],1)
+          Xd=np.stack([np.arange(m)/nx,np.full(m,0.5+1e-8)],1); X=np.concatenate([X,Xd])
+          def sm(z):
+              z=z+np.uint64(0x9E3779B97F4A7C15); z=(z^(z>>np.uint64(30)))*np.uint64(0xBF58476D1CE4E5B9)
+              z=(z^(z>>np.uint64(27)))*np.uint64(0x94D049BB133111EB); return z^(z>>np.uint64(31))
+          ii=np.rint(X[:,0]/h).astype(np.int64); jj=np.rint(X[:,1]/h).astype(np.int64); xg,yg=ii*h,jj*h
+          fx=(ii<=0)|(ii>=nx)|(jj<=0)|(jj>=nx)|((np.abs(yg-0.5)<0.4*h)&(xg<0.5+0.4*h))
+          print("kiem toa do (chep tieu chi): nut dich =",int((~fx).sum()),
+                " ban sao co dinh:",bool(fx[-m:].all())," nut goc khe+mui co dinh:",bool(fx[(jj==m)&(ii<=m)][:m+1].all()),
+                " nut y=0.5 x>0.5 trong dich:",int((~fx[:(nx+1)**2][(J.ravel()==m)&(I.ravel()>m)&(I.ravel()<nx)]).sum()),"/",nx-m-1)
+          PY
+      - name: Commit
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add ket-qua/2026-12-10-vong12-L || exit 0
+          git commit -qm "Actions: hoi quy jitter-geom 12-L (run ${{ github.run_id }})" || exit 0
+          for i in 1 2 3 4 5; do (git pull -q --rebase -X theirs || git rebase --abort) && git push -q && break; sleep $((3*i)); done
