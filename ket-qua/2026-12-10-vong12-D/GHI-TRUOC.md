@@ -30,3 +30,9 @@ TD_{dg0,cg1nmax,cg1nmean}_trigeo_nx{200,400}. Chuỗi cạn chưa qua đỉnh �
 - Kết luận chung: hai lưới cùng phán quyết thì lấy phán quyết đó; khác → "lẫn (phụ thuộc lưới)".
 - cg1nmean: áp cùng (A), (B), báo kèm, không vào kết luận chung. F_DG0 tri so F_DG0 quad: báo kèm.
 - Ca không xong qua đỉnh: báo, không vào phán quyết. Không viết vào bài báo.
+
+## Theo dõi
+- 10/12 18h20: lần gộp đầu (452d400) chép nguyên tệp của nhánh nên LỠ XOÁ `--refine-tip` (12-A) và `--stagtol` (12-I) khỏi main
+  trong ~3 phút; đã huỷ run 48614286130 (khởi động trên commit lỗi) và sửa ngay: khôi phục benchmark_A.py của main trước đó
+  (ad92f33) + chỉ chèn đúng hàm `_geom_build_tri` và nhánh `if` đã hồi quy (cùng văn bản), thêm chặn `--refine-tip` với `--cell tri`.
+  Diff so ad92f33: chỉ 1 dòng `if` → `elif`, còn lại là thêm. Hồi quy (so 1980d25) vẫn áp dụng vì phần thay đổi giống hệt về văn bản.
