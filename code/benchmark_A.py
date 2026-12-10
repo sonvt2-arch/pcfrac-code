@@ -147,17 +147,6 @@ p.add_argument("--maxbad", type=int, default=20,
 p.add_argument("--dmaxit", type=int, default=40,
                help="(vong 11-C) tran so vong SNES/Newton cua bai toan hu hong (mac dinh 40 nhu cu). "
                     "Vong 11-A nx800: nhieu buoc SNES=-5 (het 40 vong); co nay de kiem anh huong toi dinh tai")
-p.add_argument("--refine-tip", dest="refine_tip", type=float, default=0.0,
-               help="(vong 12-A, chi --notch geom) ban kinh R (mm) vung lam min quanh mui khe (0.5, 0.5): "
-                    "luoi Q1 tich tenxo phan cap, buoc h/2^k trong |x-0.5|, |y-0.5| <= R (R lam tron "
-                    "ve boi so h = 1/nx); 0 = tat (luoi deu nhu cu)")
-p.add_argument("--refine-levels", dest="refine_levels", type=int, default=0,
-               help="(vong 12-A) so cap lam min k: buoc mui khe = (1/nx)/2^k; k = 0 tai lap luoi deu")
-p.add_argument("--refine-band", dest="refine_band", type=int, default=2,
-               help="(vong 12-A) be rong moi dai chuyen tiep (so o luoi tho 1/nx) giua hai cap")
-p.add_argument("--stagtol", type=float, default=None,
-               help="(vong 12-I) dung sai so le CHAT HON: thoat khi max|dg| < 1e-6 VA < STAGTOL; "
-                    "mac dinh tat (giu nguyen 1e-6 nhu cu)")
 p.add_argument("--out", default=None)
 args = p.parse_args()
 if args.ghi_nguoc and (args.hspace != "cg1" or not args.do_B):
@@ -326,8 +315,6 @@ _GEOM_EPS = 1.0e-8
 
 def _geom_build():
     import basix.ufl as _bu
-    if args.refine_tip > 0.0:
-        return _geom_tinh_build()
     if args.cell != "quad" or args.pores or args.jitter > 0.0 or args.phanhoach != "mac-dinh":
         raise SystemExit("--notch geom chi ho tro --cell quad, khong --pores/--jitter/--phanhoach")
     if nx % 2:
@@ -360,79 +347,53 @@ def _geom_build():
     return mesh.create_mesh(**kw)
 
 
-# --refine-tip R --refine-levels k (vong 12-A, 10/12/2026): khe hinh hoc tren luoi Q1 TICH TENXO
-# phan cap thay cho luoi deu.  Moi phuong dung cung mot day toa do g (doi xung quanh 0.5, chua 0.5):
-# buoc hf = (1/nx)/2^k trong |s - 0.5| <= R (R lam tron ve boi so 1/nx), roi cac dai chuyen tiep
-# (moi dai rong refine_band o tho, buoc gap doi moi cap), roi buoc 1/nx toi bien.  Moi toa do la
-# so nguyen q chia U = nx*2^k, nen k = 0 cho dung I/nx (tai lap luoi deu tung bit) va mot o tho
-# 1/nx bat ky trung bien voi luoi deu.  Nhan doi nut khe, thu tu nut/o: y het _geom_build (nx -> N).
-def _tinh_toa_do():
-    k, b = args.refine_levels, args.refine_band
-    if k < 0 or b < 1:
-        raise SystemExit("--refine-levels >= 0, --refine-band >= 1")
-    s = 2 ** k
-    U = nx * s
-    c = U // 2
-    r0 = int(round(args.refine_tip * nx)) * s
-    q = list(range(c, min(c + r0, U) + 1))
-    for j in range(k - 1, 0, -1):
-        st = 2 ** (k - j)
-        for _ in range(b * 2 ** j):
-            if q[-1] + st <= U:
-                q.append(q[-1] + st)
-    while q[-1] + s <= U:
-        q.append(q[-1] + s)
-    if q[-1] != U:
-        raise SystemExit("--refine-tip: day toa do khong khop bien")
-    qr = np.array(q, dtype=np.int64)
-    qa = np.concatenate([U - qr[::-1][:-1], qr])
-    return qa / U, U
-
-
-def _geom_tinh_build():
+# --notch geom --cell tri (vong 12-D, 10/12/2026): cung khe hinh hoc nhu _geom_build
+# (nut (i, nx/2), i < nx/2 nhan doi, ban sao y + _GEOM_EPS cho o phia tren, mui khia
+# dung chung), nhung moi o vuong chia BON tam giac crossed voi nut tam o
+# ((i + 1/2)/nx, (j + 1/2)/nx) nhu create_unit_square(..., crossed).  Nut tam khong
+# nam tren y = 0.5 nen khong nhan doi.  Nhanh moi; duong tu giac khong doi.
+def _geom_build_tri():
     import basix.ufl as _bu
-    if (args.cell != "quad" or args.pores or args.jitter > 0.0 or args.phanhoach != "mac-dinh"
-            or args.do_B or args.hspace in ("cg1nmax_xtip", "dg1nut")):
-        raise SystemExit("--refine-tip chi ho tro --notch geom --cell quad, khong --pores/--jitter/"
-                         "--phanhoach/--do-B/cg1nmax_xtip/dg1nut")
+    if args.pores or args.jitter > 0.0 or args.phanhoach != "mac-dinh":
+        raise SystemExit("--notch geom --cell tri khong ho tro --pores/--jitter/--phanhoach")
     if nx % 2:
         raise SystemExit("--notch geom can nx chan")
-    g, U = _tinh_toa_do()
-    N = len(g) - 1
-    m = N // 2
+    m = nx // 2
     if comm.rank == 0:
-        I, J = np.meshgrid(np.arange(N + 1), np.arange(N + 1))
-        X = np.stack([g[I.ravel()], g[J.ravel()]], axis=1).astype(np.float64)
-        Xd = np.stack([g[:m], np.full(m, 0.5 + _GEOM_EPS)], axis=1)
-        X = np.concatenate([X, Xd]).astype(np.float64)
-        nv0 = (N + 1) ** 2
-        ci, cj = np.meshgrid(np.arange(N), np.arange(N))
+        I, J = np.meshgrid(np.arange(nx + 1), np.arange(nx + 1))
+        X = np.stack([I.ravel() / nx, J.ravel() / nx], axis=1).astype(np.float64)
+        Xd = np.stack([np.arange(m) / nx, np.full(m, 0.5 + _GEOM_EPS)], axis=1)
+        nv0 = (nx + 1) ** 2
+        ci, cj = np.meshgrid(np.arange(nx), np.arange(nx))
         ci, cj = ci.ravel(), cj.ravel()
-        v = lambda i, j: j * (N + 1) + i
+        Xc = np.stack([(ci + 0.5) / nx, (cj + 0.5) / nx], axis=1)
+        X = np.concatenate([X, Xd, Xc]).astype(np.float64)
+        v = lambda i, j: j * (nx + 1) + i
         def vt(i, j):          # nut duoi cua o phia tren khe: dung ban sao
             return np.where((j == m) & (cj == m) & (i < m), nv0 + np.minimum(i, m - 1), v(i, j))
-        cells = np.stack([vt(ci, cj), vt(ci + 1, cj), v(ci, cj + 1), v(ci + 1, cj + 1)],
-                         axis=1).astype(np.int64)
+        c = nv0 + m + cj * nx + ci
+        a, b = vt(ci, cj), vt(ci + 1, cj)
+        e2, f2 = v(ci + 1, cj + 1), v(ci, cj + 1)
+        cells = np.concatenate([np.stack([a, b, c], axis=1), np.stack([b, e2, c], axis=1),
+                                np.stack([e2, f2, c], axis=1), np.stack([f2, a, c], axis=1)]
+                               ).astype(np.int64)
     else:
         X = np.zeros((0, 2), dtype=np.float64)
-        cells = np.zeros((0, 4), dtype=np.int64)
-    e = _bu.element("Lagrange", "quadrilateral", 1, shape=(2,))
+        cells = np.zeros((0, 3), dtype=np.int64)
+    e = _bu.element("Lagrange", "triangle", 1, shape=(2,))
     part = mesh.create_cell_partitioner(mesh.GhostMode.shared_facet, 2)
     prm = list(_inspect.signature(mesh.create_mesh).parameters)
     kw = {"comm": comm, "cells": cells, "x": X, "partitioner": part}
     kw[[q for q in prm if q in ("e", "domain", "coordinate_element", "element")][0]] = e
     if comm.rank == 0:
-        dg = np.diff(g)
-        print(f"  KHIA: --notch geom  khe hinh hoc, {m} nut nhan doi tren y = 0.5, x < 0.5 "
-              f"(ban sao y + {_GEOM_EPS:g}); khong dat d = 1", flush=True)
-        print(f"  TINH CUC BO: --refine-tip {args.refine_tip:g} --refine-levels {args.refine_levels} "
-              f"--refine-band {args.refine_band}  N = {N} o/phuong  h mui khe = {dg[m]:.6e} "
-              f"(1/{1.0/dg[m]:.0f})  h tho = {dg.max():.6e}  vung min |s-0.5| <= "
-              f"{int(round(args.refine_tip * nx)) / nx:g}", flush=True)
+        print(f"  KHIA: --notch geom --cell tri  khe hinh hoc, {m} nut nhan doi tren y = 0.5, "
+              f"x < 0.5 (ban sao y + {_GEOM_EPS:g}); tam giac crossed; khong dat d = 1", flush=True)
     return mesh.create_mesh(**kw)
 
 
-if args.notch == "geom":
+if args.notch == "geom" and args.cell == "tri":
+    domain = _geom_build_tri()
+elif args.notch == "geom":
     domain = _geom_build()
 elif args.phanhoach != "mac-dinh":
     domain = _ph_build()
@@ -1294,7 +1255,7 @@ for step in range(start_step, args.steps + 1):
         go = _g_num(d_old.x.array)
         dd = float(np.max(np.abs(gn - go))) if gn.size else 0.0
         dd = comm.allreduce(dd, op=MPI.MAX)
-        if dd < 1e-6 and (args.stagtol is None or dd < args.stagtol):
+        if dd < 1e-6:
             break
 
     if step in (1, 40):
