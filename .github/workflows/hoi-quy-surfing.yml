@@ -1,0 +1,75 @@
+name: Hoi quy surfing (vong 12-G)
+
+# Vong 12-G (10/12/2026): them --load surfing tren nhanh vong12-G-surfing.  Hoi quy ma CU (1980d25)
+# vs MOI (nhanh), 1 nhan, SENT amor nx200 khe hinh hoc 40 buoc, dg0 / cg1nmax / quad; so tung byte
+# loaddisp va H-INVARIANT.  Kem thu khoi surfing dg0 15 buoc voi 1 va 2 nhan.
+
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: "nhanh/commit ma moi"
+        required: false
+        default: "vong12-G-surfing"
+
+permissions:
+  contents: write
+
+jobs:
+  hoi-quy:
+    runs-on: ubuntu-latest
+    container: dolfinx/dolfinx:stable
+    timeout-minutes: 300
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Cai git
+        run: (command -v git || (apt-get update -qq && apt-get install -y -qq git)) >/dev/null
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Hoi quy cu / moi + thu khoi
+        working-directory: code
+        run: |
+          set +e
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          git fetch -q origin ${{ inputs.ref }}
+          git show 1980d25ca98e12a1594f8dbc43563941ce84d8a6:code/benchmark_A.py > benchmark_A_cu.py
+          git show FETCH_HEAD:code/benchmark_A.py > benchmark_A_moi.py
+          D=../ket-qua/2026-12-10-vong12-G/hoi-quy; mkdir -p $D
+          echo "=== MOI = $(git rev-parse FETCH_HEAD)" | tee $D/ket-luan.txt
+          echo "=== MAY: $(nproc) nhan; $(grep -m1 "model name" /proc/cpuinfo | cut -d: -f2)" | tee -a $D/ket-luan.txt
+          M="--model AT2 --ell 0.01 --nx 200 --grip clamp --split amor --sharpnotch --E 210000 --nu 0.3 --Gc 2.7 --n1 100 --u1 0.001 --load tension --steps 40 --umax 0.008 --notch geom"
+          for c in dg0 cg1nmax quad; do
+            for n in cu moi; do
+              T=HS_${c}_$n
+              mpirun -n 1 python3 -u benchmark_A_$n.py $M --hspace $c --out $T > $D/A_$T.log 2>&1
+              echo "--- $T EXIT=$?" | tee -a $D/ket-luan.txt
+              cp -f loaddisp_$T.txt $D/
+            done
+            cd $D; B=HS_${c}
+            if cmp -s loaddisp_${B}_cu.txt loaddisp_${B}_moi.txt && \
+               diff <(grep H-INVARIANT A_${B}_cu.log) <(grep H-INVARIANT A_${B}_moi.log) >/dev/null && \
+               [ -n "$(grep H-INVARIANT A_${B}_cu.log)" ]; then
+              echo "$B: cu vs moi: TRUNG TUNG BYTE (loaddisp va H-INVARIANT)" | tee -a ket-luan.txt
+            else
+              echo "$B: cu vs moi: KHAC" | tee -a ket-luan.txt
+            fi
+            cd - >/dev/null
+          done
+          S="--model AT2 --ell 0.01 --nx 200 --split amor --E 210000 --nu 0.3 --Gc 2.7 --load surfing --steps 15 --notch geom --hspace dg0"
+          for np_ in 1 2; do
+            T=HS_surf_khoi_n$np_
+            timeout 60m mpirun -n $np_ python3 -u benchmark_A_moi.py $S --out $T > $D/A_$T.log 2>&1
+            echo "--- $T EXIT=$?" | tee -a $D/ket-luan.txt; cp -f loaddisp_$T.txt $D/ 2>/dev/null
+            grep -h "TAI: --load surfing\|SURF step" $D/A_$T.log | tee -a $D/ket-luan.txt
+          done
+      - name: Commit
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add ket-qua/2026-12-10-vong12-G || exit 0
+          git commit -qm "Actions: hoi quy surfing (run ${{ github.run_id }})" || exit 0
+          for i in 1 2 3 4 5; do (git pull -q --rebase -X theirs || git rebase --abort) && git push -q && break; sleep $((3*i)); done
