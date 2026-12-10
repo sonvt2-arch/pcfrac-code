@@ -55,3 +55,4 @@ Hồi quy lần 2 (run 48612936783, cũ cc3d32e) và lần 3 (run 48623243290, c
 thử khói 1 = 2 nhân, J bước 1 như lần 1. Main tiếp tục nhận cờ của các vòng khác (12-L, 12-P, 12-B — các
 vùng mã rời nhau, bản vá áp sạch), nên gộp bản vá lên main 643ce5661ada0f2114052d599014d99baf3939ce (19:55 UTC) và chạy ngay hồi quy lần 4
 SAU gộp (cũ 643ce5661ada0f2114052d599014d99baf3939ce vs main đã gộp, `hoi-quy-4/`); không trùng từng byte → hoàn tác gộp ngay và bỏ ca chính.
+Hồi quy lần 4 SAU gộp (run 48633609861): cả ba TRÙNG TỪNG BYTE, thử khói EXIT=0, J bước 1 khớp → giữ gộp; ca chính run 48633615372.
