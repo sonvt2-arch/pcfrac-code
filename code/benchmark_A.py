@@ -147,6 +147,9 @@ p.add_argument("--maxbad", type=int, default=20,
 p.add_argument("--dmaxit", type=int, default=40,
                help="(vong 11-C) tran so vong SNES/Newton cua bai toan hu hong (mac dinh 40 nhu cu). "
                     "Vong 11-A nx800: nhieu buoc SNES=-5 (het 40 vong); co nay de kiem anh huong toi dinh tai")
+p.add_argument("--udeg", type=int, choices=[1, 2], default=1,
+               help="bac Lagrange cua chuyen vi u (vong 12-O): 1 = Q1/P1 nhu cu (mac dinh, "
+                    "khong doi tung bit); 2 = Q2/P2, d van bac 1")
 p.add_argument("--out", default=None)
 args = p.parse_args()
 if args.ghi_nguoc and (args.hspace != "cg1" or not args.do_B):
@@ -463,6 +466,18 @@ if args.jitter > 0.0:
     _jitter_mesh(args.jitter, args.seed)
 
 V_u = functionspace(domain, ("Lagrange", 1, (2,)))
+# --udeg 2 (vong 12-O, 10/12/2026): chuyen vi bac hai (Q2 tren tu giac), d van Q1.
+# Khe hinh hoc: bac tu do giua canh suy ra tu to-po, canh mat duoi/mat tren khe noi
+# cac dinh khac nhau (goc / ban sao) nen nut giua canh cung tu nhan doi.  Phan luc
+# doc bang cong ao voi v = 1 tren MOI bac tu do cua canh tren (ca nut giua canh).
+if args.udeg == 2:
+    V_u = functionspace(domain, ("Lagrange", 2, (2,)))
+    if comm.rank == 0:
+        print("  CHUYEN VI: --udeg 2  (Lagrange bac 2, d bac 1)", flush=True)
+    _nu_g = V_u.dofmap.index_map.size_global
+    if comm.rank == 0:
+        print(f"  UDEG2: so nut V_u = {_nu_g}  (khe hinh hoc ky vong (2nx+1)^2 + nx = "
+              f"{(2 * nx + 1) ** 2 + nx})", flush=True)
 V_d = functionspace(domain, ("Lagrange", 1))
 # Truong lich su H phai HANG TRONG TUNG PHAN TU.  psi_pos(u) chua grad(u), voi u
 # bac 1 thi grad(u) gian doan qua bien phan tu; noi suy no vao mot khong gian
@@ -489,6 +504,10 @@ V_d = functionspace(domain, ("Lagrange", 1))
 #            khoa (Miehe va cs. 2010).  Khac dg0 o diem danh gia, khong ghi de.
 # cg1 va dg0 giu nguyen tung lenh, nen ket qua cu khong doi tung bit.
 _QDEG = 2
+if args.udeg == 2:
+    # u bac 2: eps co bac 1 (theo moi huong tren tu giac: bac 2), psi+ ~ eps^2 bac 4 ->
+    # Gauss 3x3 (bac 4) cho --hspace quad / cg1l2; dung cho CA so hang g(d) H va H.
+    _QDEG = 4
 if args.hspace == "dg0":
     V_H = functionspace(domain, ("DG", 0))
 elif args.hspace == "dg1nut":
