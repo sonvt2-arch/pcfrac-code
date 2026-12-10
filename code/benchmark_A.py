@@ -116,6 +116,8 @@ p.add_argument("--E", type=float, default=None,
                help="mo dun Young (MPa); mac dinh 25000 nhu cu (vong 3, nghien cuu H)")
 p.add_argument("--nu", type=float, default=None, help="he so Poisson; mac dinh 0.20")
 p.add_argument("--Gc", type=float, default=None, help="N/mm; mac dinh 0.016")
+p.add_argument("--ft", type=float, default=None,
+               help="(vong 12-E) cuong do keo f_t (MPa); khong dat thi 3.5 nhu cu, duong cu trung tung byte")
 p.add_argument("--phanhoach", choices=["mac-dinh", "do-thi", "dai-x", "dai-y"],
                default="mac-dinh",
                help="mac-dinh: create_unit_square nhu cu (giu nguyen ket qua cu tung bit); "
@@ -164,6 +166,8 @@ if args.nu is not None:
     nu = args.nu
 if args.Gc is not None:
     Gc = args.Gc
+if args.ft is not None:   # vong 12-E: chi doi khi nguoi dung dat --ft
+    ft = args.ft
 ell = args.ell
 
 # h <= ell/5 is the community rule of thumb; ell/2 is documented as too coarse
