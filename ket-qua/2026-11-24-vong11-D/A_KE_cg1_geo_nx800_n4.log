@@ -1324,3 +1324,54 @@ model=AT2  ell=0.01 mm  nx=800  h=0.0013 mm  h/ell=0.12
 [0]PETSC ERROR: to get more information on the crash.
 Abort(59) on node 0 (rank 0 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 59) - process 0
 === EXIT=124 2026-12-10T13:10:16Z
+=== CHANG 3 2026-12-10T13:13:46Z --resume (GitHub Actions)
+=== MAY: 4 nhan;  INTEL(R) XEON(R) PLATINUM 8573C
+[warn] nx = 800 (nguoi dung dat, vuot tran cu 400); so nut = 641601 -- theo doi RAM
+  w_c = 2Gc/ft = 1.54286 mm ; elastic limit = 1.667e-05 mm (92571x smaller)
+  ramp: 100 fine steps to 1.000e-03 (step 1.00e-05), then 700 steps to 8.000e-03 (step 1.00e-05)
+model=AT2  ell=0.01 mm  nx=800  h=0.0013 mm  h/ell=0.12
+  KHIA: --notch geom  khe hinh hoc, 400 nut nhan doi tren y = 0.5, x < 0.5 (ban sao y + 1e-08); khong dat d = 1
+  PHAN HOACH: --phanhoach mac-dinh --xao 0  nhan = 4  o so huu/ghost = [160554, 160022, 159537, 159887]/[854, 419, 512, 817]  thieu = 0  crc = 3e4ef347  cot qua y=0.5 khac nhan = 402/800
+  LUOI: --cell quad  (tu giac Q1)  so phan tu = 640000  so dinh = 642001
+  NHIEU LUOI: --jitter 0 --seed 0   (tat)
+  KHONG GIAN H: --hspace cg1   *** BAN TRUOC KHI SUA -- CHI DE DO TAT
+  PHEP TACH NANG LUONG: --split amor
+  DIEU KIEN NGAM: --grip clamp  (u_x = 0 tren ca hai canh)
+  NOTCH DOFS (nhan 0, cuc bo) = 0   --notch geom
+  damage threshold H_crit = 1.3500e+02 ; ft^2/(2E) = 2.9167e-05
+  RESUME: thu tu bac tu do khac, anh xa lai theo toa do
+  RESUME: chay tiep tu buoc 522 (diem kiem buoc 521)
+  B NGUOI GHI (XUOI <- dung): nut tren n=1056 f_gan(T)=0.014; nut duoi n=1056 f_gan(B)=1.000; W=f_gan(B)-f_gan(T)=+0.986; nut tren mat n=33 ti le nguoi ghi o tren=1.000; ti le nguoi ghi phia x lon=0.765
+  B NGUOI GHI (NGUOC): nut tren n=1056 f_gan(T)=0.988; nut duoi n=1056 f_gan(B)=0.000; W=f_gan(B)-f_gan(T)=-0.988; nut tren mat n=33 ti le nguoi ghi o tren=0.030; ti le nguoi ghi phia x lon=0.239
+  step 522  u = 5.220e-03  F = 689.8789  d_tip = 0.124  a = 0.0251  H/Hc =     0.12  stagg = 34  SNES=-5
+  B buoc 522: A_H=-8.408e-02 A_psiS=-8.419e-02 A_psiU=-4.155e-02 a_tip=0.00 ell tip=(nan,nan)
+  step 523  u = 5.230e-03  F = 690.9099  d_tip = 0.125  a = 0.0254  H/Hc =     0.12  stagg = 36  SNES=-5
+  B buoc 523: A_H=-8.702e-02 A_psiS=-8.715e-02 A_psiU=-4.379e-02 a_tip=0.00 ell tip=(nan,nan)
+  step 524  u = 5.240e-03  F = 691.9312  d_tip = 0.127  a = 0.0257  H/Hc =     0.12  stagg = 38  SNES=-5
+  B buoc 524: A_H=-9.025e-02 A_psiS=-9.039e-02 A_psiU=-4.626e-02 a_tip=0.00 ell tip=(nan,nan)
+  step 525  u = 5.250e-03  F = 692.9411  d_tip = 0.128  a = 0.0260  H/Hc =     0.13  stagg = 40  SNES=-5
+  B buoc 525: A_H=-9.380e-02 A_psiS=-9.397e-02 A_psiU=-4.903e-02 a_tip=0.00 ell tip=(nan,nan)
+  step 526  u = 5.260e-03  F = 693.9380  d_tip = 0.129  a = 0.0263  H/Hc =     0.13  stagg = 43  SNES=-5
+  B buoc 526: A_H=-9.776e-02 A_psiS=-9.796e-02 A_psiU=-5.215e-02 a_tip=0.00 ell tip=(nan,nan)
+  step 527  u = 5.270e-03  F = 694.9192  d_tip = 0.131  a = 0.0267  H/Hc =     0.13  stagg = 46  SNES=-5
+  B buoc 527: A_H=-1.022e-01 A_psiS=-1.025e-01 A_psiU=-5.570e-02 a_tip=0.00 ell tip=(nan,nan)
+  step 528  u = 5.280e-03  F = 695.8813  d_tip = 0.132  a = 0.0270  H/Hc =     0.13  stagg = 50  SNES=-5
+  B buoc 528: A_H=-1.073e-01 A_psiS=-1.076e-01 A_psiU=-5.981e-02 a_tip=0.00 ell tip=(nan,nan)
+  step 529  u = 5.290e-03  F = 696.8191  d_tip = 0.134  a = 0.0274  H/Hc =     0.13  stagg = 55  SNES=-5
+  B buoc 529: A_H=-1.131e-01 A_psiS=-1.135e-01 A_psiU=-6.465e-02 a_tip=0.00 ell tip=(nan,nan)
+  step 530  u = 5.300e-03  F = 697.7243  d_tip = 0.136  a = 0.0278  H/Hc =     0.13  stagg = 63  SNES=-5
+  B buoc 530: A_H=-1.201e-01 A_psiS=-1.206e-01 A_psiU=-7.051e-02 a_tip=0.00 ell tip=(nan,nan)
+  step 531  u = 5.310e-03  F = 698.5822  d_tip = 0.138  a = 0.0283  H/Hc =     0.14  stagg = 74  SNES=-5
+  B buoc 531: A_H=-1.286e-01 A_psiS=-1.294e-01 A_psiU=-7.789e-02 a_tip=0.00 ell tip=(nan,nan)
+
+===================================================================================
+=   BAD TERMINATION OF ONE OF YOUR APPLICATION PROCESSES
+=   PID 192 RUNNING AT ab97cc4d2a7c
+=   EXIT CODE: 15
+=   CLEANING UP REMAINING PROCESSES
+=   YOU CAN IGNORE THE BELOW CLEANUP MESSAGES
+===================================================================================
+YOUR APPLICATION TERMINATED WITH THE EXIT STRING: Terminated (signal 15)
+This typically refers to a problem with your application.
+Please see the FAQ page for debugging suggestions
+=== EXIT=124 2026-12-10T18:33:46Z
