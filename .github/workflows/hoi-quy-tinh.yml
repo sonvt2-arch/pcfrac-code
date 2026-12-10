@@ -1,0 +1,77 @@
+name: Hoi quy refine-tip (vong 12-A)
+
+# Vong 12-A (10/12/2026): them --refine-tip/--refine-levels/--refine-band (luoi Q1 tich tenxo phan cap quanh
+# mui khe hinh hoc).  Hoi quy ma CU (0261b8b) vs MOI, 1 nhan, nx200 khe hinh hoc 40 buoc, dg0/cg1nmax/cg1nmean,
+# so tung byte loaddisp va H-INVARIANT.  Kiem bo dung luoi: (a) moi --refine-tip 0.03 --refine-levels 0
+# (= luoi deu) vs cu, 40 buoc; (b) moi nx200 --refine-tip 0.5 --refine-levels 1 (= luoi deu nx400) vs cu
+# nx400, 5 buoc.  Thu khoi nx400 R 0.03 k 2 cg1nmax 5 buoc, 1 va 2 nhan.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  hoi-quy:
+    runs-on: ubuntu-latest
+    container: dolfinx/dolfinx:stable
+    timeout-minutes: 300
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Cai git
+        run: (command -v git || (apt-get update -qq && apt-get install -y -qq git)) >/dev/null
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Hoi quy
+        working-directory: code
+        run: |
+          set +e
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          git show 0261b8bff37fa43663559fa84ac1cb4f2e939146:code/benchmark_A.py > benchmark_A_cu.py
+          D=../ket-qua/2026-12-10-vong12-A/hoi-quy; mkdir -p $D
+          K=$D/ket-luan.txt
+          echo "=== MAY: $(nproc) nhan; $(grep -m1 "model name" /proc/cpuinfo | cut -d: -f2)" | tee $K
+          B="--model AT2 --ell 0.01 --grip clamp --split amor --sharpnotch --E 210000 --nu 0.3 --Gc 2.7 --n1 100 --u1 0.001 --load tension --umax 0.008 --notch geom"
+          chay(){ # tag tep nhan args...
+            T=$1; s=$2; n=$3; shift 3
+            timeout 60m mpirun -n $n python3 -u $s $B "$@" --out $T > $D/A_$T.log 2>&1
+            echo "--- $T EXIT=$?" | tee -a $K; cp -f loaddisp_$T.txt $D/ 2>/dev/null
+          }
+          so(){ # a b nhan
+            if cmp -s $D/loaddisp_$1.txt $D/loaddisp_$2.txt && \
+               diff <(grep H-INVARIANT $D/A_$1.log) <(grep H-INVARIANT $D/A_$2.log) >/dev/null && \
+               [ -n "$(grep H-INVARIANT $D/A_$1.log)" ]; then
+              echo "$3: $1 vs $2: TRUNG TUNG BYTE (loaddisp va H-INVARIANT)" | tee -a $K
+            else
+              echo "$3: $1 vs $2: KHAC" | tee -a $K
+            fi
+          }
+          for c in dg0 cg1nmax cg1nmean; do
+            chay HT_${c}_cu benchmark_A_cu.py 1 --nx 200 --steps 40 --hspace $c
+            chay HT_${c}_moi benchmark_A.py 1 --nx 200 --steps 40 --hspace $c
+            so HT_${c}_cu HT_${c}_moi "cu/moi $c"
+          done
+          chay HT_dg0_k0 benchmark_A.py 1 --nx 200 --steps 40 --hspace dg0 --refine-tip 0.03 --refine-levels 0
+          so HT_dg0_cu HT_dg0_k0 "k0 = luoi deu"
+          for c in dg0 cg1nmax; do
+            chay HT_${c}_cu400 benchmark_A_cu.py 1 --nx 400 --steps 5 --hspace $c
+            chay HT_${c}_R05k1 benchmark_A.py 1 --nx 200 --steps 5 --hspace $c --refine-tip 0.5 --refine-levels 1
+            so HT_${c}_cu400 HT_${c}_R05k1 "nx200 R0.5 k1 = nx400 deu ($c)"
+          done
+          for np_ in 1 2; do
+            chay HT_khoi_k2_n$np_ benchmark_A.py $np_ --nx 400 --steps 5 --hspace cg1nmax --refine-tip 0.03 --refine-levels 2
+            grep -h "TINH CUC BO\|LUOI:\|H-INVARIANT" $D/A_HT_khoi_k2_n$np_.log | tee -a $K
+          done
+          cmp -s $D/loaddisp_HT_khoi_k2_n1.txt $D/loaddisp_HT_khoi_k2_n2.txt && echo "khoi k2 n1 vs n2: TRUNG TUNG BYTE" | tee -a $K || { echo "khoi k2 n1 vs n2: KHAC (xem so)" | tee -a $K; paste $D/loaddisp_HT_khoi_k2_n1.txt $D/loaddisp_HT_khoi_k2_n2.txt | tail -2 | tee -a $K; }
+      - name: Commit
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add ket-qua/2026-12-10-vong12-A || exit 0
+          git commit -qm "Actions: hoi quy refine-tip vong 12-A (run ${{ github.run_id }})" || exit 0
+          for i in 1 2 3 4 5; do (git pull -q --rebase -X theirs || git rebase --abort) && git push -q && break; sleep $((3*i)); done
