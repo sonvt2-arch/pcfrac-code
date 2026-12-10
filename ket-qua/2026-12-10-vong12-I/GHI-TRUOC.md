@@ -27,3 +27,4 @@ sau đó mới kích hoạt chuỗi chạy.
 - Kết luận chung cho mỗi S: mọi biến thể bền → "bền"; có biến thể không bền → "không bền (nêu biến thể)"; còn lại "lẫn".
 - Kèm: độ dịch của chính DG0, (F_DG0^V − 768,10)/768,10 — không vào phán quyết.
 - Ca không xong: báo, không vào phán quyết. Không viết vào bản thảo.
+- Theo dõi 10/12: chạy chia hai tệp (cùng args): `-a` (SP, IS, DTH, DT2; mã main sẵn có) kích hoạt ngay; `-b` (TOL) chỉ sau khi hồi quy trùng từng byte và gộp main.
