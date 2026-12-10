@@ -34,3 +34,7 @@ Câu hỏi: dấu/độ lớn e của cg1nmax còn ở sơ đồ staggered một
 - F_max bằng `code/tai_khoi_nut.py` trên loaddisp; θ 6ℓ bằng `code/measure_kink.py --ell 0.01 --dmin 0.2 --x0 0.60 --ve` (báo kèm,
   không vào phán quyết). Kèm: độ dịch DG0 của mỗi biến thể so 768,10.
 - Ca không xong: báo, không vào phán quyết. Không viết vào bản thảo.
+
+## Theo dõi (thêm sau, không đổi nội dung trên)
+- 10/12 17:20Z: kích hoạt (b). 18:25Z: hồi quy `--khong-lich-su` TRÙNG TỪNG BYTE (dg0, cg1nmax), khói EXIT=0
+  (`hoi-quy/ket-luan.txt`) → gộp nhánh vào main (merge chỉ thêm 8 dòng) → kích hoạt (a).
