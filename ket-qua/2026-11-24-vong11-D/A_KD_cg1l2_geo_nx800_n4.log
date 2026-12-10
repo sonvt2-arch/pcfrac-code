@@ -1535,3 +1535,39 @@ model=AT2  ell=0.01 mm  nx=800  h=0.0013 mm  h/ell=0.12
 [0]PETSC ERROR: or see https://petsc.org/release/faq/#valgrind and https://petsc.org/release/faq/
 [0]PETSC ERROR: configure using --with-debugging=yes, recompile, link, and run 
 === EXIT=124 2026-12-10T07:48:02Z
+=== CHANG 2 2026-12-10T07:50:16Z --resume (GitHub Actions)
+=== MAY: 4 nhan;  AMD EPYC 7763 64-Core Processor
+[warn] nx = 800 (nguoi dung dat, vuot tran cu 400); so nut = 641601 -- theo doi RAM
+  w_c = 2Gc/ft = 1.54286 mm ; elastic limit = 1.667e-05 mm (92571x smaller)
+  ramp: 100 fine steps to 1.000e-03 (step 1.00e-05), then 700 steps to 8.000e-03 (step 1.00e-05)
+model=AT2  ell=0.01 mm  nx=800  h=0.0013 mm  h/ell=0.12
+  KHIA: --notch geom  khe hinh hoc, 400 nut nhan doi tren y = 0.5, x < 0.5 (ban sao y + 1e-08); khong dat d = 1
+  PHAN HOACH: --phanhoach mac-dinh --xao 0  nhan = 4  o so huu/ghost = [160554, 160022, 159537, 159887]/[854, 419, 512, 817]  thieu = 0  crc = 3e4ef347  cot qua y=0.5 khac nhan = 402/800
+  LUOI: --cell quad  (tu giac Q1)  so phan tu = 640000  so dinh = 642001
+  NHIEU LUOI: --jitter 0 --seed 0   (tat)
+  KHONG GIAN H: --hspace cg1l2   (chieu L2 psi+ len V_d, Gauss 2x2, H = max tung nut)
+  PHEP TACH NANG LUONG: --split amor
+  DIEU KIEN NGAM: --grip clamp  (u_x = 0 tren ca hai canh)
+  NOTCH DOFS (nhan 0, cuc bo) = 0   --notch geom
+  damage threshold H_crit = 1.3500e+02 ; ft^2/(2E) = 2.9167e-05
+  RESUME: thu tu bac tu do khac, anh xa lai theo toa do
+  RESUME: chay tiep tu buoc 541 (diem kiem buoc 540)
+  B NGUOI GHI (XUOI <- dung): nut tren n=1056 f_gan(T)=0.014; nut duoi n=1056 f_gan(B)=1.000; W=f_gan(B)-f_gan(T)=+0.986; nut tren mat n=33 ti le nguoi ghi o tren=1.000; ti le nguoi ghi phia x lon=0.765
+  B NGUOI GHI (NGUOC): nut tren n=1056 f_gan(T)=0.988; nut duoi n=1056 f_gan(B)=0.000; W=f_gan(B)-f_gan(T)=-0.988; nut tren mat n=33 ti le nguoi ghi o tren=0.030; ti le nguoi ghi phia x lon=0.239
+  step 541  u = 5.410e-03  F = 287.3043  d_tip = 1.000  a = 0.4993  H/Hc =  6990.03  stagg = 200  SNES=-5
+  B buoc 541: A_H=+4.561e-01 A_psiS=+6.158e-01 A_psiU=+9.617e-01 a_tip=31.30 ell tip=(0.8125,0.5012)
+  step 542  u = 5.420e-03  F = 147.0814  d_tip = 1.000  a = 0.6641  H/Hc =  7368.47  stagg = 200  SNES=-5
+  B buoc 542: A_H=+4.569e-01 A_psiS=+6.131e-01 A_psiU=+9.554e-01 a_tip=42.30 ell tip=(0.9225,0.5012)
+  load has fallen below 25 % of peak -- stopping
+
+============================================================
+  model AT2   ell = 0.01 mm
+  PEAK LOAD = 706.4381 N/mm   at step 538 of 542
+  nominal peak stress = 706.4381 MPa   (f_t = 3.5 MPa)
+  expected for a half-ligament notch: 1.750 MPa
+  final load = 20.8 % of peak ; final d ahead of the tip = 1.000 ; crack extension = 0.6641 mm (66.4 ell)
+  fracture peak confirmed: load fell past 60 % and a crack ran
+  *** 319 of 542 steps had a failed damage solve
+  wrote loaddisp_KD_cg1l2_geo_nx800_n4.txt
+============================================================
+=== EXIT=0 2026-12-10T11:47:38Z
