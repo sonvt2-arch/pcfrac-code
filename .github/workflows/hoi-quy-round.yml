@@ -1,0 +1,70 @@
+name: Hoi quy notch round (vong 12-B)
+
+# Vong 12-B (10/12/2026): them --notch round --rho.  Hoi quy ma CU (0261b8b) vs MOI (nhanh chay workflow),
+# 1 nhan, SENT amor nx200 khe hinh hoc 40 buoc, dg0 / cg1nmax / cg1nmean; them hang-nut dg0;
+# so tung byte loaddisp va H-INVARIANT.  Kem thu khoi --notch round rho 0.02, 5 buoc (3 khong gian H, 1 nhan;
+# cg1nmax 2 nhan).
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  hoi-quy:
+    runs-on: ubuntu-latest
+    container: dolfinx/dolfinx:stable
+    timeout-minutes: 300
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Cai git
+        run: (command -v git || (apt-get update -qq && apt-get install -y -qq git)) >/dev/null
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Hoi quy cu / moi
+        working-directory: code
+        run: |
+          set +e
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          git show 0261b8bff37fa43663559fa84ac1cb4f2e939146:code/benchmark_A.py > benchmark_A_cu.py
+          D=../ket-qua/2026-12-10-vong12-B/hoi-quy; mkdir -p $D
+          echo "=== MAY: $(nproc) nhan; ma moi: $(git rev-parse HEAD)" | tee $D/ket-luan.txt
+          B="--model AT2 --ell 0.01 --nx 200 --grip clamp --split amor --sharpnotch --E 210000 --nu 0.3 --Gc 2.7 --n1 100 --u1 0.001 --load tension --steps 40 --umax 0.008"
+          for cn in dg0:geom cg1nmax:geom cg1nmean:geom dg0:hang-nut; do
+            c=${cn%%:*}; nt=${cn#*:}
+            for n in cu moi; do
+              s=benchmark_A.py; [ $n = cu ] && s=benchmark_A_cu.py
+              T=HR_${c}_${nt}_$n
+              mpirun -n 1 python3 -u $s $B --notch $nt --hspace $c --out $T > $D/A_$T.log 2>&1
+              echo "--- $T EXIT=$?" | tee -a $D/ket-luan.txt
+              cp -f loaddisp_$T.txt $D/
+            done
+            P=HR_${c}_${nt}
+            if cmp -s $D/loaddisp_${P}_cu.txt $D/loaddisp_${P}_moi.txt && \
+               diff <(grep H-INVARIANT $D/A_${P}_cu.log) <(grep H-INVARIANT $D/A_${P}_moi.log) >/dev/null && \
+               [ -n "$(grep H-INVARIANT $D/A_${P}_cu.log)" ]; then
+              echo "$P: cu vs moi: TRUNG TUNG BYTE (loaddisp va H-INVARIANT)" | tee -a $D/ket-luan.txt
+            else
+              echo "$P: cu vs moi: KHAC" | tee -a $D/ket-luan.txt
+            fi
+          done
+          K="${B/--steps 40/--steps 5} --notch round --rho 0.02"
+          for c in dg0 cg1nmax cg1nmean; do
+            T=HR_khoi_${c}_n1; mpirun -n 1 python3 -u benchmark_A.py $K --hspace $c --out $T > $D/A_$T.log 2>&1
+            echo "--- $T EXIT=$?" | tee -a $D/ket-luan.txt; cp -f loaddisp_$T.txt $D/
+            grep -h "KHIA\|NOTCH DOFS\|KHONG GIAN H" $D/A_$T.log | tee -a $D/ket-luan.txt; tail -2 $D/loaddisp_$T.txt | tee -a $D/ket-luan.txt
+          done
+          T=HR_khoi_cg1nmax_n2; timeout 3000 mpirun -n 2 python3 -u benchmark_A.py $K --hspace cg1nmax --out $T > $D/A_$T.log 2>&1
+          echo "--- $T EXIT=$?" | tee -a $D/ket-luan.txt; cp -f loaddisp_$T.txt $D/; tail -2 $D/loaddisp_$T.txt | tee -a $D/ket-luan.txt
+      - name: Commit
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add ket-qua/2026-12-10-vong12-B || exit 0
+          git commit -qm "Actions: hoi quy notch round vong 12-B (run ${{ github.run_id }})" || exit 0
+          for i in 1 2 3 4 5; do (git pull -q --rebase -X theirs || git rebase --abort) && git push -q && break; sleep $((3*i)); done
