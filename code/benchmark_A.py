@@ -126,9 +126,12 @@ p.add_argument("--phanhoach", choices=["mac-dinh", "do-thi", "dai-x", "dai-y"],
 p.add_argument("--xao", type=int, default=0,
                help="(chi khi --phanhoach khac mac-dinh) hoan vi ngau nhien thu tu phan tu "
                     "dau vao voi hat giong XAO; 0 = thu tu hang (j, i)")
-p.add_argument("--notch", choices=["hang-nut", "geom"], default="hang-nut",
+p.add_argument("--notch", choices=["hang-nut", "geom", "round"], default="hang-nut",
                help="hang-nut (mac dinh): vet khia = d = 1 tren nut nhu cu; geom: khe ho "
-                    "hinh hoc that (tach nut doc y = 0.5, x < 0.5), khong dat d = 1")
+                    "hinh hoc that (tach nut doc y = 0.5, x < 0.5), khong dat d = 1; "
+                    "round (vong 12-B): khia chu U day tron ban kinh --rho, dinh day (0.5, 0.5)")
+p.add_argument("--rho", type=float, default=0.02,
+               help="(chi --notch round) ban kinh day khia tron, mm; phai la boi so cua h = 1/nx")
 p.add_argument("--do-B", dest="do_B", default=None,
                help="(vong 11-B) thu muc ghi chan doan: ban do nguoi ghi sau, bat doi xung "
                     "A cua H/psi+ quanh y = 0.5, dinh nut moi buoc (code/vong11B.py); "
@@ -347,7 +350,74 @@ def _geom_build():
     return mesh.create_mesh(**kw)
 
 
-if args.notch == "geom":
+# --notch round (vong 12-B, 10/12/2026): khia chu U KHONG ky di.  Mien bi khoet
+# N = {x < 0.5 - rho, |y - 0.5| < rho} hop dia tam (0.5 - rho, 0.5) ban kinh rho
+# (dinh day khia tai (0.5, 0.5), nhu mui khe hinh hoc).  Cung luoi Q1 nx x nx: bo moi o
+# co nut nam han trong N; lap: bo them o co >= 3 nut tren bien khia (tranh o suy bien);
+# cac nut bien khia chieu len bien N (doan thang: y = 0.5 +- rho; cung tron: chieu
+# theo ban kinh).  rho phai la boi so cua h de hai mat thang trung duong luoi.
+# Khong dat d = 1.  Mac dinh (hang-nut) va geom khong cham vao nhanh nay.
+def _round_build():
+    import basix.ufl as _bu
+    if args.cell != "quad" or args.pores or args.jitter > 0.0 or args.phanhoach != "mac-dinh":
+        raise SystemExit("--notch round chi ho tro --cell quad, khong --pores/--jitter/--phanhoach")
+    rho = float(args.rho)
+    if rho <= 0.0 or abs(rho * nx - round(rho * nx)) > 1e-9 or round(rho * nx) < 2:
+        raise SystemExit("--notch round can rho = k*h, k >= 2")
+    cx, cy, tol = 0.5 - rho, 0.5, 1e-9
+    if comm.rank == 0:
+        I, J = np.meshgrid(np.arange(nx + 1), np.arange(nx + 1))
+        X = np.stack([I.ravel() / nx, J.ravel() / nx], axis=1).astype(np.float64)
+        ci, cj = np.meshgrid(np.arange(nx), np.arange(nx))
+        ci, cj = ci.ravel(), cj.ravel()
+        v = lambda i, j: j * (nx + 1) + i
+        cells = np.stack([v(ci, cj), v(ci + 1, cj), v(ci, cj + 1), v(ci + 1, cj + 1)], axis=1)
+        nin = (((X[:, 0] < cx - tol) & (np.abs(X[:, 1] - cy) < rho - tol))
+               | ((X[:, 0] - cx) ** 2 + (X[:, 1] - cy) ** 2 < (rho - tol) ** 2))
+        rm = nin[cells].any(axis=1)
+        for _ in range(50):
+            bn = np.zeros(len(X), dtype=bool)
+            bn[np.unique(cells[rm])] = True
+            bad = (~rm) & (bn[cells].sum(axis=1) >= 3)
+            if not bad.any():
+                break
+            rm |= bad
+        kept = cells[~rm]
+        bnd = np.intersect1d(np.unique(kept), np.unique(cells[rm]))
+        P = X[bnd].copy()
+        fl = P[:, 0] <= cx + 1e-12
+        P[fl, 1] = cy + np.sign(P[fl, 1] - cy) * rho
+        r = X[bnd][~fl] - np.array([cx, cy])
+        P[~fl] = np.array([cx, cy]) + rho * r / np.linalg.norm(r, axis=1)[:, None]
+        X[bnd] = P
+        used = np.unique(kept)
+        mp = -np.ones(len(X), dtype=np.int64)
+        mp[used] = np.arange(len(used))
+        X = np.ascontiguousarray(X[used], dtype=np.float64)
+        cells = mp[kept].astype(np.int64)
+        Q = X[cells]
+        jmin = min(float(np.min((Q[:, b, 0] - Q[:, a, 0]) * (Q[:, c, 1] - Q[:, a, 1])
+                                - (Q[:, b, 1] - Q[:, a, 1]) * (Q[:, c, 0] - Q[:, a, 0])))
+                   for a, b, c in ((0, 1, 2), (1, 3, 0), (3, 2, 1), (2, 0, 3)))
+        print(f"  KHIA: --notch round  rho = {rho:g} mm ({round(rho * nx)} h), {int(rm.sum())} o bi bo, "
+              f"{len(bnd)} nut bien khia, {len(cells)} o; det goc nho nhat / h^2 = {jmin * nx * nx:.4f}; "
+              f"khong dat d = 1", flush=True)
+        if jmin <= 0.0:
+            raise SystemExit("--notch round: o suy bien")
+    else:
+        X = np.zeros((0, 2), dtype=np.float64)
+        cells = np.zeros((0, 4), dtype=np.int64)
+    e = _bu.element("Lagrange", "quadrilateral", 1, shape=(2,))
+    part = mesh.create_cell_partitioner(mesh.GhostMode.shared_facet, 2)
+    prm = list(_inspect.signature(mesh.create_mesh).parameters)
+    kw = {"comm": comm, "cells": cells, "x": X, "partitioner": part}
+    kw[[q for q in prm if q in ("e", "domain", "coordinate_element", "element")][0]] = e
+    return mesh.create_mesh(**kw)
+
+
+if args.notch == "round":
+    domain = _round_build()
+elif args.notch == "geom":
     domain = _geom_build()
 elif args.phanhoach != "mac-dinh":
     domain = _ph_build()
@@ -713,6 +783,11 @@ _PORES = None
 
 
 def notch(x):
+    if args.notch == "round":
+        # khia tron (vong 12-B): bien hinh hoc that, khong nut nao bi dat d = 1
+        if comm.rank == 0:
+            print("  NOTCH DOFS (nhan 0, cuc bo) = 0   --notch round", flush=True)
+        return np.zeros(x.shape[1], dtype=bool)
     if args.notch == "geom":
         # khe hinh hoc: khong co nut nao bi dat d = 1
         if comm.rank == 0:
