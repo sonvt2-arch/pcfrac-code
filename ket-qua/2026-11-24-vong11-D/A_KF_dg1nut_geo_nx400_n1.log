@@ -1090,3 +1090,48 @@ model=AT2  ell=0.01 mm  nx=400  h=0.0025 mm  h/ell=0.25
 [0]PETSC ERROR: to get more information on the crash.
 Abort(59) on node 0 (rank 0 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 59) - process 0
 === EXIT=124 2026-12-09T21:03:19Z
+=== CHANG 3 2026-12-09T21:04:41Z --resume (GitHub Actions)
+=== MAY: 4 nhan;  AMD EPYC 9V74 80-Core Processor
+  w_c = 2Gc/ft = 1.54286 mm ; elastic limit = 1.667e-05 mm (92571x smaller)
+  ramp: 100 fine steps to 1.000e-03 (step 1.00e-05), then 700 steps to 8.000e-03 (step 1.00e-05)
+model=AT2  ell=0.01 mm  nx=400  h=0.0025 mm  h/ell=0.25
+  KHIA: --notch geom  khe hinh hoc, 200 nut nhan doi tren y = 0.5, x < 0.5 (ban sao y + 1e-08); khong dat d = 1
+  PHAN HOACH: --phanhoach mac-dinh --xao 0  nhan = 1  o so huu/ghost = [160000]/[0]  thieu = 0  crc = 3cc785af  cot qua y=0.5 khac nhan = 0/400
+  LUOI: --cell quad  (tu giac Q1)  so phan tu = 160000  so dinh = 161001
+  NHIEU LUOI: --jitter 0 --seed 0   (tat)
+  KHONG GIAN H: --hspace dg1nut   (H trong DG1/DQ1, psi+ tai nut cua TUNG phan tu, KHONG chia se, H = max diem-diem)
+  PHEP TACH NANG LUONG: --split amor
+  DIEU KIEN NGAM: --grip clamp  (u_x = 0 tren ca hai canh)
+  NOTCH DOFS (nhan 0, cuc bo) = 0   --notch geom
+  damage threshold H_crit = 1.3500e+02 ; ft^2/(2E) = 2.9167e-05
+  RESUME: chay tiep tu buoc 521 (diem kiem buoc 520)
+  B NGUOI GHI (XUOI <- dung): nut tren n=272 f_gan(T)=0.000; nut duoi n=272 f_gan(B)=1.000; W=f_gan(B)-f_gan(T)=+1.000; nut tren mat n=17 ti le nguoi ghi o tren=1.000; ti le nguoi ghi phia x lon=0.970
+  B NGUOI GHI (NGUOC): nut tren n=272 f_gan(T)=1.000; nut duoi n=272 f_gan(B)=0.000; W=f_gan(B)-f_gan(T)=-1.000; nut tren mat n=17 ti le nguoi ghi o tren=0.000; ti le nguoi ghi phia x lon=0.029
+  step 521  u = 5.210e-03  F = 687.8193  d_tip = 0.123  a = 0.0264  H/Hc =     0.13  stagg = 53
+  B buoc 521: A_H=+1.860e-07 A_psiS=+1.862e-07 A_psiU=+1.815e-07 a_tip=0.00 ell tip=(nan,nan)
+  step 522  u = 5.220e-03  F = 688.7455  d_tip = 0.124  a = 0.0268  H/Hc =     0.14  stagg = 59
+  B buoc 522: A_H=+1.924e-07 A_psiS=+1.928e-07 A_psiU=+1.878e-07 a_tip=0.00 ell tip=(nan,nan)
+  step 523  u = 5.230e-03  F = 689.6317  d_tip = 0.126  a = 0.0272  H/Hc =     0.14  stagg = 68
+  B buoc 523: A_H=+2.004e-07 A_psiS=+2.008e-07 A_psiU=+1.957e-07 a_tip=0.00 ell tip=(nan,nan)
+  step 524  u = 5.240e-03  F = 690.4567  d_tip = 0.128  a = 0.0277  H/Hc =     0.14  stagg = 83
+  B buoc 524: A_H=+2.107e-07 A_psiS=+2.113e-07 A_psiU=+2.058e-07 a_tip=0.00 ell tip=(nan,nan)
+  step 525  u = 5.250e-03  F = 691.1678  d_tip = 0.131  a = 0.0284  H/Hc =     0.15  stagg = 114
+  B buoc 525: A_H=+2.254e-07 A_psiS=+2.263e-07 A_psiU=+2.203e-07 a_tip=0.00 ell tip=(nan,nan)
+  step 526  u = 5.260e-03  F = 691.4758  d_tip = 0.136  a = 0.0294  H/Hc =     0.15  stagg = 200
+  B buoc 526: A_H=+2.577e-07 A_psiS=+2.597e-07 A_psiU=+2.527e-07 a_tip=0.00 ell tip=(nan,nan)
+  step 527  u = 5.270e-03  F = 581.7650  d_tip = 0.998  a = 0.1368  H/Hc =  1518.62  stagg = 200  SNES=-5
+  B buoc 527: A_H=+9.278e-01 A_psiS=+9.998e-01 A_psiU=+9.998e-01 a_tip=7.60 ell tip=(0.5750,0.5025)
+  step 528  u = 5.280e-03  F = 448.6027  d_tip = 0.999  a = 0.2661  H/Hc =  3130.68  stagg = 200
+  B buoc 528: A_H=+9.611e-01 A_psiS=+9.999e-01 A_psiU=+9.999e-01 a_tip=17.85 ell tip=(0.6775,0.5025)
+  step 529  u = 5.290e-03  F = 346.7557  d_tip = 0.999  a = 0.3672  H/Hc =  3861.74  stagg = 200
+  B buoc 529: A_H=+9.678e-01 A_psiS=+1.000e+00 A_psiU=+1.000e+00 a_tip=26.10 ell tip=(0.7600,0.5025)
+  step 530  u = 5.300e-03  F = 266.0002  d_tip = 0.999  a = 0.4488  H/Hc =  4242.84  stagg = 200
+  B buoc 530: A_H=+9.704e-01 A_psiS=+1.000e+00 A_psiU=+1.000e+00 a_tip=32.60 ell tip=(0.8250,0.5025)
+[0]PETSC ERROR: ------------------------------------------------------------------------
+[0]PETSC ERROR: Caught signal number 15 Terminate: Some process (or the batch system) has told this process to end
+[0]PETSC ERROR: Try option -start_in_debugger or -on_error_attach_debugger
+[0]PETSC ERROR: or see https://petsc.org/release/faq/#valgrind and https://petsc.org/release/faq/
+[0]PETSC ERROR: configure using --with-debugging=yes, recompile, link, and run 
+[0]PETSC ERROR: to get more information on the crash.
+Abort(59) on node 0 (rank 0 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 59) - process 0
+=== EXIT=124 2026-12-10T02:24:41Z
