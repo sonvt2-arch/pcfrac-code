@@ -11,6 +11,14 @@ on:
         description: "nhanh/commit ma moi"
         required: false
         default: "vong12-G-surfing"
+      cu:
+        description: "commit ma cu"
+        required: false
+        default: "1980d25ca98e12a1594f8dbc43563941ce84d8a6"
+      thu:
+        description: "thu muc con ket qua"
+        required: false
+        default: "hoi-quy"
 
 permissions:
   contents: write
@@ -35,10 +43,10 @@ jobs:
           set +e
           git config --global --add safe.directory "$GITHUB_WORKSPACE"
           git fetch -q origin ${{ inputs.ref }}
-          git show 1980d25ca98e12a1594f8dbc43563941ce84d8a6:code/benchmark_A.py > benchmark_A_cu.py
+          git show ${{ inputs.cu }}:code/benchmark_A.py > benchmark_A_cu.py
           git show FETCH_HEAD:code/benchmark_A.py > benchmark_A_moi.py
-          D=../ket-qua/2026-12-10-vong12-G/hoi-quy; mkdir -p $D
-          echo "=== MOI = $(git rev-parse FETCH_HEAD)" | tee $D/ket-luan.txt
+          D=../ket-qua/2026-12-10-vong12-G/${{ inputs.thu }}; mkdir -p $D
+          echo "=== CU = ${{ inputs.cu }}  MOI = $(git rev-parse FETCH_HEAD)" | tee $D/ket-luan.txt
           echo "=== MAY: $(nproc) nhan; $(grep -m1 "model name" /proc/cpuinfo | cut -d: -f2)" | tee -a $D/ket-luan.txt
           M="--model AT2 --ell 0.01 --nx 200 --grip clamp --split amor --sharpnotch --E 210000 --nu 0.3 --Gc 2.7 --n1 100 --u1 0.001 --load tension --steps 40 --umax 0.008 --notch geom"
           for c in dg0 cg1nmax quad; do
