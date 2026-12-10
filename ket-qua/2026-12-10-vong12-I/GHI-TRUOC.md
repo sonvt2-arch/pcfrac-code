@@ -28,3 +28,5 @@ sau đó mới kích hoạt chuỗi chạy.
 - Kèm: độ dịch của chính DG0, (F_DG0^V − 768,10)/768,10 — không vào phán quyết.
 - Ca không xong: báo, không vào phán quyết. Không viết vào bản thảo.
 - Theo dõi 10/12: chạy chia hai tệp (cùng args): `-a` (SP, IS, DTH, DT2; mã main sẵn có) kích hoạt ngay; `-b` (TOL) chỉ sau khi hồi quy trùng từng byte và gộp main.
+- Theo dõi 10/12 18h07: hồi quy run hoi-quy-stagtol trùng từng byte (dg0, cg1nmax), khói EXIT=0. Lần gộp đầu (10e0299) chép nhầm bản nhánh, xoá 83 dòng
+  `--refine-tip` (vòng 12-A) trên main trong ~10 giây; sửa ngay ở ad92f33 (= 8156bb6 + đúng 4 dòng `--stagtol`). Huỷ hai run trên 10e0299, kích hoạt lại `-b`.
