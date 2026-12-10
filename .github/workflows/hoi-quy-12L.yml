@@ -1,7 +1,7 @@
 name: Hoi quy jitter-geom (vong 12-L)
 
-# Vong 12-L (10/12/2026): cho --jitter voi --notch geom (nhanh vong12-L-jitter-geom, d856537).
-# Hoi quy ma CU (a22b767) vs MOI, 1 nhan, SENT amor nx200 khe hinh hoc 40 buoc, jitter 0, dg0 va cg1nmax;
+# Vong 12-L (10/12/2026): cho --jitter voi --notch geom (nhanh vong12-L-jitter-geom2; lan 1 d856537 tren a22b767 dat, run 48603244949; main doi -> lan 2).
+# Hoi quy ma CU (main truoc gop) vs MOI, 1 nhan, SENT amor nx200 khe hinh hoc 40 buoc, jitter 0, dg0 va cg1nmax;
 # so tung byte loaddisp va H-INVARIANT.  Kem thu khoi --jitter 0.2 --seed 1 dg0 5 buoc 1 va 2 nhan,
 # va kiem toa do: hai ban sao nut khe cung (x), nut khe/mui khia khong dich, nut y=0.5 x>0.5 co dich.
 
@@ -30,10 +30,10 @@ jobs:
         run: |
           set +e
           git config --global --add safe.directory "$GITHUB_WORKSPACE"
-          git fetch -q origin vong12-L-jitter-geom
-          git show a22b76791e13e7341e0b432f8fb07d8d5963d77a:code/benchmark_A.py > benchmark_A_cu.py
-          git show d8565371d70489389932796305ef15f5b437655f:code/benchmark_A.py > benchmark_A_moi.py
-          D=../ket-qua/2026-12-10-vong12-L/hoi-quy; mkdir -p $D
+          git fetch -q origin vong12-L-jitter-geom2
+          git show ad92f3330f1f5f586f41acbc6659aebfd13c39e1:code/benchmark_A.py > benchmark_A_cu.py
+          git show a249f49236b96aeb00262c5346af78382a82fb6c:code/benchmark_A.py > benchmark_A_moi.py
+          D=../ket-qua/2026-12-10-vong12-L/hoi-quy2; mkdir -p $D
           echo "=== MAY: $(nproc) nhan; $(grep -m1 "model name" /proc/cpuinfo | cut -d: -f2)" | tee $D/ket-luan.txt
           M="--model AT2 --ell 0.01 --nx 200 --grip clamp --split amor --sharpnotch --E 210000 --nu 0.3 --Gc 2.7 --n1 100 --u1 0.001 --load tension --steps 40 --umax 0.008 --notch geom"
           for c in dg0 cg1nmax; do

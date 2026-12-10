@@ -43,3 +43,9 @@ dấu → "độ hụt thay đổi"; còn lại → "lẫn". cg1 báo kèm.
 luận a, b)"; có R_e > 5 điểm % hoặc R_θ > 10° hoặc R_F0 > 5 % → "bất định số lớn"; còn lại → "lẫn".
 Ca không xong (chưa qua đỉnh / lỗi): báo, loại khỏi phán quyết; nếu mất cả hạt giống của DG0 thì sơ đồ cùng
 hạt giống cũng loại. Không viết vào bản thảo.
+
+## Bổ sung trước khi chạy ca (10/12, 18:20 UTC)
+Hồi quy lần 1 (run 48603244949, cũ a22b767 vs d856537): ĐẠT (dg0, cg1nmax trùng từng byte; khói 1/2 nhân EXIT=0,
+39 501 nút dịch; bản sao/nút khe/mũi khía cố định, 99/99 nút y = 0,5, x > 0,5 bên trong dịch). Trong lúc đó main
+thêm `--refine-tip`/`--stagtol` (ad92f33) → cùng sửa đổi đặt lại trên main mới (nhánh `vong12-L-jitter-geom2`,
+a249f49); hồi quy lần 2 cùng quy trình, kết quả `hoi-quy2/`. Gộp và chạy ca chỉ khi lần 2 đạt.
