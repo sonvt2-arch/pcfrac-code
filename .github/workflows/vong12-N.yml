@@ -1,0 +1,44 @@
+name: Vong 12-N (bac hoi tu cap toan tu, truong dong bang)
+
+# Vong 12-N (10/12/2026): khong giai phase-field; chay code/vong12N.py 1 nhan, ghi JSON.
+
+on:
+  workflow_dispatch:
+    inputs:
+      t1:
+        default: "25,50,100,200,400,800"
+      t2:
+        default: "50,100,200,400,800"
+
+permissions:
+  contents: write
+
+jobs:
+  do:
+    runs-on: ubuntu-latest
+    container: dolfinx/dolfinx:stable
+    timeout-minutes: 120
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Cai git
+        run: (command -v git || (apt-get update -qq && apt-get install -y -qq git)) >/dev/null
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Do
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          D=ket-qua/2026-12-10-vong12-N; mkdir -p $D
+          set -o pipefail
+          python3 -u code/vong12N.py --t1 "${{ inputs.t1 }}" --t2 "${{ inputs.t2 }}" \
+            --out $D/so-lieu.json 2>&1 | tee $D/log-${{ github.run_id }}.txt
+      - name: Commit
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add ket-qua/2026-12-10-vong12-N || exit 0
+          git commit -qm "Actions: vong 12-N (run ${{ github.run_id }})" || exit 0
+          for i in 1 2 3 4 5; do (git pull -q --rebase -X theirs || git rebase --abort) && git push -q && break; sleep $((3*i)); done
