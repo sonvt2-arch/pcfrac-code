@@ -140,6 +140,9 @@ p.add_argument("--dung-buoc", dest="dung_buoc", type=int, default=0,
                help="(vong 11-B, chan doan) dung sau buoc N (giu nguyen buoc tai cua --steps); 0 = tat")
 p.add_argument("--dung-tip", dest="dung_tip", type=float, default=12.0,
                help="(vong 11-B) dung khi a_tip >= DUNG_TIP * ell va da sut >= 10 %%")
+p.add_argument("--khong-lich-su", dest="khong_lich_su", action="store_true",
+               help="(vong 12-M) bo max theo thoi gian: H := psi+ hien tai moi vong so le "
+                    "(van giu rang buoc d >= d_cu); mac dinh tat = hanh vi cu")
 p.add_argument("--maxbad", type=int, default=20,
                help="dung khi so lan giai hu hong that bai vuot so nay (mac dinh 20 nhu cu). "
                     "Vong 11-A: nx 800 that bai SNES=-5 (het 40 vong, phan du ~1e-9 > atol 1e-10) "
@@ -1180,6 +1183,9 @@ if args.do_B:
         if comm.rank == 0:
             print("  B: --ghi-nguoc  (noi suy nut ghi de, thu tu o NGUOC)", flush=True)
 
+if args.khong_lich_su and comm.rank == 0:
+    print("  KHONG LICH SU: H := psi+ hien tai (khong max theo thoi gian), giu d >= d_cu", flush=True)
+
 for step in range(start_step, args.steps + 1):
     ubar = float(_ramp[step - 1])
     u_top.x.array[:] = ubar
@@ -1189,6 +1195,8 @@ for step in range(start_step, args.steps + 1):
         _psi_update()
         psi_fn.x.scatter_forward()
         H.x.array[:] = np.maximum(H.x.array, psi_fn.x.array)
+        if args.khong_lich_su:                          # vong 12-M: bo lich su
+            H.x.array[:] = psi_fn.x.array
         H.x.scatter_forward()
         d_old.x.array[:] = d.x.array
         reason = solve_damage()
