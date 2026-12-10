@@ -97,9 +97,20 @@ p.add_argument("--hspace", choices=["dg0", "cg1", "cg1l2", "cg1avg", "quad", "cg
                     "dung ban TRUOC khi sua (chi de do tat, khong dung cho ket qua); "
                     "cg1l2: psi+ chieu L2 len Q1/P1; cg1avg: psi+ tren DG0 roi trung "
                     "binh ve nut theo dien tich; quad: H tai diem cau phuong Gauss 2x2")
-p.add_argument("--load", choices=["tension", "shear"], default="tension",
+p.add_argument("--load", choices=["tension", "shear", "surfing"], default="tension",
                help="tension: SENT (keo u_y canh tren); shear: SENS (u_x canh tren, "
                     "u_y = 0 canh tren, canh duoi ngam hai phuong); --grip bo qua khi shear")
+# --load surfing (vong 12-G, 10/12/2026): bai toan "surfing" (Hossain, Hsueh, Bourdin,
+# Bhattacharya 2014).  Toan bien ngoai [0,1]^2 dat u = truong chuyen vi dau khe Mode I
+# LEFM tam (xc, 0.5), xc = 0.5 + surf_da*max(0, buoc - surf_nr), K tang tuyen tinh tu 0
+# den K_ap trong surf_nr buoc dau.  K_ap^2/E' = surf_g * Gc (surf_g <= 0: 1 + h/(2 ell)).
+# Do G bang tich phan J dang mien quanh mui nut (tu truong d).  Chi dung voi --notch geom.
+p.add_argument("--surf-g", dest="surf_g", type=float, default=0.0,
+               help="surfing: K_ap^2/E' = surf_g*Gc; <= 0 -> 1 + h/(2 ell)")
+p.add_argument("--surf-da", dest="surf_da", type=float, default=0.0,
+               help="surfing: buoc dich tam truong K moi buoc tai (mm); <= 0 -> ell/4")
+p.add_argument("--surf-nr", dest="surf_nr", type=int, default=10,
+               help="surfing: so buoc tang K tai xc = 0.5 truoc khi dich")
 p.add_argument("--ckpt", default=None,
                help="thu muc diem kiem; ghi trang thai sau moi buoc tai")
 p.add_argument("--resume", action="store_true",
@@ -695,6 +706,44 @@ else:
         domain, 0, lambda x: np.isclose(x[0], 0.0) & np.isclose(x[1], 0.0))
     bc_u.append(dirichletbc(zx, locate_dofs_topological((V_u.sub(0), V_ux), 0, corner),
                             V_u.sub(0)))
+if args.load == "surfing":
+    # Vong 12-G: thay toan bo dieu kien bien bang u = truong K tren bien ngoai.
+    # Mat khe hinh hoc (y = 0.5, 0 < x < 0.5) khong nam tren bien ngoai -> tu do.
+    if args.notch != "geom":
+        raise SystemExit("--load surfing chi dung voi --notch geom")
+    _f_out = mesh.locate_entities_boundary(
+        domain, fdim, lambda x: (np.isclose(x[0], 0.0) | np.isclose(x[0], 1.0)
+                                 | np.isclose(x[1], 0.0) | np.isclose(x[1], 1.0)))
+    u_surf = Function(V_u)
+    bc_u = [dirichletbc(u_surf, locate_dofs_topological(V_u, fdim, _f_out))]
+    _kap = (3.0 - 4.0 * nu) if getattr(args, "plane", "strain") != "stress" else (3.0 - nu) / (1.0 + nu)
+    _Ep = E0 / (1.0 - nu ** 2) if getattr(args, "plane", "strain") != "stress" else E0
+    _hS = L / nx
+    _Gfac = args.surf_g if args.surf_g > 0 else 1.0 + _hS / (2.0 * ell)
+    _K_ap = np.sqrt(_Gfac * Gc * _Ep)
+    _da = args.surf_da if args.surf_da > 0 else ell / 4.0
+    _yc = 0.5 + 0.5 * _GEOM_EPS        # mat duoi y = 0.5 -> theta = -pi, ban sao -> +pi
+    _surf_x = [0.5, 0.0]
+
+    def _surf_set(step):
+        _Ks = _K_ap * min(1.0, step / float(max(1, args.surf_nr)))
+        _xs = 0.5 + _da * max(0, step - args.surf_nr)
+        _surf_x[:] = [_xs, _Ks]
+
+        def _uk(x):
+            dx = x[0] - _xs
+            dy = x[1] - _yc
+            r = np.sqrt(dx ** 2 + dy ** 2)
+            th = np.arctan2(dy, dx)
+            c = _Ks / (2.0 * mu) * np.sqrt(r / (2.0 * np.pi)) * (_kap - np.cos(th))
+            return np.vstack([c * np.cos(th / 2.0), c * np.sin(th / 2.0)])
+        u_surf.interpolate(_uk)
+        u_surf.x.scatter_forward()
+        return _xs
+    if comm.rank == 0:
+        print(f"  TAI: --load surfing  K_ap = {_K_ap:.6e}  (K^2/E' = {_Gfac:.6f} Gc)  "
+              f"da = {_da:.6e} mm/buoc  nr = {args.surf_nr}  kappa = {_kap:.4f}  "
+              f"E' = {_Ep:.6e}", flush=True)
 if comm.rank == 0 and args.load == "shear":
     print("  TAI: --load shear (SENS)", flush=True)
 elif comm.rank == 0:
@@ -899,6 +948,34 @@ Gamma_form = fem.form((1.0 / c_w) * (w(d) / ell_c
 # d = 0 and letting the boundary condition do the work is the configuration
 # that ran clean.
 Gamma0 = None
+
+# --load surfing (vong 12-G): tich phan J dang mien (Li, Shih, Needleman 1985)
+#     J = int g(d) [ sigma0_ij u_i,1 q_,j - psi0 q_,1 ] dx,   psi0 = sigma0:eps/2,
+# dung nang luong dan hoi THAT cua bai toan chuyen vi (a_u = g(d) sigma0:eps).
+# q = 1 trong r < r1, tuyen tinh ve 0 tai r2, r tinh tu mui nut x_t (nut xa nhat
+# tren hang y = 0.5 co d > 0.5).  Hai vanh: (0.05, 0.10) chinh, (0.03, 0.06) phu.
+if args.load == "surfing":
+    _qJ = [Function(V_d), Function(V_d)]
+    _rJ = [(0.05, 0.10), (0.03, 0.06)]
+
+    def _J_integrand(qf):
+        _s0 = sigma0(u)
+        _u1 = ufl.as_vector([ufl.grad(u)[0, 0], ufl.grad(u)[1, 0]])
+        return g(d) * (ufl.dot(_u1, ufl.dot(_s0, ufl.grad(qf)))
+                       - 0.5 * ufl.inner(_s0, eps(u)) * ufl.grad(qf)[0])
+    _J_forms = [fem.form(_J_integrand(qf) * ufl.dx) for qf in _qJ]
+    _line = np.abs(_xc[:, 1] - 0.5) < 0.5 * (L / nx)
+
+    def _surf_J():
+        _m = _line & (d.x.array > 0.5)
+        xt = comm.allreduce(float(_xc[_m, 0].max()) if _m.any() else 0.5, op=MPI.MAX)
+        out = []
+        for (r1, r2), qf, fm in zip(_rJ, _qJ, _J_forms):
+            r = np.hypot(_xc[:, 0] - xt, _xc[:, 1] - 0.5)
+            qf.x.array[:] = np.clip((r2 - r) / (r2 - r1), 0.0, 1.0)
+            qf.x.scatter_forward()
+            out.append(comm.allreduce(fem.assemble_scalar(fm), op=MPI.SUM))
+        return xt, out
 
 # ---------------------------------------------------------------------- loop
 # Damage initiates where the history H reaches this.  For the Wu model it
@@ -1183,6 +1260,8 @@ if args.do_B:
 for step in range(start_step, args.steps + 1):
     ubar = float(_ramp[step - 1])
     u_top.x.array[:] = ubar
+    if args.load == "surfing":
+        ubar = _surf_set(step)
 
     for k in range(args.maxstagg):                         # staggered loop
         prob_u.solve()
@@ -1227,6 +1306,16 @@ for step in range(start_step, args.steps + 1):
     if reason is not None and reason <= 0:
         n_bad += 1
     F = comm.allreduce(fem.assemble_scalar(react_form), op=MPI.SUM)
+    if args.load == "surfing":
+        # Cot F cua loaddisp = J (N/mm); cot u = xc.  Gs = Gc * Gamma (nang luong mat).
+        _xt, _Js = _surf_J()
+        _Gs = Gc * comm.allreduce(fem.assemble_scalar(Gamma_form), op=MPI.SUM)
+        F = _Js[0]
+        if comm.rank == 0:
+            print(f"  SURF step {step:3d}  xc = {_surf_x[0]:.6f}  xt = {_xt:.6f}  "
+                  f"K/Kap = {_surf_x[1]/_K_ap:.4f}  J = {_Js[0]:.6e}  J/Gc = {_Js[0]/Gc:.6f}  "
+                  f"J2/Gc = {_Js[1]/Gc:.6f}  J/Gceff = {_Js[0]/(Gc*(1.0+_hS/(2.0*ell))):.6f}  "
+                  f"Gs = {_Gs:.6e}", flush=True)
     # damage outside the notch: this measures CRACK GROWTH.  Reporting
     # d.x.array.max() would report the notch, which is 1 by construction.
     dah = d.x.array[ahead]
