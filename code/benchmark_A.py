@@ -347,7 +347,53 @@ def _geom_build():
     return mesh.create_mesh(**kw)
 
 
-if args.notch == "geom":
+# --notch geom --cell tri (vong 12-D, 10/12/2026): cung khe hinh hoc nhu _geom_build
+# (nut (i, nx/2), i < nx/2 nhan doi, ban sao y + _GEOM_EPS cho o phia tren, mui khia
+# dung chung), nhung moi o vuong chia BON tam giac crossed voi nut tam o
+# ((i + 1/2)/nx, (j + 1/2)/nx) nhu create_unit_square(..., crossed).  Nut tam khong
+# nam tren y = 0.5 nen khong nhan doi.  Nhanh moi; duong tu giac khong doi.
+def _geom_build_tri():
+    import basix.ufl as _bu
+    if args.pores or args.jitter > 0.0 or args.phanhoach != "mac-dinh":
+        raise SystemExit("--notch geom --cell tri khong ho tro --pores/--jitter/--phanhoach")
+    if nx % 2:
+        raise SystemExit("--notch geom can nx chan")
+    m = nx // 2
+    if comm.rank == 0:
+        I, J = np.meshgrid(np.arange(nx + 1), np.arange(nx + 1))
+        X = np.stack([I.ravel() / nx, J.ravel() / nx], axis=1).astype(np.float64)
+        Xd = np.stack([np.arange(m) / nx, np.full(m, 0.5 + _GEOM_EPS)], axis=1)
+        nv0 = (nx + 1) ** 2
+        ci, cj = np.meshgrid(np.arange(nx), np.arange(nx))
+        ci, cj = ci.ravel(), cj.ravel()
+        Xc = np.stack([(ci + 0.5) / nx, (cj + 0.5) / nx], axis=1)
+        X = np.concatenate([X, Xd, Xc]).astype(np.float64)
+        v = lambda i, j: j * (nx + 1) + i
+        def vt(i, j):          # nut duoi cua o phia tren khe: dung ban sao
+            return np.where((j == m) & (cj == m) & (i < m), nv0 + np.minimum(i, m - 1), v(i, j))
+        c = nv0 + m + cj * nx + ci
+        a, b = vt(ci, cj), vt(ci + 1, cj)
+        e2, f2 = v(ci + 1, cj + 1), v(ci, cj + 1)
+        cells = np.concatenate([np.stack([a, b, c], axis=1), np.stack([b, e2, c], axis=1),
+                                np.stack([e2, f2, c], axis=1), np.stack([f2, a, c], axis=1)]
+                               ).astype(np.int64)
+    else:
+        X = np.zeros((0, 2), dtype=np.float64)
+        cells = np.zeros((0, 3), dtype=np.int64)
+    e = _bu.element("Lagrange", "triangle", 1, shape=(2,))
+    part = mesh.create_cell_partitioner(mesh.GhostMode.shared_facet, 2)
+    prm = list(_inspect.signature(mesh.create_mesh).parameters)
+    kw = {"comm": comm, "cells": cells, "x": X, "partitioner": part}
+    kw[[q for q in prm if q in ("e", "domain", "coordinate_element", "element")][0]] = e
+    if comm.rank == 0:
+        print(f"  KHIA: --notch geom --cell tri  khe hinh hoc, {m} nut nhan doi tren y = 0.5, "
+              f"x < 0.5 (ban sao y + {_GEOM_EPS:g}); tam giac crossed; khong dat d = 1", flush=True)
+    return mesh.create_mesh(**kw)
+
+
+if args.notch == "geom" and args.cell == "tri":
+    domain = _geom_build_tri()
+elif args.notch == "geom":
     domain = _geom_build()
 elif args.phanhoach != "mac-dinh":
     domain = _ph_build()

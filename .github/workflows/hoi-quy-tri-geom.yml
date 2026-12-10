@@ -1,0 +1,69 @@
+name: Hoi quy tri-geom (vong 12-D)
+
+# Vong 12-D (10/12/2026): them --notch geom --cell tri (_geom_build_tri).  Hoi quy ma CU (1980d25) vs MOI,
+# 1 nhan, SENT amor nx200 40 buoc: khe hinh hoc tu giac dg0, cg1nmax, cg1nmean; va --cell tri khia hang nut dg0.
+# So tung byte loaddisp va H-INVARIANT.  Kem thu khoi tri + geom 5 buoc dg0/cg1nmax/cg1nmean.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  hoi-quy:
+    runs-on: ubuntu-latest
+    container: dolfinx/dolfinx:stable
+    timeout-minutes: 300
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Cai git
+        run: (command -v git || (apt-get update -qq && apt-get install -y -qq git)) >/dev/null
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Hoi quy cu / moi
+        working-directory: code
+        run: |
+          set +e
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          git show 1980d25ca98e12a1594f8dbc43563941ce84d8a6:code/benchmark_A.py > benchmark_A_cu.py
+          D=../ket-qua/2026-12-10-vong12-D/hoi-quy; mkdir -p $D
+          echo "=== MAY: $(nproc) nhan; $(grep -m1 "model name" /proc/cpuinfo | cut -d: -f2)" | tee $D/ket-luan.txt
+          M="--model AT2 --ell 0.01 --nx 200 --grip clamp --split amor --sharpnotch --E 210000 --nu 0.3 --Gc 2.7 --n1 100 --u1 0.001 --load tension --steps 40 --umax 0.008"
+          for c in geo:dg0 geo:cg1nmax geo:cg1nmean tri:dg0; do
+            k=${c%%:*}; hs=${c#*:}
+            if [ $k = geo ]; then x="--notch geom"; else x="--cell tri"; fi
+            B=HD_${k}_${hs}
+            for n in cu moi; do
+              s=benchmark_A.py; [ $n = cu ] && s=benchmark_A_cu.py
+              mpirun -n 1 python3 -u $s $M --hspace $hs $x --out ${B}_$n > $D/A_${B}_$n.log 2>&1
+              echo "--- ${B}_$n EXIT=$?" | tee -a $D/ket-luan.txt
+              cp -f loaddisp_${B}_$n.txt $D/
+            done
+            cd $D
+            if cmp -s loaddisp_${B}_cu.txt loaddisp_${B}_moi.txt && \
+               diff <(grep H-INVARIANT A_${B}_cu.log) <(grep H-INVARIANT A_${B}_moi.log) >/dev/null && \
+               [ -n "$(grep H-INVARIANT A_${B}_cu.log)" ] && [ $(wc -l < loaddisp_${B}_cu.txt) -gt 30 ]; then
+              echo "$B: cu vs moi: TRUNG TUNG BYTE (loaddisp va H-INVARIANT)" | tee -a ket-luan.txt
+            else
+              echo "$B: cu vs moi: KHAC" | tee -a ket-luan.txt
+            fi
+            cd - >/dev/null
+          done
+          for hs in dg0 cg1nmax cg1nmean; do
+            T=HD_trigeo_${hs}_khoi
+            mpirun -n 2 python3 -u benchmark_A.py ${M/--steps 40/--steps 5} --hspace $hs --notch geom --cell tri --out $T > $D/A_$T.log 2>&1
+            echo "--- $T EXIT=$?" | tee -a $D/ket-luan.txt; cp -f loaddisp_$T.txt $D/
+            grep -h "KHIA\|LUOI\|KHONG GIAN H\|H-INVARIANT" $D/A_$T.log | tee -a $D/ket-luan.txt; tail -2 $D/loaddisp_$T.txt | tee -a $D/ket-luan.txt
+          done
+      - name: Commit
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add ket-qua/2026-12-10-vong12-D || exit 0
+          git commit -qm "Actions: hoi quy tri-geom (run ${{ github.run_id }})" || exit 0
+          for i in 1 2 3 4 5; do (git pull -q --rebase -X theirs || git rebase --abort) && git push -q && break; sleep $((3*i)); done
