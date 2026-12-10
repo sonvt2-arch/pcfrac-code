@@ -49,3 +49,6 @@ Hồi quy lần 1 (run 48603244949, cũ a22b767 vs d856537): ĐẠT (dg0, cg1nma
 39 501 nút dịch; bản sao/nút khe/mũi khía cố định, 99/99 nút y = 0,5, x > 0,5 bên trong dịch). Trong lúc đó main
 thêm `--refine-tip`/`--stagtol` (ad92f33) → cùng sửa đổi đặt lại trên main mới (nhánh `vong12-L-jitter-geom2`,
 a249f49); hồi quy lần 2 cùng quy trình, kết quả `hoi-quy2/`. Gộp và chạy ca chỉ khi lần 2 đạt.
+Hồi quy lần 2 (run 48613768404, cũ ad92f33 vs a249f49): ĐẠT (cùng các tiêu chí). Main lại thêm nhánh của 12-B/D/J/M/O
+(11ac7c2) — đoạn sửa 12-L (7 dòng, chỉ điều kiện chặn trong `_geom_build`) áp nguyên văn lên 11ac7c2, diff khớp
+từng dòng với bản đã hồi quy; gộp vào main 10/12 19:10 UTC và chạy ca.
