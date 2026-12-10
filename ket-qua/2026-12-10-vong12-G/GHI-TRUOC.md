@@ -44,3 +44,10 @@ KS12_{dg0,cg1nmax,cg1nmean,quad}_nx200_n1 và KS12_{…}_nx400_n4.
   Gc_eff (tốc độ năng lượng mặt), độ trễ x_c − x_t, θ (measure_kink 6ℓ nếu workflow chạy), xếp hạng
   sơ đồ so với thứ tự F_max SENT (DG0 > cg1nmean > cg1nmax).
 - Ca không xong: báo, không phán quyết. Không viết vào bản thảo.
+
+## Bổ sung trước khi có kết quả (10/12, 18:15 UTC)
+Hồi quy lần 1 (run 48602245707, cũ 1980d25 vs nhánh e0864c1): dg0 / cg1nmax / quad TRÙNG TỪNG BYTE;
+thử khói surfing EXIT=0, 1 nhân = 2 nhân từng chữ số; bước 1: J/Gc = 0,012546 so với K²/E' = 0,0125
+(lệch 0,37 % < 2 %) → kiểm J đạt (`hoi-quy/ket-luan.txt`). Trong lúc đó main đã nhận cờ của 12-A
+(--refine-tip) và 12-I (--stagtol), nên bản vá được áp lại lên main cc3d32e (nhánh `vong12-G-surfing2`)
+và hồi quy lại cũ cc3d32e vs mới (`hoi-quy-2/`); chỉ gộp và chạy ca chính khi lần 2 cũng đạt mọi điều kiện.
