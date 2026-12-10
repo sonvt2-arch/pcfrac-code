@@ -11,7 +11,7 @@ from dolfinx import mesh
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import phasefieldx as pfx  # noqa: E402
-from phasefieldx.Element.Phase_Field_Fracture.Input import SimulationPhaseFieldFracture  # noqa: E402
+from phasefieldx.Element.Phase_Field_Fracture.Input import Input as SimulationPhaseFieldFracture  # noqa: E402  (lop ten Input trong 0.4.1)
 from phasefieldx.Element.Phase_Field_Fracture.solver.solver_history import solve  # noqa: E402
 from phasefieldx.Boundary.boundary_conditions import bc_x, bc_y  # noqa: E402
 
