@@ -40,3 +40,10 @@ Hồi quy lần 1 (run 48602112955, cũ 0261b8b vs nhánh): ĐẠT (4 trùng t�
 Khi gộp, main đã đổi benchmark_A.py (f615b32: AT1, --refine-tip, --stagtol); lần gộp đầu (b5584a3) ghi đè nhầm
 các thay đổi đó, đã khôi phục sau ~20 s (3b5ae50 = f615b32 + chỉ nhánh round; run Actions 48614878587 trên b5584a3
 đã hủy). Hồi quy lần 2: cũ f615b32 vs main 3b5ae50, cùng phép so → `hoi-quy-2/ket-luan.txt`; ca chính chỉ chạy khi đạt.
+
+## Bổ sung 2 (10/12, 19:55 UTC, trước khi có kết quả ca chính)
+Hồi quy lần 2 (run 48615035448): bốn đường cũ TRÙNG TỪNG BYTE, nhưng khói in "NOTCH DOFS = 1 sharp=True": khi gộp,
+khối `if args.notch == "round"` của notch() bị patch chèn lệch vào docstring psi_pos (vô hại cho đường cũ, nhưng nhánh
+round đặt d = 1 ở nút đáy khía). Đã chuyển khối về notch(). Hồi quy lần 3: cũ acc4473 (main trước sửa) vs main sau sửa,
+cùng phép so + khói (phải in "NOTCH DOFS = 0 --notch round") → `hoi-quy-3/ket-luan.txt`. Ca chính kích hoạt song song;
+CHỈ dùng khi hồi quy lần 3 đạt và log ca chính in "NOTCH DOFS (nhan 0, cuc bo) = 0   --notch round".

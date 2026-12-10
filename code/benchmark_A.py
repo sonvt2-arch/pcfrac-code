@@ -810,11 +810,6 @@ def psi_pos(v):
     was identified.
 
     With K correct, psi_pos equals the full strain energy whenever tr(eps) > 0,
-    if args.notch == "round":
-        # khia tron (vong 12-B): bien hinh hoc that, khong nut nao bi dat d = 1
-        if comm.rank == 0:
-            print("  NOTCH DOFS (nhan 0, cuc bo) = 0   --notch round", flush=True)
-        return np.zeros(x.shape[1], dtype=bool)
     which is what makes the identity H_crit = f_t^2 / (2 E) hold.
     """
     e = eps(v)
@@ -967,6 +962,11 @@ _PORES = None
 
 
 def notch(x):
+    if args.notch == "round":
+        # khia tron (vong 12-B): bien hinh hoc that, khong nut nao bi dat d = 1
+        if comm.rank == 0:
+            print("  NOTCH DOFS (nhan 0, cuc bo) = 0   --notch round", flush=True)
+        return np.zeros(x.shape[1], dtype=bool)
     if args.notch == "geom":
         # khe hinh hoc: khong co nut nao bi dat d = 1
         if comm.rank == 0:
