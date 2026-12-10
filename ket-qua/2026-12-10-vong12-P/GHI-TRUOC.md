@@ -27,3 +27,4 @@ Tham chiếu amor (11-A): DG0 768,10 / 733,41 N/mm; e_cg1nmax −16,88 / −13,7
 - Thứ hạng: thứ tự F_max của DG0 > cg1nmean > cg1nmax ở mỗi lưới.
 - Phán quyết chung: "bền" nếu cả 4 |Δe| < 1 và thứ hạng giữ ở cả hai lưới; "không bền" nếu có |Δe| > 3 hoặc thứ hạng đảo; còn lại "lẫn".
 - Báo kèm F_max DG0 hai phép tách và (F_amor3d − F_amor)/F_amor. Ca không xong: báo, không vào phán quyết. Không viết vào bản thảo.
+- 10/12 19h45: hồi quy lần 2 (run 48619466588, gốc 3604f95) trùng từng byte dg0, cg1nmax; khói EXIT=0. Main đã thêm 12-L (c52d5b3, chỉ điều kiện chặn --jitter); áp đúng 2 hunk amor3d lên main mới — tệp gộp = nhánh đã hồi quy + đúng thay đổi 12-L (kiểm bằng diff). Gộp và kích hoạt chạy.

@@ -83,7 +83,7 @@ p.add_argument("--grip", choices=["clamp", "pin"], default="clamp",
                     "pin: mot nut goc, hanh vi truoc 25/9/2026")
 p.add_argument("--notchw", type=float, default=0.05,
                help="notch HALF thickness in mm, held fixed across ell")
-p.add_argument("--split", choices=["amor", "vol", "full", "spectral"], default="amor",
+p.add_argument("--split", choices=["amor", "vol", "full", "spectral", "amor3d"], default="amor",
                help="phep tach nang luong; vol va full chi de chan doan")
 p.add_argument("--pores", default=None,
                help="tep pores.npz; ap d = 1 tren vung lo rong")
@@ -830,6 +830,12 @@ def psi_pos(v):
         _p1 = 0.5 * (_e1 + abs(_e1))
         _p2 = 0.5 * (_e2 + abs(_e2))
         return 0.5 * lam * tr_p ** 2 + mu * (_p1 ** 2 + _p2 ** 2)
+    if args.split == "amor3d":
+        # Vong 12-P: Amor nhat quan 3D bien dang phang (eps_zz = 0):
+        #   K3 = lam + 2 mu / 3, lech 3D: |dev3|^2 = |e|^2 - tr(e)^2 / 3.
+        # Keo (tr > 0): psi+ = nang luong toan phan (nhu amor); chi khac khi nen.
+        return (0.5 * (lam + 2.0 * mu / 3.0) * tr_p ** 2
+                + mu * (ufl.inner(e, e) - ufl.tr(e) ** 2 / 3.0))
     if args.split == "amor":
         return 0.5 * K2 * tr_p ** 2 + mu * ufl.inner(e_dev, e_dev)
     if args.split == "vol":
