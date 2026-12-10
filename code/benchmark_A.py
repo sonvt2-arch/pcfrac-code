@@ -337,8 +337,13 @@ def _geom_build():
     import basix.ufl as _bu
     if args.refine_tip > 0.0:
         return _geom_tinh_build()
-    if args.cell != "quad" or args.pores or args.jitter > 0.0 or args.phanhoach != "mac-dinh":
-        raise SystemExit("--notch geom chi ho tro --cell quad, khong --pores/--jitter/--phanhoach")
+    if args.cell != "quad" or args.pores or args.phanhoach != "mac-dinh":
+        raise SystemExit("--notch geom chi ho tro --cell quad, khong --pores/--phanhoach")
+    # Vong 12-L (10/12/2026): --jitter voi khe hinh hoc chi cho khi --sharpnotch.  _jitter_mesh giu
+    # co dinh nut bien va nut y = 0.5, x <= 0.5 (|yg - 0.5| < 0.4h & xg < 0.5 + 0.4h): ca hai ban sao
+    # nut khe (cung chi so luoi i, j nen cung khoa bam) va nut mui khia; nut y = 0.5, x > 0.5 bi dich.
+    if args.jitter > 0.0 and not args.sharpnotch:
+        raise SystemExit("--notch geom --jitter can --sharpnotch")
     if nx % 2:
         raise SystemExit("--notch geom can nx chan")
     m = nx // 2
