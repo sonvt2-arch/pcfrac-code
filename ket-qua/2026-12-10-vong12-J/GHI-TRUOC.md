@@ -32,3 +32,10 @@ Chuỗi cạn chưa qua đỉnh → tải artifact cuối vào `ket-qua/diem-kie
   - còn lại → "lẫn". cg1nmean phân loại báo kèm cùng quy tắc.
 - Báo kèm (không vào phán quyết): tỉ số e_AT1/e_AT2 cùng sơ đồ cùng lưới; F_max DG0 AT1 vs AT2.
 - Ca không xong: báo, không vào phán quyết. Không viết vào bài báo.
+
+## Theo dõi
+- 10/12 18h17: hồi quy run 48601810194 (`hoi-quy/ket-luan.txt`): AT2 dg0, AT2 cg1nmax, WU dg0 TRÙNG TỪNG BYTE; thử ngưỡng
+  σ_peak = 4611,1283 vs σ_c = 4611,1278 MPa (e = +0,0000 %), d dưới ngưỡng = 0, max|d − giải tích| = 3e−13 → KHỚP; khói AT1 ×3 EXIT=0.
+  Gộp main (f615b32, cherry-pick 307838b). Trong lúc chờ, main đã nhận thêm --refine-tip/--stagtol (session khác); phần AT1 chỉ là
+  nhánh `elif args.model == "AT1"` + lựa chọn mới, không chạm dòng nào của các thay đổi đó, nên đường AT2/WU vẫn không đổi lệnh nào.
+  Ca chính: chay-noi-11D run 48614483071, ds = `.github/chay-noi-vong12-J.json`.
