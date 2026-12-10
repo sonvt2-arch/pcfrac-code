@@ -1,7 +1,7 @@
 name: Hoi quy ft (vong 12-E)
 
 # Vong 12-E (10/12/2026): them --ft.  Hoi quy ma CU (0261b8b) vs MOI (ref chay), 1 nhan, nx200 khe hinh hoc,
-# 20 buoc, KHONG dat --ft; so tung byte loaddisp va H-INVARIANT.  Kem thu khoi bo tham so nhat quan 8 buoc.
+# (lan 2, 10/12 22:30: goc = main sau 12-G, 4 ca) 20 buoc, KHONG dat --ft; so tung byte loaddisp va H-INVARIANT.  Kem thu khoi bo tham so nhat quan 8 buoc.
 
 on:
   workflow_dispatch:
@@ -17,6 +17,9 @@ jobs:
     defaults:
       run:
         shell: bash
+    env:
+      HQ_LAN: "2"
+      HQ_CA: "WUmd_dg0 WUmd_cg1nmax WUlai_dg0 AT2_dg0"
     steps:
       - name: Cai git
         run: (command -v git || (apt-get update -qq && apt-get install -y -qq git)) >/dev/null
@@ -28,8 +31,8 @@ jobs:
         run: |
           set +e
           git config --global --add safe.directory "$GITHUB_WORKSPACE"
-          git show 0261b8bff37fa43663559fa84ac1cb4f2e939146:code/benchmark_A.py > benchmark_A_cu.py
-          D=../ket-qua/2026-12-10-vong12-E/hoi-quy; mkdir -p $D
+          git show 9ea07b0c83b44dd3d878fda200a9ebb8b295c54f:code/benchmark_A.py > benchmark_A_cu.py
+          D=../ket-qua/2026-12-10-vong12-E/hoi-quy-${HQ_LAN:-1}; mkdir -p $D
           echo "=== MAY: $(nproc) nhan; ma moi = $(git rev-parse HEAD)" | tee $D/ket-luan.txt
           G="--ell 0.01 --nx 200 --grip clamp --split amor --sharpnotch --load tension --notch geom"
           declare -A CA
@@ -39,7 +42,7 @@ jobs:
           CA[WUmd_cg1nmean]="--model WU $G --n1 15 --steps 20 --hspace cg1nmean"
           CA[WUlai_dg0]="--model WU $G --E 210000 --nu 0.3 --Gc 2.7 --n1 100 --u1 0.003 --steps 20 --umax 3.0 --hspace dg0"
           CA[AT2_dg0]="--model AT2 $G --E 210000 --nu 0.3 --Gc 2.7 --n1 100 --u1 0.001 --steps 20 --umax 0.008 --hspace dg0"
-          for k in WUmd_dg0 WUmd_cg1 WUmd_cg1nmax WUmd_cg1nmean WUlai_dg0 AT2_dg0; do
+          for k in ${HQ_CA:-WUmd_dg0 WUmd_cg1 WUmd_cg1nmax WUmd_cg1nmean WUlai_dg0 AT2_dg0}; do
             for n in cu moi; do
               s=benchmark_A.py; [ $n = cu ] && s=benchmark_A_cu.py
               T=HE_${k}_$n

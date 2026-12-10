@@ -1,0 +1,43 @@
+  w_c = 2Gc/ft = 0.00914 mm ; elastic limit = 1.400e-04 mm (65x smaller)
+  ramp: 15 fine steps to 5.600e-04 (step 3.73e-05), then 5 steps to 2.743e-02 (step 5.37e-03)
+model=WU  ell=0.01 mm  nx=200  h=0.0050 mm  h/ell=0.50
+  KHIA: --notch geom  khe hinh hoc, 100 nut nhan doi tren y = 0.5, x < 0.5 (ban sao y + 1e-08); khong dat d = 1
+  PHAN HOACH: --phanhoach mac-dinh --xao 0  nhan = 1  o so huu/ghost = [40000]/[0]  thieu = 0  crc = 27f1082d  cot qua y=0.5 khac nhan = 0/200
+  LUOI: --cell quad  (tu giac Q1)  so phan tu = 40000  so dinh = 40501
+  NHIEU LUOI: --jitter 0 --seed 0   (tat)
+  KHONG GIAN H: --hspace cg1nmean   (psi+ tai nut cua TUNG phan tu ke, trung binh qua phan tu, H = max tung nut)
+  PHEP TACH NANG LUONG: --split amor
+  Wu cohesive: a1 = 4157.52
+  DIEU KIEN NGAM: --grip clamp  (u_x = 0 tren ca hai canh)
+  NOTCH DOFS (nhan 0, cuc bo) = 0   --notch geom
+  damage threshold H_crit = 2.4500e-04 ; ft^2/(2E) = 2.4500e-04
+  H-INVARIANT step1: sum=4.448487041996e-01 max=3.447797883945e-03 L2=5.227831507531e-03
+  step   1  u = 3.733e-05  F =   0.5763  d_tip = 0.000  a = 0.0000  H/Hc =     0.26  stagg = 19
+  step   2  u = 7.467e-05  F =   1.1204  d_tip = 0.000  a = 0.0001  H/Hc =     3.37  stagg = 37
+  step   3  u = 1.120e-04  F =   1.5720  d_tip = 0.001  a = 0.0004  H/Hc =    22.99  stagg = 61
+  step   4  u = 1.493e-04  F =   1.7455  d_tip = 0.002  a = 0.0017  H/Hc =    73.86  stagg = 66
+  step   5  u = 1.867e-04  F =   1.7821  d_tip = 0.003  a = 0.0037  H/Hc =   155.61  stagg = 59
+  step   6  u = 2.240e-04  F =   1.7884  d_tip = 0.004  a = 0.0058  H/Hc =   266.12  stagg = 74
+  step   7  u = 2.613e-04  F =   1.7896  d_tip = 0.005  a = 0.0080  H/Hc =   404.20  stagg = 73
+  step   8  u = 2.987e-04  F =   1.7900  d_tip = 0.006  a = 0.0101  H/Hc =   569.40  stagg = 66
+  step   9  u = 3.360e-04  F =   1.7900  d_tip = 0.006  a = 0.0123  H/Hc =   761.96  stagg = 60
+  step  10  u = 3.733e-04  F =   1.7898  d_tip = 0.007  a = 0.0144  H/Hc =   983.39  stagg = 54
+  step  11  u = 4.107e-04  F =   1.7895  d_tip = 0.008  a = 0.0166  H/Hc =  1234.68  stagg = 49
+  step  12  u = 4.480e-04  F =   1.7890  d_tip = 0.009  a = 0.0187  H/Hc =  1517.19  stagg = 44
+  step  13  u = 4.853e-04  F =   1.7883  d_tip = 0.010  a = 0.0209  H/Hc =  1832.70  stagg = 41
+  step  14  u = 5.227e-04  F =   1.7876  d_tip = 0.011  a = 0.0230  H/Hc =  2183.14  stagg = 37
+  step  15  u = 5.600e-04  F =   1.7867  d_tip = 0.012  a = 0.0251  H/Hc =  2569.77  stagg = 35
+  step  16  u = 5.934e-03  F =   1.6163  d_tip = 0.212  a = 0.3636  H/Hc = 690528.55  stagg = 35
+  step  17  u = 1.131e-02  F =   1.2609  d_tip = 0.993  a = 0.7600  H/Hc = 111533663.69  stagg = 118
+  step  18  u = 1.668e-02  F =   0.0013  d_tip = 1.000  a = 1.5607  H/Hc = 423391697.68  stagg = 51
+  load has fallen below 25 % of peak -- stopping
+
+============================================================
+  model WU   ell = 0.01 mm
+  PEAK LOAD = 1.7900 N/mm   at step 9 of 18
+  nominal peak stress = 1.7900 MPa   (f_t = 3.5 MPa)
+  expected for a half-ligament notch: 1.750 MPa
+  final load = 0.1 % of peak ; final d ahead of the tip = 1.000 ; crack extension = 1.5607 mm (156.1 ell)
+  fracture peak confirmed: load fell past 60 % and a crack ran
+  wrote loaddisp_HE_WUmd_cg1nmean_cu.txt
+============================================================
