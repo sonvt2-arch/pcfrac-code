@@ -4,16 +4,28 @@ name: Vong 13-U monolithic (hoi quy + chay)
 # so tung byte loaddisp va H-INVARIANT; khoi monolithic 10 buoc) va (2) 5 ca day du bang ma nhanh.
 # Ket qua: ket-qua/2026-12-11-vong13-U.
 
+# 11/12 16:30Z: the stable doi sang ban moi (mat mesh.create_cell_partitioner) giua run -> ghim digest 0.11.0.post0
+# (ket-qua/MOI-TRUONG-anh-container.md); them input chon ca / bo hoi quy de chay lai ca hong.
 on:
   workflow_dispatch:
+    inputs:
+      ca:
+        description: "Danh sach tag can chay, cach nhau dau phay (rong = tat ca)"
+        required: false
+        default: ""
+      hq:
+        description: "Chay job hoi quy (1/0)"
+        required: false
+        default: "1"
 
 permissions:
   contents: write
 
 jobs:
   hoi-quy:
+    if: inputs.hq != '0'
     runs-on: ubuntu-latest
-    container: dolfinx/dolfinx:stable
+    container: dolfinx/dolfinx@sha256:2ae4bfbc0d9077268880faf04c72750528bee986c94ab223a2c159969bd56fa8
     timeout-minutes: 300
     defaults:
       run:
@@ -65,7 +77,7 @@ jobs:
 
   chay:
     runs-on: ubuntu-latest
-    container: dolfinx/dolfinx:stable
+    container: dolfinx/dolfinx@sha256:2ae4bfbc0d9077268880faf04c72750528bee986c94ab223a2c159969bd56fa8
     timeout-minutes: 355
     strategy:
       fail-fast: false
@@ -89,6 +101,7 @@ jobs:
         working-directory: code
         run: |
           set +e
+          L=",${{ inputs.ca }},"; if [ "$L" != ",," ] && [[ "$L" != *",${{ matrix.tag }},"* ]]; then echo bo qua; exit 0; fi
           git config --global --add safe.directory "$GITHUB_WORKSPACE"
           git fetch -q origin vong13-U-monolithic; git show FETCH_HEAD:code/benchmark_A.py > benchmark_A.py
           tag=${{ matrix.tag }}; f=A_$tag.log; D=../ket-qua/2026-12-11-vong13-U; mkdir -p $D
