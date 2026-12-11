@@ -1,0 +1,103 @@
+=== CHANG 1 2026-12-11T12:02:00Z tu dau (GitHub Actions)
+=== MAY: 4 nhan;  AMD EPYC 9V74 80-Core Processor
+  w_c = 2Gc/ft = 1.54286 mm ; elastic limit = 1.667e-05 mm (92571x smaller)
+  ramp: 40 fine steps to 6.667e-05 (step 1.67e-06), then 40 steps to 4.629e+00 (step 1.16e-01)
+model=AT2  ell=0.01 mm  nx=400  h=0.0025 mm  h/ell=0.25
+  KHIA: --notch geom  khe hinh hoc, 200 nut nhan doi tren y = 0.5, x < 0.5 (ban sao y + 1e-08); khong dat d = 1
+  PHAN HOACH: --phanhoach mac-dinh --xao 0  nhan = 4  o so huu/ghost = [40423, 40005, 39490, 40082]/[408, 208, 393, 208]  thieu = 0  crc = acdbb88e  cot qua y=0.5 khac nhan = 210/400
+  LUOI: --cell quad  (tu giac Q1)  so phan tu = 160000  so dinh = 161001
+  NHIEU LUOI: --jitter 0 --seed 0   (tat)
+  KHONG GIAN H: --hspace cg1nmean   (psi+ tai nut cua TUNG phan tu ke, trung binh qua phan tu, H = max tung nut)
+  PHEP TACH NANG LUONG: --split amor
+  TAI: --load surfing  K_ap = 8.372345e+02  (K^2/E' = 1.125000 Gc)  da = 2.500000e-03 mm/buoc  nr = 10  kappa = 1.8000  E' = 2.307692e+05
+  DIEU KIEN NGAM: --grip clamp  (u_x = 0 tren ca hai canh)
+  NOTCH DOFS (nhan 0, cuc bo) = 0   --notch geom
+  damage threshold H_crit = 1.3500e+02 ; ft^2/(2E) = 2.9167e-05
+  H-INVARIANT step1: sum=1.276182110682e+03 max=4.617120057116e+00 L2=7.944617132330e+00
+  SURF step   1  xc = 0.500000  xt = 0.500000  K/Kap = 0.1000  J = 3.042520e-02  J/Gc = 0.011269  J2/Gc = 0.011268  J/Gceff = 0.010017  Gs = 1.551134e-06
+  step   1  u = 5.000e-01  F =   0.0304  d_tip = 0.001  a = 0.0000  H/Hc =     0.00  stagg = 3
+  SURF step   2  xc = 0.500000  xt = 0.500000  K/Kap = 0.2000  J = 1.215535e-01  J/Gc = 0.045020  J2/Gc = 0.045013  J/Gceff = 0.040018  Gs = 2.493167e-05
+  step   2  u = 5.000e-01  F =   0.1216  d_tip = 0.003  a = 0.0000  H/Hc =     0.00  stagg = 4
+  SURF step   3  xc = 0.500000  xt = 0.500000  K/Kap = 0.3000  J = 2.729382e-01  J/Gc = 0.101088  J2/Gc = 0.101052  J/Gceff = 0.089856  Gs = 1.271790e-04
+  step   3  u = 5.000e-01  F =   0.2729  d_tip = 0.006  a = 0.0000  H/Hc =     0.01  stagg = 5
+  SURF step   4  xc = 0.500000  xt = 0.500000  K/Kap = 0.4000  J = 4.838175e-01  J/Gc = 0.179192  J2/Gc = 0.179074  J/Gceff = 0.159281  Gs = 4.064238e-04
+  step   4  u = 5.000e-01  F =   0.4838  d_tip = 0.011  a = 0.0001  H/Hc =     0.01  stagg = 5
+  SURF step   5  xc = 0.500000  xt = 0.500000  K/Kap = 0.5000  J = 7.530840e-01  J/Gc = 0.278920  J2/Gc = 0.278621  J/Gceff = 0.247929  Gs = 1.007523e-03
+  step   5  u = 5.000e-01  F =   0.7531  d_tip = 0.018  a = 0.0004  H/Hc =     0.02  stagg = 6
+  SURF step   6  xc = 0.500000  xt = 0.500000  K/Kap = 0.6000  J = 1.079229e+00  J/Gc = 0.399714  J2/Gc = 0.399062  J/Gceff = 0.355302  Gs = 2.132823e-03
+  step   6  u = 5.000e-01  F =   1.0792  d_tip = 0.027  a = 0.0008  H/Hc =     0.02  stagg = 7
+  SURF step   7  xc = 0.500000  xt = 0.500000  K/Kap = 0.7000  J = 1.460238e+00  J/Gc = 0.540829  J2/Gc = 0.539541  J/Gceff = 0.480737  Gs = 4.063648e-03
+  step   7  u = 5.000e-01  F =   1.4602  d_tip = 0.037  a = 0.0015  H/Hc =     0.03  stagg = 9
+  SURF step   8  xc = 0.500000  xt = 0.500000  K/Kap = 0.8000  J = 1.893372e+00  J/Gc = 0.701249  J2/Gc = 0.698865  J/Gceff = 0.623332  Gs = 7.208071e-03
+  step   8  u = 5.000e-01  F =   1.8934  d_tip = 0.051  a = 0.0027  H/Hc =     0.05  stagg = 11
+  SURF step   9  xc = 0.500000  xt = 0.500000  K/Kap = 0.9000  J = 2.374620e+00  J/Gc = 0.879489  J2/Gc = 0.875243  J/Gceff = 0.781768  Gs = 1.222915e-02
+  step   9  u = 5.000e-01  F =   2.3746  d_tip = 0.067  a = 0.0045  H/Hc =     0.06  stagg = 14
+  SURF step  10  xc = 0.500000  xt = 0.500000  K/Kap = 1.0000  J = 2.896756e+00  J/Gc = 1.072872  J2/Gc = 1.065346  J/Gceff = 0.953664  Gs = 2.053351e-02
+  step  10  u = 5.000e-01  F =   2.8968  d_tip = 0.089  a = 0.0076  H/Hc =     0.09  stagg = 22
+  SURF step  11  xc = 0.502500  xt = 0.500000  K/Kap = 1.0000  J = 2.920407e+00  J/Gc = 1.081632  J2/Gc = 1.073950  J/Gceff = 0.961451  Gs = 2.092987e-02
+  step  11  u = 5.025e-01  F =   2.9204  d_tip = 0.090  a = 0.0078  H/Hc =     0.09  stagg = 17
+  SURF step  12  xc = 0.505000  xt = 0.500000  K/Kap = 1.0000  J = 2.944006e+00  J/Gc = 1.090373  J2/Gc = 1.082526  J/Gceff = 0.969220  Gs = 2.137741e-02
+  step  12  u = 5.050e-01  F =   2.9440  d_tip = 0.091  a = 0.0079  H/Hc =     0.09  stagg = 17
+  SURF step  13  xc = 0.507500  xt = 0.500000  K/Kap = 1.0000  J = 2.967601e+00  J/Gc = 1.099111  J2/Gc = 1.091089  J/Gceff = 0.976988  Gs = 2.185581e-02
+  step  13  u = 5.075e-01  F =   2.9676  d_tip = 0.092  a = 0.0081  H/Hc =     0.09  stagg = 18
+  SURF step  14  xc = 0.510000  xt = 0.500000  K/Kap = 1.0000  J = 2.991237e+00  J/Gc = 1.107865  J2/Gc = 1.099656  J/Gceff = 0.984769  Gs = 2.235761e-02
+  step  14  u = 5.100e-01  F =   2.9912  d_tip = 0.094  a = 0.0083  H/Hc =     0.09  stagg = 18
+  SURF step  15  xc = 0.512500  xt = 0.500000  K/Kap = 1.0000  J = 3.014932e+00  J/Gc = 1.116641  J2/Gc = 1.108235  J/Gceff = 0.992570  Gs = 2.288066e-02
+  step  15  u = 5.125e-01  F =   3.0149  d_tip = 0.095  a = 0.0085  H/Hc =     0.09  stagg = 19
+  SURF step  16  xc = 0.515000  xt = 0.500000  K/Kap = 1.0000  J = 3.038692e+00  J/Gc = 1.125441  J2/Gc = 1.116827  J/Gceff = 1.000392  Gs = 2.342493e-02
+  step  16  u = 5.150e-01  F =   3.0387  d_tip = 0.096  a = 0.0087  H/Hc =     0.09  stagg = 19
+  SURF step  17  xc = 0.517500  xt = 0.500000  K/Kap = 1.0000  J = 3.062518e+00  J/Gc = 1.134266  J2/Gc = 1.125433  J/Gceff = 1.008236  Gs = 2.399107e-02
+  step  17  u = 5.175e-01  F =   3.0625  d_tip = 0.097  a = 0.0089  H/Hc =     0.10  stagg = 20
+  SURF step  18  xc = 0.520000  xt = 0.500000  K/Kap = 1.0000  J = 3.086407e+00  J/Gc = 1.143114  J2/Gc = 1.134052  J/Gceff = 1.016101  Gs = 2.458051e-02
+  step  18  u = 5.200e-01  F =   3.0864  d_tip = 0.099  a = 0.0091  H/Hc =     0.10  stagg = 21
+  SURF step  19  xc = 0.522500  xt = 0.500000  K/Kap = 1.0000  J = 3.110355e+00  J/Gc = 1.151983  J2/Gc = 1.142683  J/Gceff = 1.023985  Gs = 2.519460e-02
+  step  19  u = 5.225e-01  F =   3.1104  d_tip = 0.100  a = 0.0093  H/Hc =     0.10  stagg = 22
+  SURF step  20  xc = 0.525000  xt = 0.500000  K/Kap = 1.0000  J = 3.134357e+00  J/Gc = 1.160873  J2/Gc = 1.151321  J/Gceff = 1.031887  Gs = 2.583522e-02
+  step  20  u = 5.250e-01  F =   3.1344  d_tip = 0.101  a = 0.0096  H/Hc =     0.10  stagg = 22
+  SURF step  21  xc = 0.527500  xt = 0.500000  K/Kap = 1.0000  J = 3.158403e+00  J/Gc = 1.169779  J2/Gc = 1.159965  J/Gceff = 1.039804  Gs = 2.650499e-02
+  step  21  u = 5.275e-01  F =   3.1584  d_tip = 0.103  a = 0.0098  H/Hc =     0.10  stagg = 23
+  SURF step  22  xc = 0.530000  xt = 0.500000  K/Kap = 1.0000  J = 3.182484e+00  J/Gc = 1.178698  J2/Gc = 1.168609  J/Gceff = 1.047731  Gs = 2.720684e-02
+  step  22  u = 5.300e-01  F =   3.1825  d_tip = 0.104  a = 0.0101  H/Hc =     0.10  stagg = 24
+  SURF step  23  xc = 0.532500  xt = 0.500000  K/Kap = 1.0000  J = 3.206587e+00  J/Gc = 1.187625  J2/Gc = 1.177246  J/Gceff = 1.055667  Gs = 2.794451e-02
+  step  23  u = 5.325e-01  F =   3.2066  d_tip = 0.106  a = 0.0103  H/Hc =     0.11  stagg = 26
+  SURF step  24  xc = 0.535000  xt = 0.500000  K/Kap = 1.0000  J = 3.230697e+00  J/Gc = 1.196555  J2/Gc = 1.185871  J/Gceff = 1.063604  Gs = 2.872258e-02
+  step  24  u = 5.350e-01  F =   3.2307  d_tip = 0.107  a = 0.0106  H/Hc =     0.11  stagg = 27
+  SURF step  25  xc = 0.537500  xt = 0.500000  K/Kap = 1.0000  J = 3.254795e+00  J/Gc = 1.205480  J2/Gc = 1.194474  J/Gceff = 1.071537  Gs = 2.954690e-02
+  step  25  u = 5.375e-01  F =   3.2548  d_tip = 0.109  a = 0.0109  H/Hc =     0.11  stagg = 29
+  SURF step  26  xc = 0.540000  xt = 0.500000  K/Kap = 1.0000  J = 3.278854e+00  J/Gc = 1.214390  J2/Gc = 1.203043  J/Gceff = 1.079458  Gs = 3.042504e-02
+  step  26  u = 5.400e-01  F =   3.2789  d_tip = 0.111  a = 0.0113  H/Hc =     0.11  stagg = 31
+  SURF step  27  xc = 0.542500  xt = 0.502500  K/Kap = 1.0000  J = 3.305161e+00  J/Gc = 1.224134  J2/Gc = 1.214442  J/Gceff = 1.088119  Gs = 3.136707e-02
+  step  27  u = 5.425e-01  F =   3.3052  d_tip = 0.113  a = 0.0116  H/Hc =     0.11  stagg = 33
+  SURF step  28  xc = 0.545000  xt = 0.502500  K/Kap = 1.0000  J = 3.329080e+00  J/Gc = 1.232993  J2/Gc = 1.222967  J/Gceff = 1.095993  Gs = 3.238700e-02
+  step  28  u = 5.450e-01  F =   3.3291  d_tip = 0.115  a = 0.0120  H/Hc =     0.11  stagg = 36
+  SURF step  29  xc = 0.547500  xt = 0.502500  K/Kap = 1.0000  J = 3.352817e+00  J/Gc = 1.241784  J2/Gc = 1.231394  J/Gceff = 1.103808  Gs = 3.350526e-02
+  step  29  u = 5.475e-01  F =   3.3528  d_tip = 0.117  a = 0.0124  H/Hc =     0.12  stagg = 40
+  SURF step  30  xc = 0.550000  xt = 0.502500  K/Kap = 1.0000  J = 3.376268e+00  J/Gc = 1.250470  J2/Gc = 1.239676  J/Gceff = 1.111529  Gs = 3.475395e-02
+  step  30  u = 5.500e-01  F =   3.3763  d_tip = 0.119  a = 0.0129  H/Hc =     0.12  stagg = 45
+  SURF step  31  xc = 0.552500  xt = 0.502500  K/Kap = 1.0000  J = 3.399252e+00  J/Gc = 1.258982  J2/Gc = 1.247730  J/Gceff = 1.119095  Gs = 3.618853e-02
+  step  31  u = 5.525e-01  F =   3.3993  d_tip = 0.122  a = 0.0134  H/Hc =     0.12  stagg = 53
+  SURF step  32  xc = 0.555000  xt = 0.505000  K/Kap = 1.0000  J = 3.423844e+00  J/Gc = 1.268090  J2/Gc = 1.258419  J/Gceff = 1.127191  Gs = 3.792149e-02
+  step  32  u = 5.550e-01  F =   3.4238  d_tip = 0.125  a = 0.0140  H/Hc =     0.13  stagg = 66
+  SURF step  33  xc = 0.557500  xt = 0.505000  K/Kap = 1.0000  J = 3.444239e+00  J/Gc = 1.275644  J2/Gc = 1.265347  J/Gceff = 1.133906  Gs = 4.026096e-02
+  step  33  u = 5.575e-01  F =   3.4442  d_tip = 0.129  a = 0.0149  H/Hc =     0.13  stagg = 96
+  SURF step  34  xc = 0.560000  xt = 0.512500  K/Kap = 1.0000  J = 3.390345e+00  J/Gc = 1.255683  J2/Gc = 1.244986  J/Gceff = 1.116163  Gs = 6.998423e-02
+  step  34  u = 5.600e-01  F =   3.3903  d_tip = 0.173  a = 0.0259  H/Hc =     0.18  stagg = 200
+  SURF step  35  xc = 0.562500  xt = 0.542500  K/Kap = 1.0000  J = 3.065397e+00  J/Gc = 1.135332  J2/Gc = 1.121255  J/Gceff = 1.009184  Gs = 1.903822e-01
+  step  35  u = 5.625e-01  F =   3.0654  d_tip = 0.905  a = 0.0705  H/Hc =    22.91  stagg = 200
+  SURF step  36  xc = 0.565000  xt = 0.545000  K/Kap = 1.0000  J = 3.053383e+00  J/Gc = 1.130882  J2/Gc = 1.115585  J/Gceff = 1.005229  Gs = 2.034594e-01
+  step  36  u = 5.650e-01  F =   3.0534  d_tip = 0.990  a = 0.0754  H/Hc =   153.28  stagg = 200
+  SURF step  37  xc = 0.567500  xt = 0.547500  K/Kap = 1.0000  J = 3.053899e+00  J/Gc = 1.131074  J2/Gc = 1.115400  J/Gceff = 1.005399  Gs = 2.124978e-01
+  step  37  u = 5.675e-01  F =   3.0539  d_tip = 0.998  a = 0.0787  H/Hc =   280.52  stagg = 200
+  SURF step  38  xc = 0.570000  xt = 0.550000  K/Kap = 1.0000  J = 3.053878e+00  J/Gc = 1.131066  J2/Gc = 1.115286  J/Gceff = 1.005392  Gs = 2.214941e-01
+  step  38  u = 5.700e-01  F =   3.0539  d_tip = 0.999  a = 0.0820  H/Hc =   299.20  stagg = 200
+  SURF step  39  xc = 0.572500  xt = 0.552500  K/Kap = 1.0000  J = 3.054364e+00  J/Gc = 1.131246  J2/Gc = 1.115138  J/Gceff = 1.005552  Gs = 2.305295e-01
+  step  39  u = 5.725e-01  F =   3.0544  d_tip = 0.999  a = 0.0854  H/Hc =   327.24  stagg = 200
+  H-INVARIANT step40: sum=2.694338695732e+06 max=1.021507559052e+05 L2=4.202943123964e+05
+  SURF step  40  xc = 0.575000  xt = 0.555000  K/Kap = 1.0000  J = 3.054808e+00  J/Gc = 1.131410  J2/Gc = 1.114981  J/Gceff = 1.005698  Gs = 2.395882e-01
+  step  40  u = 5.750e-01  F =   3.0548  d_tip = 1.000  a = 0.0887  H/Hc =   357.22  stagg = 200
+  SURF step  41  xc = 0.577500  xt = 0.557500  K/Kap = 1.0000  J = 3.055200e+00  J/Gc = 1.131555  J2/Gc = 1.114820  J/Gceff = 1.005827  Gs = 2.486683e-01
+  step  41  u = 5.775e-01  F =   3.0552  d_tip = 1.000  a = 0.0921  H/Hc =   387.64  stagg = 200
+  SURF step  42  xc = 0.580000  xt = 0.560000  K/Kap = 1.0000  J = 3.055536e+00  J/Gc = 1.131680  J2/Gc = 1.115021  J/Gceff = 1.005938  Gs = 2.577699e-01
+  step  42  u = 5.800e-01  F =   3.0555  d_tip = 1.000  a = 0.0955  H/Hc =   417.81  stagg = 200
+[0]PETSC ERROR: ------------------------------------------------------------------------
+=== EXIT=124 2026-12-11T17:22:00Z

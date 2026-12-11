@@ -56,3 +56,10 @@ thử khói 1 = 2 nhân, J bước 1 như lần 1. Main tiếp tục nhận cờ
 vùng mã rời nhau, bản vá áp sạch), nên gộp bản vá lên main 643ce5661ada0f2114052d599014d99baf3939ce (19:55 UTC) và chạy ngay hồi quy lần 4
 SAU gộp (cũ 643ce5661ada0f2114052d599014d99baf3939ce vs main đã gộp, `hoi-quy-4/`); không trùng từng byte → hoàn tác gộp ngay và bỏ ca chính.
 Hồi quy lần 4 SAU gộp (run 48633609861): cả ba TRÙNG TỪNG BYTE, thử khói EXIT=0, J bước 1 khớp → giữ gộp; ca chính run 48633615372.
+
+## Bổ sung vận hành (11/12, 17:40 UTC; trước khi phân tích bất kỳ ca nào)
+Run 48633615372: cg1nmax_nx200 và cg1nmean_nx200 xong 80 bước; dg0_nx200 và quad_nx200 lỗi ngay khi dựng lưới
+vì ảnh `dolfinx/dolfinx:stable` đổi sang v0.12.0 lúc 13:04 UTC (mất `mesh.create_cell_partitioner`); 4 ca nx400
+hết giờ chặng 1. Đã hủy run (chặng 2 sẽ gặp cùng lỗi), đưa điểm kiểm 4 ca nx400 vào `ket-qua/diem-kiem/`, chạy
+tiếp bằng `.github/workflows/chay-noi-12G.yml` = bản chép chay-noi-11D.yml chỉ ghim container v0.11.0 (cùng phiên
+bản đã chạy mọi ca trước), danh sách `.github/chay-noi-vong12-G2.json` (6 ca còn lại). Không đổi mã, ca, đo, phán quyết.
