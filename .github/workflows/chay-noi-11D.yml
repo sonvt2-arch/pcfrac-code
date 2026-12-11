@@ -45,7 +45,7 @@ jobs:
   c1:
     needs: doc-ca
     runs-on: ubuntu-latest
-    container: dolfinx/dolfinx:stable
+    container: dolfinx/dolfinx:v0.11.0
     timeout-minutes: 345
     strategy:
       fail-fast: false
@@ -135,7 +135,7 @@ jobs:
     needs: [doc-ca, c1]
     if: "!cancelled() && needs.doc-ca.result == 'success'"
     runs-on: ubuntu-latest
-    container: dolfinx/dolfinx:stable
+    container: dolfinx/dolfinx:v0.11.0
     timeout-minutes: 345
     strategy:
       fail-fast: false
@@ -225,7 +225,7 @@ jobs:
     needs: [doc-ca, c2]
     if: "!cancelled() && needs.doc-ca.result == 'success'"
     runs-on: ubuntu-latest
-    container: dolfinx/dolfinx:stable
+    container: dolfinx/dolfinx:v0.11.0
     timeout-minutes: 345
     strategy:
       fail-fast: false
@@ -315,7 +315,7 @@ jobs:
     needs: [doc-ca, c3]
     if: "!cancelled() && needs.doc-ca.result == 'success'"
     runs-on: ubuntu-latest
-    container: dolfinx/dolfinx:stable
+    container: dolfinx/dolfinx:v0.11.0
     timeout-minutes: 345
     strategy:
       fail-fast: false
@@ -405,7 +405,7 @@ jobs:
     needs: [doc-ca, c4]
     if: "!cancelled() && needs.doc-ca.result == 'success'"
     runs-on: ubuntu-latest
-    container: dolfinx/dolfinx:stable
+    container: dolfinx/dolfinx:v0.11.0
     timeout-minutes: 345
     strategy:
       fail-fast: false
@@ -494,7 +494,7 @@ jobs:
     needs: [doc-ca, c5]
     if: "!cancelled() && needs.doc-ca.result == 'success'"
     runs-on: ubuntu-latest
-    container: dolfinx/dolfinx:stable
+    container: dolfinx/dolfinx:v0.11.0
     timeout-minutes: 345
     strategy:
       fail-fast: false
@@ -583,7 +583,7 @@ jobs:
     needs: [doc-ca, c6]
     if: "!cancelled() && needs.doc-ca.result == 'success'"
     runs-on: ubuntu-latest
-    container: dolfinx/dolfinx:stable
+    container: dolfinx/dolfinx:v0.11.0
     timeout-minutes: 345
     strategy:
       fail-fast: false
@@ -672,7 +672,7 @@ jobs:
     needs: [doc-ca, c7]
     if: "!cancelled() && needs.doc-ca.result == 'success'"
     runs-on: ubuntu-latest
-    container: dolfinx/dolfinx:stable
+    container: dolfinx/dolfinx:v0.11.0
     timeout-minutes: 345
     strategy:
       fail-fast: false

@@ -24,7 +24,7 @@ on:
       - "code/benchmark_A.py"
       - ".github/workflows/kiem-bat-bien-phan-hoach.yml"
 
-# 22/10/2026: cac buoc chay trong container dolfinx/dolfinx:stable mac dinh dung sh, khong hieu
+# 22/10/2026: cac buoc chay trong container dolfinx/dolfinx:v0.11.0 mac dinh dung sh, khong hieu
 # `set -o pipefail` (6 lan chay truoc deu hong vi vay). Dat bash lam shell mac dinh.
 # Container dung MPICH: bo --allow-run-as-root, --oversubscribe (co cua OpenMPI; lan chay 7 hong vi vay).
 defaults:
@@ -36,7 +36,7 @@ jobs:
   moi-truong:
     name: Ghi phien ban moi truong
     runs-on: ubuntu-latest
-    container: dolfinx/dolfinx:stable
+    container: dolfinx/dolfinx:v0.11.0
     steps:
       - uses: actions/checkout@v4
       - name: Phien ban thu vien
@@ -67,7 +67,7 @@ jobs:
     name: "Chay o ${{ matrix.nhan }} nhan"
     needs: moi-truong
     runs-on: ubuntu-latest
-    container: dolfinx/dolfinx:stable
+    container: dolfinx/dolfinx:v0.11.0
     timeout-minutes: 350          # tran cung cua GitHub la 6 gio moi job
     strategy:
       fail-fast: false

@@ -2,7 +2,7 @@ name: Hoi quy hspace va chan doan ghi sau
 
 # Nghien cuu C/E (29/10/2026).  Ba job, chay tay:
 #  thu-khoi : chay thu 3 buoc ba khong gian H moi (cg1l2, cg1avg, quad) o 1 va 2
-#             nhan, de biet ma chay duoc tren anh dolfinx/dolfinx:stable truoc khi
+#             nhan, de biet ma chay duoc tren anh dolfinx/dolfinx:v0.11.0 truoc khi
 #             khoi dong cac ca dai; in H-INVARIANT buoc 1 de so 1 voi 2 nhan.
 #  hoi-quy  : tren CUNG mot may, chay ma CU (commit 20abdc2, truoc khi them ba
 #             khong gian) / ma MOI / ma CU voi co T40 (SENT, 1 nhan, 40 buoc), ca
@@ -19,7 +19,7 @@ permissions:
 jobs:
   thu-khoi:
     runs-on: ubuntu-latest
-    container: dolfinx/dolfinx:stable
+    container: dolfinx/dolfinx:v0.11.0
     timeout-minutes: 60
     defaults:
       run:
@@ -62,7 +62,7 @@ jobs:
 
   hoi-quy:
     runs-on: ubuntu-latest
-    container: dolfinx/dolfinx:stable
+    container: dolfinx/dolfinx:v0.11.0
     timeout-minutes: 120
     defaults:
       run:
@@ -113,7 +113,7 @@ jobs:
 
   chan-doan:
     runs-on: ubuntu-latest
-    container: dolfinx/dolfinx:stable
+    container: dolfinx/dolfinx:v0.11.0
     timeout-minutes: 30
     defaults:
       run:
