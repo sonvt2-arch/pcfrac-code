@@ -34,3 +34,20 @@ Ghi trước: `GHI-TRUOC.md` (commit 8454709, push trước khi có số). Run A
 2. Dải thí nghiệm định lượng (tải và đường) vẫn thiếu. Cần số hoá hình trong Winkler et al. 2004 trước khi phán "trong dải".
 3. Hd ở AT2 h2.5 đo trên đoạn vết ngắn (x ≥ 170–205 mm).
 Không viết vào bản thảo.
+
+## Bổ sung 13-X2: vá P1 (11/12/2026)
+Ghi trước: mục "Bổ sung 13-X2" trong GHI-TRUOC (commit d20df2a). Run 48858598157: DG0, h/ℓ = 0,5, `--fstop 0.05`, đối số còn lại như 13-X. Tệp: `chay/{log,loaddisp,duong}_X2_*`.
+
+| ca | F_max (kN) | u đỉnh | dừng | xmin (d ≥ 0,95) | y(240) | y(125) | y(30) | góc 200–240 / 100–150 / 30–70 |
+|---|---|---|---|---|---|---|---|---|
+| X2 WU dg0 h5 | 8,32 | 0,170 | hết u = 1,0 mm (bước 500), F cuối 1,58 kN (19 %) | 40 mm | 250,0 | 262,5 | 262,5 | 14° / 0° / 0° |
+| X2 AT2 dg0 h5 | 14,00 | 0,256 | vết tới x ≤ 30 (bước 442) | 30 mm | 250,0 | 257,5 | 257,5 | 12° / 0° / 0° |
+
+F_max và u đỉnh trùng 13-X (đỉnh không phụ thuộc luật dừng, như đã ghi trước). Đường nứt DG0 khởi ở góc lõm, lên khoảng 12–14° trong 50 mm đầu, rồi chạy gần ngang ở y ≈ 255–265 mm về mép trái. AT2 tới x = 30 mm. WU dừng ở x = 40 mm (d = 0,82 tại x = 30, 0,45 tại x = 20) vì hết u: lực còn 19 % đỉnh và vết bò rất chậm.
+
+**Số thí nghiệm văn bản:** dải tải đỉnh 7–8 kN (Zhang & Tang, SSRN 7162513, 2026, bản thảo, trích Winkler). Dải đường nứt không có số trong văn bản: chỉ có mô tả "curves upward" / "slight upward curvature".
+
+**Phán quyết P1 (luật bổ sung):**
+- Tải, WU: 8,32 kN (h5); 8,15 kN (h2.5, 13-X) → **"gần dải"** (trên mép 8 kN 4,0 % / 1,9 %, trong ±10 %). Phán quyết hậu nghiệm với số đã thấy (đã công khai trong GHI-TRUOC), dựa trên một nguồn thứ cấp chưa bình duyệt. AT2 14,0 kN chỉ báo kèm (≈ 1,75× mép trên; F_max AT2 phụ thuộc ℓ = 10 mm).
+- Đường, so định tính: AT2 DG0 → **"phù hợp định tính với mô tả thí nghiệm"** (a đạt, b đạt xmin = 30, c đạt y(30) − 250 = 7,5 mm). WU DG0 → **"chưa đủ"** (a, c đạt; b thiếu: xmin = 40 > 30, hết u). Cả hai có dạng "lên nhẹ rồi gần ngang", khớp chữ "slight upward curvature". Không có số để phán "trong dải".
+- Tổng: P1 = **"so định tính đường nứt: phù hợp (AT2), gần phù hợp (WU, thiếu 10 mm); tải WU gần dải 7–8 kN (nguồn văn bản yếu)"**. Đóng vòng tại đây theo yêu cầu.
