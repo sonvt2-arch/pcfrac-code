@@ -1,0 +1,63 @@
+name: Vong 13-X tam chu L (Winkler)
+
+# Vong 13-X (11/12/2026): code/benchmark_L.py, 1 nhan/ca, 4 ca (dg0, cg1, cg1nmax, cg1nmean) chay
+# song song trong moi job (4 nhan).  Ghi truoc: ket-qua/2026-12-11-vong13-X/GHI-TRUOC.md.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  chay:
+    runs-on: ubuntu-latest
+    container: dolfinx/dolfinx:stable
+    timeout-minutes: 345
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {model: AT2, gc: "0.089", h: "5"}
+          - {model: WU,  gc: "0.065", h: "5"}
+          - {model: AT2, gc: "0.089", h: "2.5"}
+          - {model: WU,  gc: "0.065", h: "2.5"}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Cai git
+        run: (command -v git || (apt-get update -qq && apt-get install -y -qq git)) >/dev/null
+      - uses: actions/checkout@v4
+      - name: Chay
+        run: |
+          set +e
+          R=$GITHUB_WORKSPACE/ket-qua/2026-12-11-vong13-X/chay; mkdir -p $R $GITHUB_WORKSPACE/out
+          cd $GITHUB_WORKSPACE/out
+          python3 -c "import dolfinx; print('DOLFINx', dolfinx.__version__)" > $R/may_${{ matrix.model }}_h${{ matrix.h }}.txt 2>&1
+          for hs in dg0 cg1 cg1nmax cg1nmean; do
+            tag=X_${{ matrix.model }}_${hs}_h${{ matrix.h }}
+            ( t0=$(date +%s); OMP_NUM_THREADS=1 timeout 330m python3 -u $GITHUB_WORKSPACE/code/benchmark_L.py \
+                --model ${{ matrix.model }} --Gc ${{ matrix.gc }} --h ${{ matrix.h }} --hspace $hs \
+                --ell 10 --umax 1.0 --steps 500 --maxstagg 200 --out $tag > $R/log_$tag.txt 2>&1
+              echo "=== EXIT=$? thoi gian $(( $(date +%s) - t0 )) s" >> $R/log_$tag.txt
+              cp -f loaddisp_$tag.txt duong_$tag.npz $R/ 2>/dev/null ) &
+          done
+          wait
+      - name: Luu truong
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: truong-13X-${{ matrix.model }}-h${{ matrix.h }}
+          path: out/
+          retention-days: 30
+          if-no-files-found: ignore
+      - name: Commit
+        if: always()
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add ket-qua/2026-12-11-vong13-X/chay || exit 0
+          git commit -qm "Actions: vong 13-X ${{ matrix.model }} h${{ matrix.h }} (run ${{ github.run_id }})" || exit 0
+          for i in 1 2 3 4 5 6; do (git pull -q --rebase -X theirs || git rebase --abort) && git push -q && break; sleep $((5*i)); done
