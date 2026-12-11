@@ -181,11 +181,7 @@ v_r = Function(V_u)
 _one = Function(V_uy)
 _one.x.array[:] = 1.0
 _bcr = dirichletbc(_one, locate_dofs_topological((V_u.sub(1), V_uy), fdim, f_ld), V_u.sub(1))
-try:
-    from dolfinx.fem import set_bc as _set_bc
-except ImportError:
-    from dolfinx.fem.petsc import set_bc as _set_bc
-_set_bc(v_r.x.array, [_bcr])
+_bcr.set(v_r.x.array)                                # DOLFINx >= 0.10 (0.12 bo fem.set_bc)
 react = fem.form(ufl.inner(g(d) * sigma0(u), eps(v_r)) * ufl.dx)
 Gam = fem.form((1.0 / c_w) * (w(d) / ell_c + ell_c * ufl.inner(ufl.grad(d), ufl.grad(d))) * ufl.dx)
 

@@ -41,3 +41,6 @@ Tag `X_<AT2|WU>_<dg0|cg1|cg1nmax|cg1nmean>_h<5|2.5>`. Đối số: `--model M --
 - **P3 (cg1nmax hụt tải cùng dấu Phát hiện 2)**: xác nhận nếu e(cg1nmax) < −5 % ở cả hai lưới; bác nếu |e| < 2 % ở cả hai; còn lại lẫn. cg1nmean báo cùng ngưỡng.
 - Xu thế h/ℓ 0,5 → 0,25 (|e| và Hd giảm = hội tụ về DG0) báo kèm.
 Ca không xong (hết giờ trước đỉnh hoặc vỡ): báo, không vào phán quyết. Không viết vào bản thảo.
+
+## Theo dõi
+- Run 48764813192 (11/12): ảnh Actions là DOLFINx 0.12, `dolfinx.fem.set_bc` không còn → mọi ca vỡ ở dòng 0 (3 s, không có số). Sửa: dựng trường ảo phản lực bằng `DirichletBC.set` (kết quả trùng từng ký tự với bản cũ trên thử khói 0.10). Huỷ run đó (của phiên này), xoá log vỡ, chạy lại. Thiết kế không đổi.
