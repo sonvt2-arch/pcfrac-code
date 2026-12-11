@@ -44,3 +44,9 @@ Ca không xong / không qua đỉnh: báo, không vào phán quyết. Không vi�
 Nhánh `vong13-U-monolithic` (chỉ THÊM 98+ dòng, không sửa dòng cũ). Workflow `.github/workflows/vong13-U.yml` gộp một run:
 job hồi quy (main cũ vs nhánh, 40 bước, dg0 + cg1nmax, so từng byte loaddisp và H-INVARIANT; khói monolithic) và job chạy
 5 ca bằng mã nhánh. Gộp main CHỈ khi hồi quy trùng từng byte.
+
+## Theo dõi (thêm sau, không đổi nội dung trên)
+- 11/12 12:21Z: hồi quy run 48762676170 TRÙNG TỪNG BYTE (dg0, cg1nmax), khói monolithic EXIT=0 → gộp main (04c964b, chỉ thêm 98 dòng).
+- 11/12 16:30Z: thẻ `dolfinx:stable` đổi sang bản mới giữa run (mất `mesh.create_cell_partitioner`) → 4/5 ca EXIT=1 ngay khi
+  dựng lưới; chỉ U13_MO_cg1nmean chạy (ảnh cũ). Ghim digest 0.11.0.post0 (như `MOI-TRUONG-anh-container.md`), chạy lại 4 ca:
+  run 48824567197. Không đổi ca, args, cách đo hay phán quyết.
