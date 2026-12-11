@@ -27,7 +27,7 @@ jobs:
   chay:
     needs: doc-ca
     runs-on: ubuntu-latest
-    container: dolfinx/dolfinx:stable
+    container: dolfinx/dolfinx:v0.11.0   # ghim: stable doi sang 0.12.0 ngay 11/12 (scifem khong dung, mpirun -n 4 loi)
     timeout-minutes: 355
     strategy:
       fail-fast: false
