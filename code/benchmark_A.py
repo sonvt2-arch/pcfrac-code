@@ -183,6 +183,10 @@ p.add_argument("--stagtol", type=float, default=None,
 p.add_argument("--udeg", type=int, choices=[1, 2], default=1,
                help="bac Lagrange cua chuyen vi u (vong 12-O): 1 = Q1/P1 nhu cu (mac dinh, "
                     "khong doi tung bit); 2 = Q2/P2, d van bac 1")
+p.add_argument("--bo-giai", dest="bo_giai", choices=["staggered", "monolithic"], default="staggered",
+               help="(vong 13-U) staggered = nhu cu (mac dinh, khong doi tung bit); monolithic = Newton dong "
+                    "thoi tren (u,d), SNES vinewtonrsls voi can duoi d_n, H = max(H_n, Pi_S psi+(u)) danh gia lai "
+                    "o MOI lan tinh phan du; buoc that bai -> cuu bang vong staggered (dem, in CUU)")
 p.add_argument("--out", default=None)
 args = p.parse_args()
 if args.ghi_nguoc and (args.hspace != "cg1" or not args.do_B):
@@ -1538,6 +1542,90 @@ if args.do_B:
 if args.khong_lich_su and comm.rank == 0:
     print("  KHONG LICH SU: H := psi+ hien tai (khong max theo thoi gian), giu d >= d_cu", flush=True)
 
+if args.bo_giai == "monolithic":
+    # Vong 13-U.  Newton DONG THOI tren (u, d), mot he khoi (kind="mpi"), LU MUMPS.
+    # Phan du: dung F_u (dan hoi suy giam) va F_d (nhu staggered); H trong F_d la
+    # max(H_dau_buoc, Pi_S psi+(u_k)) tinh lai o moi lan danh gia phan du, voi Pi_S la
+    # chinh _psi_update cua khong gian H da chon -> nghiem hoi tu la cung bai toan roi rac.
+    # Jacobian: day du tru dH/du (Pi_S khong kha vi voi cg1nmax); khoi J_du thay bang
+    # dao ham cua g(d) psi+(u) tai diem cau phuong (xap xi -> Newton khong chinh xac).
+    # Rang buoc: vinewtonrsls, d_n <= d <= 1, u khong chan.
+    if args.khong_lich_su or args.hspace == "quad" or not _SNES_STYLE:
+        raise SystemExit("--bo-giai monolithic: khong ho tro --khong-lich-su / quad / DOLFINx cu")
+    import dolfinx.fem.petsc as _fp
+    _vu, _vd = ufl.TestFunction(V_u), ufl.TestFunction(V_d)
+    _tu, _td = ufl.TrialFunction(V_u), ufl.TrialFunction(V_d)
+    _Fu_m = ufl.inner(g(d) * sigma0(u), eps(_vu)) * ufl.dx
+    _Fd_m = ufl.derivative(E_damage, d, _vd)
+    _Fd_x = ufl.derivative(g(d) * psi_pos(u) * ufl.dx, d, _vd)
+    _J_m = [[ufl.derivative(_Fu_m, u, _tu), ufl.derivative(_Fu_m, d, _td)],
+            [ufl.derivative(_Fd_x, u, _tu), ufl.derivative(_Fd_m, d, _td)]]
+    _prob_m = NonlinearProblem(
+        [_Fu_m, _Fd_m], [u, d], bcs=list(bc_u) + list(bc_d), J=_J_m, kind="mpi",
+        petsc_options_prefix="m_",
+        petsc_options={"snes_type": "vinewtonrsls", "snes_linesearch_type": "basic",
+                       "snes_rtol": 1e-9, "snes_atol": 1e-9, "snes_stol": 0.0,
+                       "snes_max_it": 100, "ksp_type": "preonly", "pc_type": "lu",
+                       "pc_factor_mat_solver_type": "mumps"})
+    _H_dau = Function(V_H)
+    _lbu, _ubu = Function(V_u), Function(V_u)
+    _lbu.x.array[:] = PETSc.NINFINITY
+    _ubu.x.array[:] = PETSc.INFINITY
+    _lbd, _ubd = Function(V_d), Function(V_d)
+    _ubd.x.array[:] = 1.0
+    _xm = getattr(_prob_m, "x", None) or _prob_m._x
+    _lb_m, _ub_m = _xm.duplicate(), _xm.duplicate()
+    _bm, _fn0 = _prob_m.solver.getFunction()
+    if not callable(_fn0):
+        _f0, _a0, _k0 = _fn0
+        _fn0 = lambda sn, x, b, _f=_f0, _a=_a0, _k=_k0: _f(sn, x, b, *_a, **(_k or {}))
+
+    def _cap_nhat_H():
+        _psi_update()
+        psi_fn.x.scatter_forward()
+        H.x.array[:] = np.maximum(_H_dau.x.array, psi_fn.x.array)
+        H.x.scatter_forward()
+
+    def _F_m(sn, x, b):
+        _fp.assign(x, [u, d])
+        u.x.scatter_forward()
+        d.x.scatter_forward()
+        _cap_nhat_H()
+        _fn0(sn, x, b)
+    _prob_m.solver.setFunction(_F_m, _bm)
+    _n_cuu = 0
+    _sao_u, _sao_d = Function(V_u), Function(V_d)
+
+    def _giai_dong_thoi():
+        _sao_u.x.array[:] = u.x.array
+        _sao_d.x.array[:] = d.x.array
+        _H_dau.x.array[:] = H.x.array
+        prob_u.solve()                       # du doan dan hoi voi d_n (diem dau Newton)
+        _lbd.x.array[:] = d.x.array
+        _fp.assign([_lbu, _lbd], _lb_m)
+        _fp.assign([_ubu, _ubd], _ub_m)
+        _prob_m.solver.setVariableBounds(_lb_m, _ub_m)
+        try:
+            _prob_m.solve()
+            r = _prob_m.solver.getConvergedReason()
+            its = _prob_m.solver.getIterationNumber()
+        except Exception as ex:
+            if comm.rank == 0:
+                print(f"  MONOLITHIC loi: {ex}", flush=True)
+            r, its = -99, 0
+        if r > 0:
+            u.x.scatter_forward()
+            d.x.scatter_forward()
+            d.x.array[:] = np.clip(np.maximum(d.x.array, _lbd.x.array), 0.0, 1.0)
+            _cap_nhat_H()
+            return its, r
+        u.x.array[:] = _sao_u.x.array        # that bai: tra ve dau buoc
+        d.x.array[:] = _sao_d.x.array
+        H.x.array[:] = _H_dau.x.array
+        return its, r
+    if comm.rank == 0:
+        print("  BO GIAI: monolithic (Newton dong thoi u,d; vinewtonrsls; LU mumps)", flush=True)
+
 for step in range(start_step, args.steps + 1):
     ubar = float(_ramp[step - 1])
     u_top.x.array[:] = ubar
@@ -1545,6 +1633,14 @@ for step in range(start_step, args.steps + 1):
         ubar = _surf_set(step)
 
     for k in range(args.maxstagg):                         # staggered loop
+        if args.bo_giai == "monolithic" and k == 0:        # vong 13-U
+            _km, reason = _giai_dong_thoi()
+            if reason > 0:
+                k = _km - 1                                # in "stagg" = so vong Newton
+                break
+            _n_cuu += 1
+            if comm.rank == 0:
+                print(f"  CUU step {step}: monolithic SNES={reason} sau {_km} vong -> staggered", flush=True)
         prob_u.solve()
         _psi_update()
         psi_fn.x.scatter_forward()
@@ -1681,6 +1777,8 @@ if comm.rank == 0:
         print("  fracture peak confirmed: load fell past 60 % and a crack ran")
     if n_bad:
         print(f"  *** {n_bad} of {len(Fabs)} steps had a failed damage solve")
+    if args.bo_giai == "monolithic":
+        print(f"  MONOLITHIC: {_n_cuu} buoc phai cuu bang staggered (CUU)")
     print(f"  wrote loaddisp_{tag}.txt")
     print("=" * 60)
 
