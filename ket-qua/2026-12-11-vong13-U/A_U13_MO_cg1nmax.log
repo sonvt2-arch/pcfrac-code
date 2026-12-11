@@ -1,0 +1,12 @@
+=== 2026-12-11T13:23:06Z ma 8cc2a25527c6b85f5bb74170aad5980c4898878b; MAY: 4 nhan;  AMD EPYC 7763 64-Core Processor
+  w_c = 2Gc/ft = 1.54286 mm ; elastic limit = 1.667e-05 mm (92571x smaller)
+  ramp: 100 fine steps to 1.000e-03 (step 1.00e-05), then 700 steps to 8.000e-03 (step 1.00e-05)
+model=AT2  ell=0.01 mm  nx=200  h=0.0050 mm  h/ell=0.50
+Traceback (most recent call last):
+  File "/__w/pcfrac-code/pcfrac-code/code/benchmark_A.py", line 584, in <module>
+    domain = _geom_build()
+  File "/__w/pcfrac-code/pcfrac-code/code/benchmark_A.py", line 386, in _geom_build
+    part = mesh.create_cell_partitioner(mesh.GhostMode.shared_facet, 2)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'dolfinx.mesh' has no attribute 'create_cell_partitioner'. Did you mean: 'create_hybrid_cell_partitioner'?
+=== EXIT=1 2026-12-11T13:23:07Z
