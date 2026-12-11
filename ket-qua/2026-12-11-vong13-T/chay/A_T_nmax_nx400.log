@@ -1,0 +1,161 @@
+=== BAT DAU 2026-12-11T13:25:16Z pfx nmax nx=400 4 nhan (GitHub Actions)
+=== MAY: 4 nhan;  AMD EPYC 7763 64-Core Processor
+=== DOLFINx 0.12.0 PETSc (3, 26, 1)
+WARNING: The directory '/github/home/.cache/pip' or its parent directory is not owned or is not writable by the current user. The cache has been disabled. Check the permissions and owner of that directory. If executing pip with sudo, you should use sudo's -H flag.
+  error: subprocess-exited-with-error
+  
+  × Building wheel for scifem (pyproject.toml) did not run successfully.
+  │ exit code: 1
+  ╰─> [46 lines of output]
+      *** scikit-build-core 1.2.0 using CMake 4.2.3 (wheel)
+      *** Configuring CMake...
+      loading initial cache file /tmp/tmp61vqbrsm/build/CMakeInit.txt
+      -- The C compiler identification is GNU 15.2.0
+      -- The CXX compiler identification is GNU 15.2.0
+      -- Detecting C compiler ABI info
+      -- Detecting C compiler ABI info - done
+      -- Check for working C compiler: /usr/bin/x86_64-linux-gnu-gcc - skipped
+      -- Detecting C compile features
+      -- Detecting C compile features - done
+      -- Detecting CXX compiler ABI info
+      -- Detecting CXX compiler ABI info - done
+      -- Check for working CXX compiler: /usr/bin/x86_64-linux-gnu-g++ - skipped
+      -- Detecting CXX compile features
+      -- Detecting CXX compile features - done
+      -- Found Basix at /usr/local/lib/cmake/basix
+      -- Found MPI_CXX: /usr/lib/x86_64-linux-gnu/openmpi/lib/libmpi.so (found suitable version "3.1", minimum required is "3")
+      -- Found MPI: TRUE (found suitable version "3.1", minimum required is "3") found components: CXX
+      -- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+      -- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+      -- Found Threads: TRUE
+      -- Found Python3: /dolfinx-env/bin/python3 (found version "3.14.4") found components: Interpreter
+      -- Asking Python module FFCx for location of ufcx.h...
+      Traceback (most recent call last):
+        File "<string>", line 1, in <module>
+          import ffcx.codegeneration, sys; sys.stdout.write(ffcx.codegeneration.get_include_path())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      ModuleNotFoundError: No module named 'ffcx'
+      CMake Error at /usr/share/cmake-4.2/Modules/FindPackageHandleStandardArgs.cmake:290 (message):
+        Could NOT find UFCxPython (missing: _UFCX_INCLUDE_DIR UFCX_SIGNATURE
+        UFCX_VERSION)
+      
+            Reason given by package: UFCx could not be found.
+      
+      Call Stack (most recent call first):
+        /usr/share/cmake-4.2/Modules/FindPackageHandleStandardArgs.cmake:654 (_FPHSA_FAILURE_MESSAGE)
+        /usr/local/dolfinx-real/lib/cmake/dolfinx/FindUFCxPython.cmake:81 (find_package_handle_standard_args)
+        /usr/share/cmake-4.2/Modules/CMakeFindDependencyMacro.cmake:93 (find_package)
+        /usr/share/cmake-4.2/Modules/CMakeFindDependencyMacro.cmake:125 (__find_dependency_common)
+        /usr/local/dolfinx-real/lib/cmake/dolfinx/DOLFINXConfig.cmake:68 (find_dependency)
+        CMakeLists.txt:35 (find_package)
+      
+      
+      -- Configuring incomplete, errors occurred!
+      
+      *** CMake configuration failed
+      [end of output]
+  
+  note: This error originates from a subprocess, and is likely not a problem with pip.
+  ERROR: Failed building wheel for scifem
+error: failed-wheel-build-for-install
+
+× Failed to build installable wheels for some pyproject.toml based projects
+╰─> scifem
+WARNING: The directory '/github/home/.cache/pip' or its parent directory is not owned or is not writable by the current user. The cache has been disabled. Check the permissions and owner of that directory. If executing pip with sudo, you should use sudo's -H flag.
+  error: subprocess-exited-with-error
+  
+  × Building wheel for scifem (pyproject.toml) did not run successfully.
+  │ exit code: 1
+  ╰─> [46 lines of output]
+      *** scikit-build-core 1.2.0 using CMake 4.2.3 (wheel)
+      *** Configuring CMake...
+      loading initial cache file /tmp/tmpjtolh0uo/build/CMakeInit.txt
+      -- The C compiler identification is GNU 15.2.0
+      -- The CXX compiler identification is GNU 15.2.0
+      -- Detecting C compiler ABI info
+      -- Detecting C compiler ABI info - done
+      -- Check for working C compiler: /usr/bin/x86_64-linux-gnu-gcc - skipped
+      -- Detecting C compile features
+      -- Detecting C compile features - done
+      -- Detecting CXX compiler ABI info
+      -- Detecting CXX compiler ABI info - done
+      -- Check for working CXX compiler: /usr/bin/x86_64-linux-gnu-g++ - skipped
+      -- Detecting CXX compile features
+      -- Detecting CXX compile features - done
+      -- Found Basix at /usr/local/lib/cmake/basix
+      -- Found MPI_CXX: /usr/lib/x86_64-linux-gnu/openmpi/lib/libmpi.so (found suitable version "3.1", minimum required is "3")
+      -- Found MPI: TRUE (found suitable version "3.1", minimum required is "3") found components: CXX
+      -- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+      -- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+      -- Found Threads: TRUE
+      -- Found Python3: /dolfinx-env/bin/python3 (found version "3.14.4") found components: Interpreter
+      -- Asking Python module FFCx for location of ufcx.h...
+      Traceback (most recent call last):
+        File "<string>", line 1, in <module>
+          import ffcx.codegeneration, sys; sys.stdout.write(ffcx.codegeneration.get_include_path())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      ModuleNotFoundError: No module named 'ffcx'
+      CMake Error at /usr/share/cmake-4.2/Modules/FindPackageHandleStandardArgs.cmake:290 (message):
+        Could NOT find UFCxPython (missing: _UFCX_INCLUDE_DIR UFCX_SIGNATURE
+        UFCX_VERSION)
+      
+            Reason given by package: UFCx could not be found.
+      
+      Call Stack (most recent call first):
+        /usr/share/cmake-4.2/Modules/FindPackageHandleStandardArgs.cmake:654 (_FPHSA_FAILURE_MESSAGE)
+        /usr/local/dolfinx-real/lib/cmake/dolfinx/FindUFCxPython.cmake:81 (find_package_handle_standard_args)
+        /usr/share/cmake-4.2/Modules/CMakeFindDependencyMacro.cmake:93 (find_package)
+        /usr/share/cmake-4.2/Modules/CMakeFindDependencyMacro.cmake:125 (__find_dependency_common)
+        /usr/local/dolfinx-real/lib/cmake/dolfinx/DOLFINXConfig.cmake:68 (find_dependency)
+        CMakeLists.txt:35 (find_package)
+      
+      
+      -- Configuring incomplete, errors occurred!
+      
+      *** CMake configuration failed
+      [end of output]
+  
+  note: This error originates from a subprocess, and is likely not a problem with pip.
+  ERROR: Failed building wheel for scifem
+error: failed-wheel-build-for-install
+
+× Failed to build installable wheels for some pyproject.toml based projects
+╰─> scifem
+/__w/pcfrac-code/pcfrac-code/ket-qua/2026-12-11-vong13-T/ma-ngoai/pfx/phasefieldx/Element/Phase_Field_Fracture/g_degradation_functions.py:299: SyntaxWarning: "\p" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\p"? A raw string is also an option.
+  >>> plt.xlabel(r"$\phi$")
+/__w/pcfrac-code/pcfrac-code/ket-qua/2026-12-11-vong13-T/ma-ngoai/pfx/phasefieldx/Element/Phase_Field_Fracture/g_degradation_functions.py:352: SyntaxWarning: "\p" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\p"? A raw string is also an option.
+  >>> plt.xlabel(r"$\phi$")
+Traceback (most recent call last):
+  File "/__w/pcfrac-code/pcfrac-code/ket-qua/2026-12-11-vong13-T/ma-ngoai/pfx/chay_pfx.py", line 13, in <module>
+    import phasefieldx as pfx  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/__w/pcfrac-code/pcfrac-code/ket-qua/2026-12-11-vong13-T/ma-ngoai/pfx/phasefieldx/__init__.py", line 15, in <module>
+    from .Element import *
+  File "/__w/pcfrac-code/pcfrac-code/ket-qua/2026-12-11-vong13-T/ma-ngoai/pfx/phasefieldx/Element/__init__.py", line 7, in <module>
+    from .Phase_Field_Fracture import *
+  File "/__w/pcfrac-code/pcfrac-code/ket-qua/2026-12-11-vong13-T/ma-ngoai/pfx/phasefieldx/Element/Phase_Field_Fracture/__init__.py", line 5, in <module>
+    from .solver import *
+  File "/__w/pcfrac-code/pcfrac-code/ket-qua/2026-12-11-vong13-T/ma-ngoai/pfx/phasefieldx/Element/Phase_Field_Fracture/solver/__init__.py", line 5, in <module>
+    from .solver_ener_non_variational import *
+  File "/__w/pcfrac-code/pcfrac-code/ket-qua/2026-12-11-vong13-T/ma-ngoai/pfx/phasefieldx/Element/Phase_Field_Fracture/solver/solver_ener_non_variational.py", line 20, in <module>
+    import scifem
+ModuleNotFoundError: No module named 'scifem'
+=== KHOI n=1 EXIT=1: 
+--------------------------------------------------------------------------
+Sorry!  You were supposed to get help about:
+    prte-rmaps-base:alloc-error
+But I couldn't open the help file:
+    /usr/lib/x86_64-linux-gnu/pmix2/share/pmix/help-prte-rmaps-base.txt: No such file or directory
+    /usr/lib/x86_64-linux-gnu/prrte3/share/prte/help-prte-rmaps-base.txt: No such file or directory.
+Sorry!
+--------------------------------------------------------------------------
+ === KHOI n=4 EXIT=1: 
+--------------------------------------------------------------------------
+Sorry!  You were supposed to get help about:
+    prte-rmaps-base:alloc-error
+But I couldn't open the help file:
+    /usr/lib/x86_64-linux-gnu/pmix2/share/pmix/help-prte-rmaps-base.txt: No such file or directory
+    /usr/lib/x86_64-linux-gnu/prrte3/share/prte/help-prte-rmaps-base.txt: No such file or directory.
+Sorry!
+--------------------------------------------------------------------------
+ === EXIT=1 2026-12-11T13:25:24Z thoi gian 0 s
