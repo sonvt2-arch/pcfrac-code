@@ -41,3 +41,9 @@ KO_dg0_u2_n1, KO_quad_u2_n1, KO_cg1nmax_u2_n1.
   - |e_cg1nmax| < 2 % → "Phát hiện 2 mất ở Q2".
   - còn lại → "lẫn".
 - Ca không xong (chưa qua đỉnh): kích hoạt lại; vẫn không xong thì báo, không phán quyết. Không viết vào bản thảo.
+
+## Bổ sung (11/12/2026, trước khi có số đỉnh — không đổi câu hỏi/đo/phán quyết)
+Chặng 2 của run 48616137597 hỏng: ảnh `dolfinx/dolfinx:stable` lên v0.12.0 (mất `mesh.create_cell_partitioner`,
+`--notch geom` lỗi). Huỷ run; điểm kiểm sau chặng 1 (dg0 bước 618, quad 548, cg1nmax 383; chạy trên v0.11) chép vào
+`ket-qua/diem-kiem/`; chạy tiếp bằng `.github/workflows/chay-noi-12O.yml` (chép chay-noi-12G.yml: ghim
+`dolfinx/dolfinx:v0.11.0`, chỉ đổi ds mặc định), cùng `.github/chay-noi-vong12-O.json`.
