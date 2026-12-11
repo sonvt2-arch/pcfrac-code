@@ -56,3 +56,7 @@ không đổi đỉnh mọi sơ đồ (|Δ_cyc| < 0,5 %), G2 sai (cg1 không l�
   độ lớn đổi"; e_cyc > −2 % → "mất"; còn lại lẫn.
 - Ca không xong: báo, không vào phán quyết. Giới hạn: kết luận chỉ cho lịch sử dưới cận dưới VI d ≥ d_cũ; một ca "không
   ràng buộc bất thuận nghịch" (cho phép liền thật) là việc khác, không chạy ở vòng này. Không viết vào bản thảo.
+
+## Theo dõi (thêm sau, không đổi nội dung trên)
+- 11/12 ~11:20Z: hồi quy `--duong-tai` TRÙNG TỪNG BYTE (dg0, cg1nmax, loaddisp + H-INVARIANT), khói EXIT=0, đường u
+  đúng 5→0→5 µm rồi tiếp đường cũ (`hoi-quy/ket-luan.txt`) → gộp nhánh vào main → kích hoạt 5 ca (chay-noi-11D.yml).
