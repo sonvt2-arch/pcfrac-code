@@ -41,3 +41,4 @@ các bước trước đó nên không đổi F_max); ca nx400 chạy 4 nhân (1
 
 ## Theo dõi
 Run chính: 48601682975 (chặng 1 bắt đầu 10/12 17:16 UTC, 9 ca đang chạy).
+Xong 11/12: 9 ca qua đỉnh; chặng 3 (xếp hàng) đã hủy 07:20 UTC. Kết quả: KET-QUA.md.
