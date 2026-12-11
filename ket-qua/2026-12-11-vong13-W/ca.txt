@@ -1,0 +1,60 @@
+# ten|np|nhom|ref_commit|tham so (sau benchmark_A.py, truoc --out)|tham chieu da luu (glob loaddisp, tuong doi ket-qua/)
+# $M = AT2 SENT nx200 amor 40 buoc --notch geom ; $N = nhu $M nhung khong --notch ; $W = WU ell0.05 spectral 40 buoc ; $G = phan chung cua hoi-quy-ft
+MD_khong_co|1|a|0261b8b||
+B_dg0|1|a|0261b8b|$M --hspace dg0|2026-12-*/hoi-quy*/loaddisp_H[CLOST]_dg0_moi.txt 2026-12-*/hoi-quy*/loaddisp_HJ_AT2_dg0_moi.txt 2026-12-10-vong12-D/hoi-quy/loaddisp_HD_geo_dg0_moi.txt 2026-12-10-vong12-B/hoi-quy*/loaddisp_HR_dg0_geom_moi.txt 2026-12-10-vong12-P/hoi-quy/loaddisp_HC_dg0_moi.txt
+B_cg1nmax|1|a|0261b8b|$M --hspace cg1nmax|2026-12-*/hoi-quy*/loaddisp_H[CLOST]_cg1nmax_moi.txt 2026-12-*/hoi-quy*/loaddisp_HJ_AT2_cg1nmax_moi.txt 2026-12-10-vong12-D/hoi-quy/loaddisp_HD_geo_cg1nmax_moi.txt 2026-12-10-vong12-B/hoi-quy*/loaddisp_HR_cg1nmax_geom_moi.txt
+B_cg1nmean|1|a|0261b8b|$M --hspace cg1nmean|2026-12-*/hoi-quy*/loaddisp_H[CT]_cg1nmean_moi.txt 2026-12-10-vong12-D/hoi-quy/loaddisp_HD_geo_cg1nmean_moi.txt 2026-12-10-vong12-B/hoi-quy*/loaddisp_HR_cg1nmean_geom_moi.txt
+B_quad|1|a|0261b8b|$M --hspace quad|2026-12-*/hoi-quy*/loaddisp_H[OS]_quad_moi.txt
+B_WU_dg0|1|a|f615b32|${M/--model AT2/--model WU} --hspace dg0|2026-12-10-vong12-J/hoi-quy/loaddisp_HJ_WU_dg0_moi.txt
+B_tri_dg0|1|a|e6cf36f|$N --hspace dg0 --cell tri|2026-12-10-vong12-D/hoi-quy/loaddisp_HD_tri_dg0_moi.txt
+B_hangnut_dg0|1|a|0261b8b|$N --notch hang-nut --hspace dg0|2026-12-10-vong12-B/hoi-quy*/loaddisp_HR_dg0_hang-nut_moi.txt 2026-11-17-vong11-A/hoi-quy/loaddisp_HN_dg0_moihn.txt
+B_hangnut_cg1|1|a|0261b8b|$N --notch hang-nut --hspace cg1|2026-11-17-vong11-A/hoi-quy/loaddisp_HN_cg1_moihn.txt
+N_dg0|1|a|0261b8b|$N --hspace dg0|2026-11-17-vong11-A/hoi-quy/loaddisp_HN_dg0_moi.txt 2026-11-13-vong9-S-actions/hoi-quy/loaddisp_HP_dg0_n1_moi.txt 2026-10-26-actions/hoi-quy-maxstagg/loaddisp_HS_MA_dg0_moi.txt
+N_cg1|1|a|0261b8b|$N --hspace cg1|2026-11-17-vong11-A/hoi-quy/loaddisp_HN_cg1_moi.txt 2026-11-13-vong9-S-actions/hoi-quy/loaddisp_HP_cg1_n1_moi.txt 2026-10-26-actions/hoi-quy-maxstagg/loaddisp_HS_MA_cg1_moi.txt
+N_dg0_n2|2|b|0261b8b|$N --hspace dg0|2026-11-13-vong9-S-actions/hoi-quy/loaddisp_HP_dg0_n2_moi.txt
+N_cg1_n2|2|b|0261b8b|$N --hspace cg1|2026-11-13-vong9-S-actions/hoi-quy/loaddisp_HP_cg1_n2_moi.txt
+N_cg1_phmd|1|b|0261b8b|$N --hspace cg1 --phanhoach mac-dinh|2026-11-13-vong9-S-actions/hoi-quy/loaddisp_HP_cg1_n1_moimd.txt
+N_dg0_ms200|1|b|0261b8b|$N --hspace dg0 --maxstagg 200|2026-10-26-actions/hoi-quy-maxstagg/loaddisp_HS_MA_dg0_moi200.txt
+B_dg0_dmaxit40|1|b|0261b8b|$M --hspace dg0 --dmaxit 40|2026-11-23-vong11-C/hoi-quy/loaddisp_HC_dg0_moi40.txt
+B_cg1nmax_dmaxit40|1|b|0261b8b|$M --hspace cg1nmax --dmaxit 40|2026-11-23-vong11-C/hoi-quy/loaddisp_HC_cg1nmax_moi40.txt
+W_cg1|1|b|0261b8b|$W --hspace cg1|2026-10-26-actions/hoi-quy-cell/loaddisp_HC_moi.txt 2026-10-26-actions/hoi-quy-jitter0/loaddisp_HQ_moi.txt 2026-10-26-actions/hoi-quy-hspace/loaddisp_HH_cg1_moi.txt 2026-10-26-actions/hoi-quy-vong3/loaddisp_HH_cg1_moi.txt
+W_md|1|b|0261b8b|$W|2026-10-26-actions/hoi-quy-hspace/loaddisp_HH_mac-dinh_moi.txt 2026-10-26-actions/hoi-quy-vong3/loaddisp_HH_mac-dinh_moi.txt 2026-10-26-actions/hoi-quy-maxstagg/loaddisp_HS_WU_moi.txt
+W_md_ms200|1|b|0261b8b|$W --maxstagg 200|2026-10-26-actions/hoi-quy-maxstagg/loaddisp_HS_WU_moi200.txt
+E_WUmd_dg0|1|c|6251a1a|--model WU $G --n1 15 --steps 20 --hspace dg0|2026-12-10-vong12-E/hoi-quy-*/loaddisp_HE_WUmd_dg0_moi.txt
+E_WUmd_cg1|1|c|6251a1a|--model WU $G --n1 15 --steps 20 --hspace cg1|2026-12-10-vong12-E/hoi-quy-*/loaddisp_HE_WUmd_cg1_moi.txt
+E_WUmd_cg1nmax|1|c|6251a1a|--model WU $G --n1 15 --steps 20 --hspace cg1nmax|2026-12-10-vong12-E/hoi-quy-*/loaddisp_HE_WUmd_cg1nmax_moi.txt
+E_WUmd_cg1nmean|1|c|6251a1a|--model WU $G --n1 15 --steps 20 --hspace cg1nmean|2026-12-10-vong12-E/hoi-quy-*/loaddisp_HE_WUmd_cg1nmean_moi.txt
+E_WUlai_dg0|1|c|6251a1a|--model WU $G --E 210000 --nu 0.3 --Gc 2.7 --n1 100 --u1 0.003 --steps 20 --umax 3.0 --hspace dg0|2026-12-10-vong12-E/hoi-quy-*/loaddisp_HE_WUlai_dg0_moi.txt
+E_AT2_dg0|1|c|6251a1a|--model AT2 $G --E 210000 --nu 0.3 --Gc 2.7 --n1 100 --u1 0.001 --steps 20 --umax 0.008 --hspace dg0|2026-12-10-vong12-E/hoi-quy-*/loaddisp_HE_AT2_dg0_moi.txt
+K_ft|1|d|ea46ad8|--model WU --ell 0.01 --nx 200 --grip clamp --split amor --sharpnotch --E 33000 --nu 0.2 --Gc 2.55e-4 --ft 2.9 --n1 200 --u1 2e-4 --load tension --steps 600 --umax 1.4e-3 --notch geom --hspace cg1nmax --dung-buoc 8|2026-12-10-vong12-E/hoi-quy-*/loaddisp_HE_khoi_ft.txt
+K_stagtol|1|c|ad92f33|$K --hspace dg0 --stagtol 1e-7|2026-12-10-vong12-I/hoi-quy/loaddisp_HI_stagtol_khoi.txt
+K_khong_lich_su|1|c|46d8553|$K --hspace dg0 --khong-lich-su|2026-12-10-vong12-M/hoi-quy/loaddisp_HM_khong_lich_su_khoi.txt
+K_amor3d|1|c|acc4473|${K/--split amor/--split amor3d} --hspace dg0|2026-12-10-vong12-P/hoi-quy/loaddisp_HP_amor3d_khoi.txt
+K_dg1nut|1|c|0261b8b|$K --hspace dg1nut|2026-12-08-vong11-F/hoi-quy/loaddisp_HF_dg1nut_khoi.txt
+K_jitter_n1|1|c|c52d5b3|$K --hspace dg0 --jitter 0.2 --seed 1|2026-12-10-vong12-L/hoi-quy2/loaddisp_HL_khoi_j02_n1.txt
+K_jitter_n2|2|c|c52d5b3|$K --hspace dg0 --jitter 0.2 --seed 1|2026-12-10-vong12-L/hoi-quy2/loaddisp_HL_khoi_j02_n2.txt
+K_AT1_dg0|2|d|f615b32|${K/--model AT2/--model AT1} --hspace dg0|2026-12-10-vong12-J/hoi-quy/loaddisp_HJ_AT1_dg0_khoi.txt
+K_AT1_cg1nmax|2|d|f615b32|${K/--model AT2/--model AT1} --hspace cg1nmax|2026-12-10-vong12-J/hoi-quy/loaddisp_HJ_AT1_cg1nmax_khoi.txt
+K_AT1_cg1nmean|2|d|f615b32|${K/--model AT2/--model AT1} --hspace cg1nmean|2026-12-10-vong12-J/hoi-quy/loaddisp_HJ_AT1_cg1nmean_khoi.txt
+K_round_dg0|1|d|f0f357a|${K/--notch geom/--notch round --rho 0.02} --hspace dg0|2026-12-10-vong12-B/hoi-quy*/loaddisp_HR_khoi_dg0_n1.txt
+K_round_cg1nmax|1|d|f0f357a|${K/--notch geom/--notch round --rho 0.02} --hspace cg1nmax|2026-12-10-vong12-B/hoi-quy*/loaddisp_HR_khoi_cg1nmax_n1.txt
+K_round_cg1nmean|1|d|f0f357a|${K/--notch geom/--notch round --rho 0.02} --hspace cg1nmean|2026-12-10-vong12-B/hoi-quy*/loaddisp_HR_khoi_cg1nmean_n1.txt
+K_round_cg1nmax_n2|2|d|f0f357a|${K/--notch geom/--notch round --rho 0.02} --hspace cg1nmax|2026-12-10-vong12-B/hoi-quy*/loaddisp_HR_khoi_cg1nmax_n2.txt
+K_surf_n1|1|e|6251a1a|--model AT2 --ell 0.01 --nx 200 --split amor --E 210000 --nu 0.3 --Gc 2.7 --load surfing --steps 15 --notch geom --hspace dg0|2026-12-10-vong12-G/hoi-quy*/loaddisp_HS_surf_khoi_n1.txt
+K_surf_n2|2|e|6251a1a|--model AT2 --ell 0.01 --nx 200 --split amor --E 210000 --nu 0.3 --Gc 2.7 --load surfing --steps 15 --notch geom --hspace dg0|2026-12-10-vong12-G/hoi-quy*/loaddisp_HS_surf_khoi_n2.txt
+T_dg0_k0|1|e|8156bb6|$M --hspace dg0 --refine-tip 0.03 --refine-levels 0|2026-12-10-vong12-A/hoi-quy/loaddisp_HT_dg0_k0.txt
+T_dg0_400|1|e|0261b8b|${K/--nx 200/--nx 400} --hspace dg0|2026-12-10-vong12-A/hoi-quy/loaddisp_HT_dg0_cu400.txt
+T_cg1nmax_400|1|e|0261b8b|${K/--nx 200/--nx 400} --hspace cg1nmax|2026-12-10-vong12-A/hoi-quy/loaddisp_HT_cg1nmax_cu400.txt
+T_dg0_R05k1|1|e|8156bb6|$K --hspace dg0 --refine-tip 0.5 --refine-levels 1|2026-12-10-vong12-A/hoi-quy/loaddisp_HT_dg0_R05k1.txt
+T_cg1nmax_R05k1|1|e|8156bb6|$K --hspace cg1nmax --refine-tip 0.5 --refine-levels 1|2026-12-10-vong12-A/hoi-quy/loaddisp_HT_cg1nmax_R05k1.txt
+T_khoi_k2_n1|1|e|8156bb6|${K/--nx 200/--nx 400} --hspace cg1nmax --refine-tip 0.03 --refine-levels 2|2026-12-10-vong12-A/hoi-quy/loaddisp_HT_khoi_k2_n1.txt
+T_khoi_k2_n2|2|e|8156bb6|${K/--nx 200/--nx 400} --hspace cg1nmax --refine-tip 0.03 --refine-levels 2|2026-12-10-vong12-A/hoi-quy/loaddisp_HT_khoi_k2_n2.txt
+K_trigeo_dg0|2|f|e6cf36f|${K/--notch geom/} --hspace dg0 --notch geom --cell tri|2026-12-10-vong12-D/hoi-quy/loaddisp_HD_trigeo_dg0_khoi.txt
+K_trigeo_cg1nmax|2|f|e6cf36f|${K/--notch geom/} --hspace cg1nmax --notch geom --cell tri|2026-12-10-vong12-D/hoi-quy/loaddisp_HD_trigeo_cg1nmax_khoi.txt
+K_trigeo_cg1nmean|2|f|e6cf36f|${K/--notch geom/} --hspace cg1nmean --notch geom --cell tri|2026-12-10-vong12-D/hoi-quy/loaddisp_HD_trigeo_cg1nmean_khoi.txt
+K_u2_dg0|1|f|11ac7c2|$K --hspace dg0 --udeg 2|2026-12-10-vong12-O/hoi-quy/loaddisp_HO_u2_dg0_khoi.txt
+K_u2_cg1nmax|1|f|11ac7c2|$K --hspace cg1nmax --udeg 2|2026-12-10-vong12-O/hoi-quy/loaddisp_HO_u2_cg1nmax_khoi.txt
+K_u2_quad|1|f|11ac7c2|$K --hspace quad --udeg 2|2026-12-10-vong12-O/hoi-quy/loaddisp_HO_u2_quad_khoi.txt
+K_u2_dg0_n2|2|f|11ac7c2|$K --hspace dg0 --udeg 2|2026-12-10-vong12-O/hoi-quy/loaddisp_HO_u2_dg0_khoi_n2.txt
+K_xtip_n1|1|f|46f2dab|$K --hspace cg1nmax_xtip|2026-12-08-vong11-G/hoi-quy/loaddisp_HG_xtip_khoi_n1.txt
+K_xtip_n2|2|f|46f2dab|$K --hspace cg1nmax_xtip|2026-12-08-vong11-G/hoi-quy/loaddisp_HG_xtip_khoi_n2.txt
