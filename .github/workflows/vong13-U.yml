@@ -42,8 +42,8 @@ jobs:
           set +e
           git config --global --add safe.directory "$GITHUB_WORKSPACE"
           cp benchmark_A.py benchmark_A_cu.py; git fetch -q origin vong13-U-monolithic; git show FETCH_HEAD:code/benchmark_A.py > benchmark_A_moi.py
-          D=../ket-qua/2026-12-11-vong13-U/hoi-quy; mkdir -p $D
-          echo "=== MAY: $(nproc) nhan; $(grep -m1 "model name" /proc/cpuinfo | cut -d: -f2)" | tee $D/ket-luan.txt
+          D=../ket-qua/2026-12-11-vong13-U/hoi-quy; mkdir -p $D; echo '=== lan hoi quy moi' >> $D/ket-luan.txt
+          echo "=== MAY: $(nproc) nhan; $(grep -m1 "model name" /proc/cpuinfo | cut -d: -f2)" | tee -a $D/ket-luan.txt
           echo "=== moi = $(git rev-parse FETCH_HEAD); cu = $(git rev-parse HEAD)" | tee -a $D/ket-luan.txt
           M="--model AT2 --ell 0.01 --nx 200 --grip clamp --split amor --sharpnotch --E 210000 --nu 0.3 --Gc 2.7 --n1 100 --u1 0.001 --load tension --steps 40 --umax 0.008 --notch geom"
           for c in dg0 cg1nmax; do
@@ -64,7 +64,9 @@ jobs:
             fi
             cd - >/dev/null
           done
-          T=HU_mono_khoi; mpirun -n 1 python3 -u benchmark_A_moi.py ${M/--steps 40/--steps 10} --hspace cg1nmax --bo-giai monolithic --out $T > $D/A_$T.log 2>&1
+          T=HU_omega_khoi; mpirun -n 1 python3 -u benchmark_A_moi.py ${M/--steps 40/--steps 10} --hspace cg1nmax --bo-giai stag-omega --out $T > $D/A_$T.log 2>&1
+          echo "--- $T EXIT=$?" | tee -a $D/ket-luan.txt; grep -h "BO GIAI\|step " $D/A_$T.log | tail -4 | tee -a $D/ket-luan.txt
+                    T=HU_mono_khoi; mpirun -n 1 python3 -u benchmark_A_moi.py ${M/--steps 40/--steps 10} --hspace cg1nmax --bo-giai monolithic --out $T > $D/A_$T.log 2>&1
           echo "--- $T EXIT=$?" | tee -a $D/ket-luan.txt; cp -f loaddisp_$T.txt $D/ 2>/dev/null; grep -h "BO GIAI\|CUU\|MONOLITHIC\|step " $D/A_$T.log | tail -15 | tee -a $D/ket-luan.txt
       - name: Commit
         if: always()
@@ -88,6 +90,10 @@ jobs:
           - {tag: U13_MO_cg1nmean, s: cg1nmean, x: "--bo-giai monolithic"}
           - {tag: U13_MO_cg1l2, s: cg1l2, x: "--bo-giai monolithic"}
           - {tag: U13_ST_cg1l2, s: cg1l2, x: ""}
+          - {tag: U13_OM_dg0, s: dg0, x: "--bo-giai stag-omega --omega 1.5"}
+          - {tag: U13_OM_cg1nmax, s: cg1nmax, x: "--bo-giai stag-omega --omega 1.5"}
+          - {tag: U13_OM_cg1nmean, s: cg1nmean, x: "--bo-giai stag-omega --omega 1.5"}
+          - {tag: U13_OM_cg1l2, s: cg1l2, x: "--bo-giai stag-omega --omega 1.5"}
     defaults:
       run:
         shell: bash
