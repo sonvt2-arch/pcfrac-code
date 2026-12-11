@@ -1,0 +1,118 @@
+name: Vong 13-U monolithic (hoi quy + chay)
+
+# Vong 13-U (11/12/2026): mot run gom (1) hoi quy main cu vs nhanh vong13-U-monolithic (40 buoc, dg0 + cg1nmax,
+# so tung byte loaddisp va H-INVARIANT; khoi monolithic 10 buoc) va (2) 5 ca day du bang ma nhanh.
+# Ket qua: ket-qua/2026-12-11-vong13-U.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  hoi-quy:
+    runs-on: ubuntu-latest
+    container: dolfinx/dolfinx:stable
+    timeout-minutes: 300
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Cai git
+        run: (command -v git || (apt-get update -qq && apt-get install -y -qq git)) >/dev/null
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Hoi quy
+        working-directory: code
+        run: |
+          set +e
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          cp benchmark_A.py benchmark_A_cu.py; git fetch -q origin vong13-U-monolithic; git show FETCH_HEAD:code/benchmark_A.py > benchmark_A_moi.py
+          D=../ket-qua/2026-12-11-vong13-U/hoi-quy; mkdir -p $D
+          echo "=== MAY: $(nproc) nhan; $(grep -m1 "model name" /proc/cpuinfo | cut -d: -f2)" | tee $D/ket-luan.txt
+          echo "=== moi = $(git rev-parse FETCH_HEAD); cu = $(git rev-parse HEAD)" | tee -a $D/ket-luan.txt
+          M="--model AT2 --ell 0.01 --nx 200 --grip clamp --split amor --sharpnotch --E 210000 --nu 0.3 --Gc 2.7 --n1 100 --u1 0.001 --load tension --steps 40 --umax 0.008 --notch geom"
+          for c in dg0 cg1nmax; do
+            for n in cu moi; do
+              T=HU_${c}_$n
+              mpirun -n 1 python3 -u benchmark_A_$n.py $M --hspace $c --out $T > $D/A_$T.log 2>&1
+              echo "--- $T EXIT=$?" | tee -a $D/ket-luan.txt
+              cp -f loaddisp_$T.txt $D/
+            done
+            cd $D
+            B=HU_${c}
+            if cmp -s loaddisp_${B}_cu.txt loaddisp_${B}_moi.txt && \
+               diff <(grep H-INVARIANT A_${B}_cu.log) <(grep H-INVARIANT A_${B}_moi.log) >/dev/null && \
+               [ -n "$(grep H-INVARIANT A_${B}_cu.log)" ]; then
+              echo "$B: cu vs moi: TRUNG TUNG BYTE (loaddisp va H-INVARIANT)" | tee -a ket-luan.txt
+            else
+              echo "$B: cu vs moi: KHAC" | tee -a ket-luan.txt
+            fi
+            cd - >/dev/null
+          done
+          T=HU_mono_khoi; mpirun -n 1 python3 -u benchmark_A_moi.py ${M/--steps 40/--steps 10} --hspace cg1nmax --bo-giai monolithic --out $T > $D/A_$T.log 2>&1
+          echo "--- $T EXIT=$?" | tee -a $D/ket-luan.txt; cp -f loaddisp_$T.txt $D/ 2>/dev/null; grep -h "BO GIAI\|CUU\|MONOLITHIC\|step " $D/A_$T.log | tail -15 | tee -a $D/ket-luan.txt
+      - name: Commit
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add ket-qua/2026-12-11-vong13-U || exit 0
+          git commit -qm "Actions: hoi quy vong 13-U (run ${{ github.run_id }})" || exit 0
+          for i in 1 2 3 4 5 6; do (git pull -q --rebase -X theirs || git rebase --abort) && git push -q && break; sleep $((5*i)); done
+
+  chay:
+    runs-on: ubuntu-latest
+    container: dolfinx/dolfinx:stable
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {tag: U13_MO_dg0, s: dg0, x: "--bo-giai monolithic"}
+          - {tag: U13_MO_cg1nmax, s: cg1nmax, x: "--bo-giai monolithic"}
+          - {tag: U13_MO_cg1nmean, s: cg1nmean, x: "--bo-giai monolithic"}
+          - {tag: U13_MO_cg1l2, s: cg1l2, x: "--bo-giai monolithic"}
+          - {tag: U13_ST_cg1l2, s: cg1l2, x: ""}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Cai git
+        run: (command -v git || (apt-get update -qq && apt-get install -y -qq git)) >/dev/null
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Chay
+        working-directory: code
+        run: |
+          set +e
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          git fetch -q origin vong13-U-monolithic; git show FETCH_HEAD:code/benchmark_A.py > benchmark_A.py
+          tag=${{ matrix.tag }}; f=A_$tag.log; D=../ket-qua/2026-12-11-vong13-U; mkdir -p $D
+          echo "=== $(date -u +%FT%TZ) ma $(git rev-parse FETCH_HEAD); MAY: $(nproc) nhan; $(grep -m1 "model name" /proc/cpuinfo | cut -d: -f2)" > $f
+          timeout 340m mpirun -n 1 python3 -u benchmark_A.py --model AT2 --ell 0.01 --grip clamp --split amor --sharpnotch \
+            --E 210000 --nu 0.3 --Gc 2.7 --n1 100 --u1 0.001 --load tension --steps 800 --umax 0.008 --nx 200 \
+            --hspace ${{ matrix.s }} --notch geom ${{ matrix.x }} --out $tag >> $f 2>&1
+          echo "=== EXIT=$? $(date -u +%FT%TZ)" >> $f
+          tail -8 $f
+          if [ -s damage_AT2_ell0.01.h5 ]; then
+            python3 -c "import h5py" 2>/dev/null || pip install -q h5py || true
+            cp -f damage_AT2_ell0.01.h5 $tag.h5; cp -f damage_AT2_ell0.01.xdmf $tag.xdmf
+            sed -i "s/damage_AT2_ell0\.01\.h5/$tag.h5/g" $tag.xdmf
+            python3 measure_kink.py $tag.xdmf --ell 0.01 --dmin 0.2 --x0 0.60 --ve > goc_$tag.txt 2>&1 || true
+            cp -f goc_$tag.txt $D/
+          fi
+          cp -f $f $D/; cp -f loaddisp_*$tag*.txt $D/ 2>/dev/null
+          python3 tai_khoi_nut.py loaddisp_*$tag*.txt | tee $D/tai_$tag.txt
+      - name: Commit
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git checkout -q -- code/benchmark_A.py 2>/dev/null || true
+          git add ket-qua/2026-12-11-vong13-U || exit 0
+          git commit -qm "Actions: ${{ matrix.tag }} vong 13-U (run ${{ github.run_id }})" || exit 0
+          for i in 1 2 3 4 5 6 7 8; do (git pull -q --rebase -X theirs || git rebase --abort) && git push -q && break; sleep $((5*i)); done
