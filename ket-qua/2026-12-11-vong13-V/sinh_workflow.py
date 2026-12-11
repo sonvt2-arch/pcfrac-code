@@ -33,7 +33,7 @@ job = '''
   c{n}:
     needs: {needs}
     runs-on: ubuntu-latest
-    container: dolfinx/dolfinx:stable
+    container: dolfinx/dolfinx@sha256:2ae4bfbc0d9077268880faf04c72750528bee986c94ab223a2c159969bd56fa8
     timeout-minutes: 355
     strategy:
       fail-fast: false

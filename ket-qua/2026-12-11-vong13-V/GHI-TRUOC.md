@@ -50,3 +50,10 @@ Phép thử có thông tin thật là cg1 (thứ tự ghi 3D, MPI 4 nhân) và c
   Ca không xong (hết 6 chặng hoặc lỗi) không vào phán quyết; nếu chỉ còn một lưới thì phán quyết chỉ trên lưới đó, ghi rõ.
 - Kèm (không vào phán quyết): cg1nmean cùng phép kiểm; F_dg0,3D/F_dg0,2D − 1; 2D cg1 n1 vs n4; ca mặt tự do: e_free(cg1nmax),
   θ_free, F_dg0,free/F_dg0,faces − 1. Không viết vào bản thảo.
+
+## Theo dõi (thêm sau, không đổi nội dung trên)
+- 11/12 14:50Z: run 48766743801 — 14/17 ca hỏng ngay bước đầu vì ảnh `dolfinx/dolfinx:stable` đã chuyển sang DOLFINx 0.12.0
+  giữa chừng (`mesh.create_cell_partitioner` bị bỏ; mpirun 4 nhân lỗi `prte-rmaps-base:alloc-error`). Không có số nào từ các ca đó.
+  Ghim ảnh vào digest 0.11.0.post0 đã ghi ở `ket-qua/MOI-TRUONG-anh-container.md`; chạy lại 14 ca bằng `.github/vong13-V-b.json`.
+  Log hỏng chuyển vào `chay/that-bai-dolfinx0.12/`. Ba ca chạy trên 0.11 (V2_cg1_nx100_n1, V2_cg1_nx200_n4 xong; V3F_cg1nmax
+  đang chạy) giữ nguyên. Ca, args, cách đo, phán quyết không đổi.
