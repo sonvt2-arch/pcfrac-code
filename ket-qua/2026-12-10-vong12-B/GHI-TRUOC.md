@@ -47,3 +47,9 @@ khối `if args.notch == "round"` của notch() bị patch chèn lệch vào doc
 round đặt d = 1 ở nút đáy khía). Đã chuyển khối về notch(). Hồi quy lần 3: cũ acc4473 (main trước sửa) vs main sau sửa,
 cùng phép so + khói (phải in "NOTCH DOFS = 0 --notch round") → `hoi-quy-3/ket-luan.txt`. Ca chính kích hoạt song song;
 CHỈ dùng khi hồi quy lần 3 đạt và log ca chính in "NOTCH DOFS (nhan 0, cuc bo) = 0   --notch round".
+
+## Bổ sung 3 (11/12, 11:00 UTC)
+Ba ca nx400 4 nhân ρ = 5ℓ dừng ở bước ~220 (u ≈ 2,2e-3, giai đoạn đàn hồi) vì quá 20 lần giải hư hỏng SNES = −5
+(`--maxbad` mặc định 20) — không có đỉnh, không dùng. Chạy lại cùng args + `--maxbad 100000` (như 47 ca trước đây),
+tag thêm hậu tố `_mb` (`.github/chay-noi-vong12-B-mb.json`). Ca nx400 ρ = 2ℓ đang chạy: nếu cũng dừng vì maxbad thì chạy lại
+cùng cách. Phép đo và phán quyết không đổi.
