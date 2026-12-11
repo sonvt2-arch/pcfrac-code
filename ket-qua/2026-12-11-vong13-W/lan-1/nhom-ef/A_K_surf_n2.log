@@ -1,0 +1,60 @@
+  w_c = 2Gc/ft = 1.54286 mm ; elastic limit = 1.667e-05 mm (92571x smaller)
+  ramp: 40 fine steps to 6.667e-05 (step 1.67e-06), then 1 steps to 4.629e+00 (step 4.63e+00)
+model=AT2  ell=0.01 mm  nx=200  h=0.0050 mm  h/ell=0.50
+  KHIA: --notch geom  khe hinh hoc, 100 nut nhan doi tren y = 0.5, x < 0.5 (ban sao y + 1e-08); khong dat d = 1
+  PHAN HOACH: --phanhoach mac-dinh --xao 0  nhan = 2  o so huu/ghost = [20001, 19999]/[103, 103]  thieu = 0  crc = cfc5e26a  cot qua y=0.5 khac nhan = 123/200
+  LUOI: --cell quad  (tu giac Q1)  so phan tu = 40000  so dinh = 40501
+  NHIEU LUOI: --jitter 0 --seed 0   (tat)
+  KHONG GIAN H: --hspace dg0
+  PHEP TACH NANG LUONG: --split amor
+  TAI: --load surfing  K_ap = 8.825226e+02  (K^2/E' = 1.250000 Gc)  da = 2.500000e-03 mm/buoc  nr = 10  kappa = 1.8000  E' = 2.307692e+05
+  DIEU KIEN NGAM: --grip clamp  (u_x = 0 tren ca hai canh)
+  NOTCH DOFS (nhan 0, cuc bo) = 0   --notch geom
+  damage threshold H_crit = 1.3500e+02 ; ft^2/(2E) = 2.9167e-05
+  H-INVARIANT step1: sum=3.525892165702e+02 max=8.579969731451e-01 L2=3.374818266794e+00
+  SURF step   1  xc = 0.500000  xt = 0.500000  K/Kap = 0.1000  J = 3.387440e-02  J/Gc = 0.012546  J2/Gc = 0.012545  J/Gceff = 0.010037  Gs = 1.718219e-06
+  step   1  u = 5.000e-01  F =   0.0339  d_tip = 0.001  a = 0.0000  H/Hc =     0.00  stagg = 3
+  SURF step   2  xc = 0.500000  xt = 0.500000  K/Kap = 0.2000  J = 1.353247e-01  J/Gc = 0.050120  J2/Gc = 0.050111  J/Gceff = 0.040096  Gs = 2.758856e-05
+  step   2  u = 5.000e-01  F =   0.1353  d_tip = 0.003  a = 0.0000  H/Hc =     0.00  stagg = 4
+  SURF step   3  xc = 0.500000  xt = 0.500000  K/Kap = 0.3000  J = 3.038271e-01  J/Gc = 0.112529  J2/Gc = 0.112485  J/Gceff = 0.090023  Gs = 1.404753e-04
+  step   3  u = 5.000e-01  F =   0.3038  d_tip = 0.006  a = 0.0001  H/Hc =     0.01  stagg = 4
+  SURF step   4  xc = 0.500000  xt = 0.500000  K/Kap = 0.4000  J = 5.384918e-01  J/Gc = 0.199441  J2/Gc = 0.199302  J/Gceff = 0.159553  Gs = 4.476827e-04
+  step   4  u = 5.000e-01  F =   0.5385  d_tip = 0.011  a = 0.0002  H/Hc =     0.01  stagg = 5
+  SURF step   5  xc = 0.500000  xt = 0.500000  K/Kap = 0.5000  J = 8.380326e-01  J/Gc = 0.310382  J2/Gc = 0.310033  J/Gceff = 0.248306  Gs = 1.105478e-03
+  step   5  u = 5.000e-01  F =   0.8380  d_tip = 0.018  a = 0.0004  H/Hc =     0.02  stagg = 6
+  SURF step   6  xc = 0.500000  xt = 0.500000  K/Kap = 0.6000  J = 1.200715e+00  J/Gc = 0.444709  J2/Gc = 0.443951  J/Gceff = 0.355767  Gs = 2.327428e-03
+  step   6  u = 5.000e-01  F =   1.2007  d_tip = 0.027  a = 0.0009  H/Hc =     0.03  stagg = 7
+  SURF step   7  xc = 0.500000  xt = 0.500000  K/Kap = 0.7000  J = 1.624263e+00  J/Gc = 0.601579  J2/Gc = 0.600087  J/Gceff = 0.481263  Gs = 4.400144e-03
+  step   7  u = 5.000e-01  F =   1.6243  d_tip = 0.037  a = 0.0016  H/Hc =     0.04  stagg = 8
+  SURF step   8  xc = 0.500000  xt = 0.500000  K/Kap = 0.8000  J = 2.105678e+00  J/Gc = 0.779881  J2/Gc = 0.777133  J/Gceff = 0.623905  Gs = 7.715398e-03
+  step   8  u = 5.000e-01  F =   2.1057  d_tip = 0.050  a = 0.0029  H/Hc =     0.05  stagg = 10
+  SURF step   9  xc = 0.500000  xt = 0.500000  K/Kap = 0.9000  J = 2.640852e+00  J/Gc = 0.978093  J2/Gc = 0.973237  J/Gceff = 0.782475  Gs = 1.284492e-02
+  step   9  u = 5.000e-01  F =   2.6409  d_tip = 0.066  a = 0.0048  H/Hc =     0.07  stagg = 12
+  SURF step  10  xc = 0.500000  xt = 0.500000  K/Kap = 1.0000  J = 3.223500e+00  J/Gc = 1.193889  J2/Gc = 1.185456  J/Gceff = 0.955111  Gs = 2.075884e-02
+  step  10  u = 5.000e-01  F =   3.2235  d_tip = 0.086  a = 0.0077  H/Hc =     0.09  stagg = 16
+  SURF step  11  xc = 0.502500  xt = 0.500000  K/Kap = 1.0000  J = 3.250009e+00  J/Gc = 1.203707  J2/Gc = 1.195113  J/Gceff = 0.962966  Gs = 2.109693e-02
+  step  11  u = 5.025e-01  F =   3.2500  d_tip = 0.087  a = 0.0078  H/Hc =     0.09  stagg = 13
+  SURF step  12  xc = 0.505000  xt = 0.500000  K/Kap = 1.0000  J = 3.276434e+00  J/Gc = 1.213494  J2/Gc = 1.204729  J/Gceff = 0.970795  Gs = 2.149286e-02
+  step  12  u = 5.050e-01  F =   3.2764  d_tip = 0.088  a = 0.0080  H/Hc =     0.10  stagg = 13
+  SURF step  13  xc = 0.507500  xt = 0.500000  K/Kap = 1.0000  J = 3.302865e+00  J/Gc = 1.223283  J2/Gc = 1.214335  J/Gceff = 0.978627  Gs = 2.191655e-02
+  step  13  u = 5.075e-01  F =   3.3029  d_tip = 0.089  a = 0.0081  H/Hc =     0.10  stagg = 13
+  SURF step  14  xc = 0.510000  xt = 0.500000  K/Kap = 1.0000  J = 3.329368e+00  J/Gc = 1.233099  J2/Gc = 1.223957  J/Gceff = 0.986479  Gs = 2.235701e-02
+  step  14  u = 5.100e-01  F =   3.3294  d_tip = 0.090  a = 0.0083  H/Hc =     0.10  stagg = 13
+  SURF step  15  xc = 0.512500  xt = 0.500000  K/Kap = 1.0000  J = 3.355968e+00  J/Gc = 1.242951  J2/Gc = 1.233604  J/Gceff = 0.994361  Gs = 2.281097e-02
+  step  15  u = 5.125e-01  F =   3.3560  d_tip = 0.091  a = 0.0084  H/Hc =     0.10  stagg = 13
+
+============================================================
+  model AT2   ell = 0.01 mm
+  PEAK LOAD = 3.3560 N/mm   at step 15 of 15
+  nominal peak stress = 3.3560 MPa   (f_t = 3.5 MPa)
+  expected for a half-ligament notch: 1.750 MPa
+  final load = 100.0 % of peak ; final d ahead of the tip = 0.091 ; crack extension = 0.0084 mm (0.8 ell)
+  *** NOT A FRACTURE PEAK: the load never fell below 60 % of
+      its maximum, or no crack ran (d stayed under 0.5 and the
+      crack grew less than 2 ell).  The maximum above is a
+      plateau value, which is noise.
+      NOTE: the run stopped at u = 5.125e-01 mm of 4.6286 mm,
+      so it ended early -- look at the failed damage solves below,
+      not at umax.
+  wrote loaddisp_AT2_ell0.01.txt
+============================================================
