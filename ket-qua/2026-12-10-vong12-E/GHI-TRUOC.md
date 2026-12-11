@@ -40,3 +40,4 @@ Ca không xong (không qua đỉnh): báo, không vào phán quyết. Không vi�
 ## Theo dõi
 - 10/12: ghi trước.
 - 10/12 22:30: hồi quy lần 1 (run 48601783652, gốc 0261b8b): 6/6 ca TRÙNG TỪNG BYTE, khói đúng (w_c 0,00018; H_crit = ft²/2E = 1,2742e-04) → `hoi-quy-1/`. Nhưng main đã nhận mã 12-G (--load surfing) trong lúc chờ → dựng lại nhánh `vong12-E-ft2` trên main mới, hồi quy lần 2 (4 ca, gốc = main 9ea07b0) → `hoi-quy-2/`.
+- 11/12 02:30: hồi quy lần 2 (run 48661449241, gốc main 9ea07b0): 4/4 TRÙNG TỪNG BYTE + khói đúng → gộp `--ft` vào main (chỉ 4 dòng thêm). Kích hoạt chay-noi-11D.yml ds=.github/chay-noi-vong12-E.json.
