@@ -159,6 +159,9 @@ p.add_argument("--dung-tip", dest="dung_tip", type=float, default=12.0,
 p.add_argument("--khong-lich-su", dest="khong_lich_su", action="store_true",
                help="(vong 12-M) bo max theo thoi gian: H := psi+ hien tai moi vong so le "
                     "(van giu rang buoc d >= d_cu); mac dinh tat = hanh vi cu")
+p.add_argument("--duong-tai", dest="duong_tai", default=None,
+               help="(vong 13-S) tai chu ky 'UA,UB,NC': theo duong tai cu toi diem gan UA nhat, do tuyen tinh "
+                    "ve UB trong NC buoc, tai lai ve diem do trong NC buoc, roi tiep duong cu; mac dinh tat")
 p.add_argument("--maxbad", type=int, default=20,
                help="dung khi so lan giai hu hong that bai vuot so nay (mac dinh 20 nhu cu). "
                     "Vong 11-A: nx 800 that bai SNES=-5 (het 40 vong, phan du ~1e-9 > atol 1e-10) "
@@ -242,6 +245,18 @@ n2 = max(1, args.steps - args.n1)
 _ramp = np.concatenate([
     np.linspace(0.0, args.u1, args.n1 + 1)[1:],
     np.linspace(args.u1, args.umax, n2 + 1)[1:]])
+_chu_ky = None
+if args.duong_tai:                                     # vong 13-S: duong tai chu ky
+    _ua, _ub, _nc = args.duong_tai.split(",")
+    _ub, _nc = float(_ub), int(_nc)
+    _ia = int(np.argmin(np.abs(_ramp - float(_ua))))
+    _ramp = np.concatenate([_ramp[:_ia + 1], np.linspace(_ramp[_ia], _ub, _nc + 1)[1:],
+                            np.linspace(_ub, _ramp[_ia], _nc + 1)[1:], _ramp[_ia + 1:]])
+    _chu_ky = (_ia + 2, _ia + 1 + 2 * _nc)            # cac buoc (1-based) do + tai lai
+    args.steps = len(_ramp)
+    if comm.rank == 0:
+        print(f"  DUONG TAI CHU KY: u_A = {_ramp[_ia]:.6e} (buoc {_ia + 1}), do ve {_ub:.3e} trong {_nc} buoc, "
+              f"tai lai trong {_nc} buoc (buoc {_chu_ky[0]}-{_chu_ky[1]}); tong {args.steps} buoc", flush=True)
 if comm.rank == 0:
     print(f"  w_c = 2Gc/ft = {w_c:.5f} mm ; elastic limit = {u_elastic:.3e} mm "
           f"({w_c/u_elastic:.0f}x smaller)")
@@ -1605,7 +1620,8 @@ for step in range(start_step, args.steps + 1):
     if _B is not None and _B.buoc(step, ubar, F):
         break
     Fs = np.abs(np.array([r[1] for r in hist]))
-    if len(Fs) > 6 and Fs.max() > 0 and Fs[-1] < 0.25 * Fs.max():
+    if len(Fs) > 6 and Fs.max() > 0 and Fs[-1] < 0.25 * Fs.max() \
+            and not (_chu_ky and _chu_ky[0] <= step <= _chu_ky[1]):
         if comm.rank == 0:
             print("  load has fallen below 25 % of peak -- stopping")
         break
