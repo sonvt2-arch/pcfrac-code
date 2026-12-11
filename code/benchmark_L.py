@@ -42,6 +42,7 @@ p.add_argument("--steps", type=int, default=500)
 p.add_argument("--maxstagg", type=int, default=300)
 p.add_argument("--dmaxit", type=int, default=100)
 p.add_argument("--xcat", type=float, default=30.0, help="dung khi vet (d>=0.95) toi x <= xcat")
+p.add_argument("--fstop", type=float, default=0.25, help="dung khi F < fstop * dinh (13-X bo sung: 0.05)")
 p.add_argument("--out", default="L")
 args = p.parse_args()
 comm = MPI.COMM_WORLD
@@ -215,8 +216,8 @@ for step, ub_ in enumerate(ramp, 1):
         print(f"  vet nut toi x <= {args.xcat} mm -- dung", flush=True)
         break
     _Fs = np.abs(np.array([q[1] for q in hist]))
-    if len(_Fs) > 6 and _Fs[-1] < 0.25 * _Fs.max():
-        print("  F < 25 % dinh -- dung", flush=True)
+    if len(_Fs) > 6 and _Fs[-1] < args.fstop * _Fs.max():
+        print(f"  F < {100*args.fstop:g} % dinh -- dung", flush=True)
         break
 
 hh = np.array(hist)

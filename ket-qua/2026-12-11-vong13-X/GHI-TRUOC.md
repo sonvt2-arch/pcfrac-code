@@ -44,3 +44,15 @@ Ca không xong (hết giờ trước đỉnh hoặc vỡ): báo, không vào ph�
 
 ## Theo dõi
 - Run 48764813192 (11/12): ảnh Actions là DOLFINx 0.12, `dolfinx.fem.set_bc` không còn → mọi ca vỡ ở dòng 0 (3 s, không có số). Sửa: dựng trường ảo phản lực bằng `DirichletBC.set` (kết quả trùng từng ký tự với bản cũ trên thử khói 0.10). Huỷ run đó (của phiên này), xoá log vỡ, chạy lại. Thiết kế không đổi.
+
+## Bổ sung 13-X2 (ghi trước, 11/12/2026, sau KET-QUA 43e9400, theo yêu cầu phiên mẹ: vá P1)
+**Số thí nghiệm nêu bằng văn bản (đã tìm, không số hoá hình):**
+- Zhang P., Tang K., "A Deep Energy Method for Elasto-Plastic Phase-Field Fracture in Quasi-Brittle Solids", bản thảo SSRN 7162513 (đăng 22/07/2026), doi 10.2139/ssrn.7162513. Câu (trích đoạn tìm kiếm, mục L-panel): "…with a slight upward curvature; **the experimental peak load band is 7–8 kN** [39, 58]", trong đó [58] = Winkler. Đây là nguồn thứ cấp, bản thảo chưa bình duyệt và là nguồn văn bản duy nhất tìm được. Toàn văn PDF không tải được (SSRN chặn), nên chưa kiểm được [39].
+- Không nguồn nào khác đã đọc nêu số: Mang 2020, Cervera 2017, Bharali 2022 (arXiv 2202.10040) chỉ có "experimental range (shaded region)"; MDPI 2026 và Shen 2022 chỉ mô tả "crack starts at the re-entrant corner and curves upward" / "evolves diagonally upwards".
+- Dải đường nứt: **không có số trong văn bản** ⇒ đường được phán theo kiểu "so định tính đường nứt", dùng tiêu chí (a)(b)(c) đã ghi trước ở trên.
+
+**Ca chạy lại** (`.github/workflows/vong13-X2.yml`, tag `X2_<WU|AT2>_dg0_h5`): DG0, h/ℓ = 0,5, đối số y hệt 13-X, chỉ nới luật dừng: `--fstop 0.05` (dừng khi F < 5 % đỉnh; cờ mới, mặc định 0,25 giữ nguyên hành vi cũ), vẫn dừng khi vết (d ≥ 0,95) tới x ≤ 30 mm, hoặc hết u = 1,0 mm.
+
+**P1 (thay luật cũ, không đổi sau khi thấy số):**
+- Tải: chỉ WU (vật liệu Winkler thật) được phán. F_max DG0 ∈ [7, 8] kN: "trong dải"; ngoài dải nhưng trong [6,3; 8,8] kN (±10 % mép dải): "gần dải"; còn lại "ngoài dải". AT2 chỉ báo kèm (F_max phụ thuộc ℓ). **Công khai**: F_max WU dg0 ở h5/h2.5 (8,32 / 8,15 kN) đã biết từ 13-X. Đỉnh không đổi khi nới luật dừng (đường tải trùng tới đỉnh), nên phán quyết tải là hậu nghiệm với số đã thấy; chỉ phần đường là mới.
+- Đường (so định tính): DG0 X2 đạt (a) khởi ở góc, (b) băng qua chân đứng tới x ≤ 30 mm, (c) y(x=30) − 250 ∈ [0, 125] mm: "phù hợp định tính với mô tả thí nghiệm". Thiếu (b) vì hết u: "chưa đủ". Thiếu (a) hoặc (c): "không phù hợp".
