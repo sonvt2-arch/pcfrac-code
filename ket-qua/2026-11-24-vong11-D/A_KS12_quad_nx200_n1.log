@@ -1,0 +1,13 @@
+=== CHANG 1 2026-12-11T13:12:29Z tu dau (GitHub Actions)
+=== MAY: 4 nhan;  Intel(R) Xeon(R) 6975P-C
+  w_c = 2Gc/ft = 1.54286 mm ; elastic limit = 1.667e-05 mm (92571x smaller)
+  ramp: 40 fine steps to 6.667e-05 (step 1.67e-06), then 40 steps to 4.629e+00 (step 1.16e-01)
+model=AT2  ell=0.01 mm  nx=200  h=0.0050 mm  h/ell=0.50
+Traceback (most recent call last):
+  File "/__w/pcfrac-code/pcfrac-code/code/benchmark_A.py", line 576, in <module>
+    domain = _geom_build()
+  File "/__w/pcfrac-code/pcfrac-code/code/benchmark_A.py", line 378, in _geom_build
+    part = mesh.create_cell_partitioner(mesh.GhostMode.shared_facet, 2)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'dolfinx.mesh' has no attribute 'create_cell_partitioner'. Did you mean: 'create_hybrid_cell_partitioner'?
+=== EXIT=1 2026-12-11T13:12:30Z
