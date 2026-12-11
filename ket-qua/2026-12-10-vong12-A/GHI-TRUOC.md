@@ -43,3 +43,9 @@ Ca (`.github/chay-noi-vong12-A.json`, workflow `chay-noi-11D.yml`, 4 nhân, args
   e > +5 % → "vượt DG0"; còn lại → "lẫn (độ hụt đang giảm)" nếu |e| giảm đơn điệu qua nx200…k3, không thì "lẫn".
   Cùng quy tắc cho cg1nmean (báo kèm). Ca không xong: báo, không vào phán quyết.
 - Không viết vào bản thảo.
+
+## Bổ sung quy trình (11/12, 13:55 UTC; trước khi có F_max nào, không đổi ngưỡng/phán quyết)
+Chặng 1 (run 48611690048) chạy trên `dolfinx/dolfinx:stable` = v0.11. Lúc 13:04 UTC tag `stable` chuyển sang
+v0.12.0; chặng 2 của cả 9 ca hỏng ngay (mpirun `prte-rmaps-base:alloc-error`, EXIT=1, không bước nào). Đã hủy run,
+chạy tiếp từ điểm kiểm chặng 1 bằng `.github/workflows/chay-noi-12A.yml` (bản chép 11D, ghim container
+`dolfinx/dolfinx:v0.11.0`, chặng 1 lấy artifact ck11d-<tag> của run 48611690048). Mọi bước của ca đều trên v0.11.
