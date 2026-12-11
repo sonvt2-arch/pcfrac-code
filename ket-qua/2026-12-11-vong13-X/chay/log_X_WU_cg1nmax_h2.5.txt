@@ -1,0 +1,11 @@
+L-panel: model=WU hspace=cg1nmax ell=10.0 h=2.5 h/ell=0.250 o=30000 nut=30401  E=25850.0 nu=0.18 Gc=0.065 ft=2.7
+  Wu: a1 = 29.347  l_ch = E Gc/ft^2 = 230.5 mm
+Traceback (most recent call last):
+  File "/__w/pcfrac-code/pcfrac-code/code/benchmark_L.py", line 188, in <module>
+    _set_bc(v_r.x.array, [_bcr])
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/dolfinx-real/lib/python/dist-packages/dolfinx/fem/petsc.py", line 1280, in set_bc
+    bc.set(b.array_w, x0, alpha)  # type: ignore
+           ^^^^^^^^^
+AttributeError: 'numpy.ndarray' object has no attribute 'array_w'
+=== EXIT=1 thoi gian 2 s
