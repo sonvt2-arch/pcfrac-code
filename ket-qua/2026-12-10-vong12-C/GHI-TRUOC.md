@@ -20,3 +20,8 @@ Không sửa mã (mọi --hspace đã có trên main) → không cần hồi quy
 - Phán quyết câu hỏi chính (định trước): cg1nmax "hụt tải ở SENS như ở kéo" nếu e < −5 % ở CẢ hai lưới;
   "không hụt" nếu |e| < 2 % ở cả hai; còn lại "lẫn". Báo thêm chiều xu thế |e| nx200→nx400 (giảm = hội tụ về DG0 như kéo).
 - Ca không xong: báo, không vào phán quyết. Không viết vào bản thảo.
+
+## Nhật ký chạy (không đổi phép đo)
+- 11/12: run 48601694734 (chay-noi-11D.yml) chặng 1 xong (bước 657–955); chặng 2 hỏng ngay khi khởi động vì thẻ
+  `dolfinx:stable` chuyển sang v0.12 (mpirun prte alloc-error / thiếu create_cell_partitioner) → hủy run;
+  chạy tiếp từ artifact ck11d-L12C_* bằng `chay-noi-12A.yml` (ghim dolfinx v0.11.0, tu_run=48601694734), run 48835136218.
