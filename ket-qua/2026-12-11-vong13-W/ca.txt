@@ -58,3 +58,8 @@ K_u2_quad|1|f|11ac7c2|$K --hspace quad --udeg 2|2026-12-10-vong12-O/hoi-quy/load
 K_u2_dg0_n2|2|f|11ac7c2|$K --hspace dg0 --udeg 2|2026-12-10-vong12-O/hoi-quy/loaddisp_HO_u2_dg0_khoi_n2.txt
 K_xtip_n1|1|f|46f2dab|$K --hspace cg1nmax_xtip|2026-12-08-vong11-G/hoi-quy/loaddisp_HG_xtip_khoi_n1.txt
 K_xtip_n2|2|f|46f2dab|$K --hspace cg1nmax_xtip|2026-12-08-vong11-G/hoi-quy/loaddisp_HG_xtip_khoi_n2.txt
+# them o luot 2 (co gop sau luot 1): --duong-tai (13-S, khong luu loaddisp khoi -> chi so ref cung may), --bo-giai monolithic (13-U)
+B_dg0_13S|1|g|076814a|$M --hspace dg0|2026-12-11-vong13-S/hoi-quy/loaddisp_HC_dg0_moi.txt 2026-12-11-vong13-U/hoi-quy/loaddisp_HU_dg0_moi.txt
+B_cg1nmax_13S|1|g|076814a|$M --hspace cg1nmax|2026-12-11-vong13-S/hoi-quy/loaddisp_HC_cg1nmax_moi.txt 2026-12-11-vong13-U/hoi-quy/loaddisp_HU_cg1nmax_moi.txt
+K_duong_tai|1|g|076814a|${M/--steps 40/--steps 12} --hspace dg0 --duong-tai 0.00005,0,3|
+K_mono|1|g|04c964b|${M/--steps 40/--steps 10} --hspace cg1nmax --bo-giai monolithic|2026-12-11-vong13-U/hoi-quy/loaddisp_HU_mono_khoi.txt
