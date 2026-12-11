@@ -26,3 +26,8 @@ Ghi chú trung thực:
   (argparse ưu tiên khớp đúng). Từng cờ mới (AT1, stagtol, refine-tip, khong-lich-su, amor3d, round, surfing, tri,
   jitter, udeg, ft, xtip, dg1nut, dmaxit, maxstagg, phanhoach) đều có ca khói chạy trên HEAD và trùng byte ⇒ không cờ
   nào bị gộp xoá/đè.
+
+**Ảnh container (bổ sung 11/12 22:00).** `dolfinx/dolfinx:stable` chuyển sang v0.12.0 lúc ~12:56–13:04 UTC ngày 11/12
+(Docker Hub). Lượt 1 kéo ảnh lúc 10:28–10:48 UTC: log cả 3 job ghi `Digest: sha256:2ae4bfbc0d90…` = **v0.11.0**
+(không phải 0.12) — khớp việc 34 ca trùng từng byte với tham chiếu lưu (0.11). Từ ebf0d9c main ghim mọi workflow,
+gồm `hoi-quy-vong13W.yml`, về `dolfinx/dolfinx:v0.11.0`; lượt 2 chạy trên ảnh ghim này.
