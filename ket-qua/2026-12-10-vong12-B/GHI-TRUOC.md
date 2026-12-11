@@ -53,3 +53,10 @@ Ba ca nx400 4 nhân ρ = 5ℓ dừng ở bước ~220 (u ≈ 2,2e-3, giai đoạ
 (`--maxbad` mặc định 20) — không có đỉnh, không dùng. Chạy lại cùng args + `--maxbad 100000` (như 47 ca trước đây),
 tag thêm hậu tố `_mb` (`.github/chay-noi-vong12-B-mb.json`). Ca nx400 ρ = 2ℓ đang chạy: nếu cũng dừng vì maxbad thì chạy lại
 cùng cách. Phép đo và phán quyết không đổi.
+
+## Bổ sung 4 (11/12, 22:05 UTC)
+Ảnh dolfinx/dolfinx:stable lên 0.12 ngày 11/12; main ebf0d9c ghim v0.11.0. Mọi chặng 1 của run 48633195760 chạy trên
+digest sha256:2ae4bfbc0d90 — trùng digest của hồi quy lần 3 (10/12, 0.11) → kết quả nx200 hợp lệ. Đã hủy chặng 2 (queued, sẽ
+dùng :stable) và run _mb 48768357033 (chưa chạy). Điểm kiểm chặng 1 của 3 ca nx400 ρ = 2ℓ (artifact ck11d-*) chép vào
+ket-qua/diem-kiem; kích hoạt lại 3 ca đó (chạy tiếp, args không đổi) + 3 ca ρ = 5ℓ _mb bằng `.github/chay-noi-vong12-B-tiep.json`
+trên main đã ghim v0.11.0.
