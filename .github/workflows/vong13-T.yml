@@ -1,0 +1,94 @@
+name: Vong 13-T PhaseFieldX H cuc dai nut / trung binh nut
+
+# Vong 13-T: PhaseFieldX 0.4.1 (ban 12-Q + che do PFX_H = nmax | nmean, dong "# 13T:" trong solver_history.py),
+# keo khe hinh hoc nhu 12-Q.  Ghi truoc: ket-qua/2026-12-11-vong13-T/GHI-TRUOC.md.
+
+on:
+  workflow_dispatch:
+    inputs:
+      ds:
+        description: "Tep danh sach ca"
+        required: false
+        default: ".github/vong13-T.json"
+
+permissions:
+  contents: write
+
+jobs:
+  doc-ca:
+    runs-on: ubuntu-latest
+    outputs:
+      ca: ${{ steps.c.outputs.ca }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: c
+        run: echo "ca=$(python3 -c 'import json;print(json.dumps(json.load(open("${{ inputs.ds || '.github/vong13-T.json' }}"))))')" >> "$GITHUB_OUTPUT"
+
+  chay:
+    needs: doc-ca
+    runs-on: ubuntu-latest
+    container: dolfinx/dolfinx:stable
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.doc-ca.outputs.ca) }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Cai git
+        run: (command -v git || (apt-get update -qq && apt-get install -y -qq git)) >/dev/null
+      - uses: actions/checkout@v4
+      - name: Chay
+        run: |
+          set +e
+          R=$GITHUB_WORKSPACE/ket-qua/2026-12-11-vong13-T; mkdir -p $R/chay
+          tag=${{ matrix.tag }}; n=${{ matrix.nhan }}; f=$R/chay/A_$tag.log
+          echo "=== BAT DAU $(date -u +%FT%TZ) pfx ${{ matrix.mode }} nx=${{ matrix.nx }} $n nhan (GitHub Actions)" > $f
+          echo "=== MAY: $(nproc) nhan; $(grep -m1 "model name" /proc/cpuinfo | cut -d: -f2)" >> $f
+          python3 -c "import dolfinx, petsc4py; print('=== DOLFINx', dolfinx.__version__, 'PETSc', petsc4py.PETSc.Sys.getVersion())" >> $f 2>&1
+          pip install -q pandas scifem >> $f 2>&1 || pip install -q --break-system-packages pandas scifem >> $f 2>&1
+          cd $R/ma-ngoai/pfx
+          # khoi: nx40, 4 buoc, 1 nhan va n nhan (bat bien phan hoach cua nmax/nmean)
+          for k in 1 $n; do
+            OUT_TAG=khoi_${tag}_n$k NX=40 MAX_STEPS=4 PFX_H=${{ matrix.mode }} timeout 15m mpirun -n $k python3 -u chay_pfx.py > /dev/null 2>> $f
+            echo "=== KHOI n=$k EXIT=$?: $(tr '\n' ' ' < loaddisp_khoi_${tag}_n$k.txt)" >> $f
+          done
+          export OUT_TAG=$tag NX=${{ matrix.nx }} MAX_STEPS=0 PFX_H=${{ matrix.mode }}
+          t0=$(date +%s)
+          timeout 335m mpirun -n $n python3 -u chay_pfx.py >> $f 2>&1
+          echo "=== EXIT=$? $(date -u +%FT%TZ) thoi gian $(( $(date +%s) - t0 )) s" >> $f
+          tail -5 $f
+          python3 -c "import h5py" 2>/dev/null || pip install -q h5py || pip install -q --break-system-packages h5py || true
+          [ -s loaddisp_$tag.txt ] && cp -f loaddisp_$tag.txt $R/chay/
+          if [ -s damage_$tag.h5 ]; then
+            mkdir -p $GITHUB_WORKSPACE/out && cp -f damage_$tag.* $GITHUB_WORKSPACE/out/
+            # Phi cua PhaseFieldX co the > 1: kep ve [0,1] tren ban sao roi do goc (nhu 12-Q)
+            python3 -c "
+          import h5py, numpy as np
+          with h5py.File('damage_$tag.h5', 'r+') as h:
+              def kep(nm, o):
+                  if isinstance(o, h5py.Dataset) and nm.startswith('Function/'):
+                      print(nm, 'max', float(np.max(o[...]))); o[...] = np.clip(o[...], 0.0, 1.0)
+              h.visititems(kep)
+          " > $R/chay/kep_$tag.txt 2>&1
+            python3 $GITHUB_WORKSPACE/code/measure_kink.py damage_$tag.xdmf --ell 0.01 --dmin 0.2 --x0 0.60 --ve > $R/chay/goc_kep_$tag.txt 2>&1
+          fi
+      - name: Luu truong (artifact)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: truong-${{ matrix.tag }}
+          path: out/
+          retention-days: 30
+          if-no-files-found: ignore
+      - name: Commit
+        if: always()
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add ket-qua/2026-12-11-vong13-T/chay || exit 0
+          git commit -qm "Actions: vong 13-T ${{ matrix.tag }} (run ${{ github.run_id }})" || exit 0
+          for i in 1 2 3 4 5; do (git pull -q --rebase -X theirs || git rebase --abort) && git push -q && break; sleep $((3*i)); done
