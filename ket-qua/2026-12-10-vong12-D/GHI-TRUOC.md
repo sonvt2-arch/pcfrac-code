@@ -36,3 +36,7 @@ TD_{dg0,cg1nmax,cg1nmean}_trigeo_nx{200,400}. Chuỗi cạn chưa qua đỉnh �
   trong ~3 phút; đã huỷ run 48614286130 (khởi động trên commit lỗi) và sửa ngay: khôi phục benchmark_A.py của main trước đó
   (ad92f33) + chỉ chèn đúng hàm `_geom_build_tri` và nhánh `if` đã hồi quy (cùng văn bản), thêm chặn `--refine-tip` với `--cell tri`.
   Diff so ad92f33: chỉ 1 dòng `if` → `elif`, còn lại là thêm. Hồi quy (so 1980d25) vẫn áp dụng vì phần thay đổi giống hệt về văn bản.
+- 11/12 22h (trước khi thấy F_max nx400): cả ba ca nx400 tam giác dừng ở bước 133 (u = 1,33e-3, còn đàn hồi, d < 0,01) vì
+  21 bước bộ giải hư hỏng chạm trần 40 vòng (SNES=-5) → vượt `--maxbad`. nx200 không có bước hỏng nào. Huỷ run 48614446959
+  (nx200 đã qua đỉnh ở chặng 1, giữ số đó). Chạy lại ba ca nx400 với cờ có sẵn `--dmaxit 200` (như cách xử lý vòng 11-C),
+  tag TD2_*, `.github/chay-noi-vong12-D2.json`, ảnh dolfinx v0.11.0 (đã ghim ở main). Quy tắc đo và phán quyết không đổi.
