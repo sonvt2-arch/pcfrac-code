@@ -149,3 +149,70 @@ model=AT2  ell=0.01 mm  nx=400  h=0.0025 mm  h/ell=0.25
 [0]PETSC ERROR: to get more information on the crash.
 Abort(59) on node 0 (rank 0 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 59) - process 0
 === EXIT=124 2026-12-11T16:03:24Z
+=== CHANG 1 2026-12-11T19:43:45Z --resume (GitHub Actions)
+=== MAY: 4 nhan;  AMD EPYC 9V45 96-Core Processor
+  w_c = 2Gc/ft = 1.54286 mm ; elastic limit = 1.667e-05 mm (92571x smaller)
+  ramp: 40 fine steps to 6.667e-05 (step 1.67e-06), then 40 steps to 4.629e+00 (step 1.16e-01)
+model=AT2  ell=0.01 mm  nx=400  h=0.0025 mm  h/ell=0.25
+  KHIA: --notch geom  khe hinh hoc, 200 nut nhan doi tren y = 0.5, x < 0.5 (ban sao y + 1e-08); khong dat d = 1
+  PHAN HOACH: --phanhoach mac-dinh --xao 0  nhan = 4  o so huu/ghost = [40423, 40005, 39490, 40082]/[408, 208, 393, 208]  thieu = 0  crc = acdbb88e  cot qua y=0.5 khac nhan = 210/400
+  LUOI: --cell quad  (tu giac Q1)  so phan tu = 160000  so dinh = 161001
+  NHIEU LUOI: --jitter 0 --seed 0   (tat)
+  KHONG GIAN H: --hspace dg0
+  PHEP TACH NANG LUONG: --split amor
+  TAI: --load surfing  K_ap = 8.372345e+02  (K^2/E' = 1.125000 Gc)  da = 2.500000e-03 mm/buoc  nr = 10  kappa = 1.8000  E' = 2.307692e+05
+  DIEU KIEN NGAM: --grip clamp  (u_x = 0 tren ca hai canh)
+  NOTCH DOFS (nhan 0, cuc bo) = 0   --notch geom
+  damage threshold H_crit = 1.3500e+02 ; ft^2/(2E) = 2.9167e-05
+  RESUME: chay tiep tu buoc 64 (diem kiem buoc 63)
+  SURF step  64  xc = 0.635000  xt = 0.617500  K/Kap = 1.0000  J = 3.020255e+00  J/Gc = 1.118613  J2/Gc = 1.097579  J/Gceff = 0.994323  Gs = 4.274573e-01
+  step  64  u = 6.350e-01  F =   3.0203  d_tip = 0.998  a = 0.1583  H/Hc =  2178.70  stagg = 200
+  SURF step  65  xc = 0.637500  xt = 0.620000  K/Kap = 1.0000  J = 3.019664e+00  J/Gc = 1.118394  J2/Gc = 1.097428  J/Gceff = 0.994128  Gs = 4.357532e-01
+  step  65  u = 6.375e-01  F =   3.0197  d_tip = 0.998  a = 0.1614  H/Hc =  2237.98  stagg = 200
+  SURF step  66  xc = 0.640000  xt = 0.622500  K/Kap = 1.0000  J = 3.019135e+00  J/Gc = 1.118198  J2/Gc = 1.097303  J/Gceff = 0.993954  Gs = 4.440348e-01
+  step  66  u = 6.400e-01  F =   3.0191  d_tip = 0.998  a = 0.1645  H/Hc =  2297.11  stagg = 200
+  SURF step  67  xc = 0.642500  xt = 0.625000  K/Kap = 1.0000  J = 3.018661e+00  J/Gc = 1.118023  J2/Gc = 1.097200  J/Gceff = 0.993798  Gs = 4.523049e-01
+  step  67  u = 6.425e-01  F =   3.0187  d_tip = 0.998  a = 0.1675  H/Hc =  2356.13  stagg = 200
+  SURF step  68  xc = 0.645000  xt = 0.627500  K/Kap = 1.0000  J = 3.018236e+00  J/Gc = 1.117865  J2/Gc = 1.097115  J/Gceff = 0.993658  Gs = 4.605653e-01
+  step  68  u = 6.450e-01  F =   3.0182  d_tip = 0.998  a = 0.1706  H/Hc =  2415.03  stagg = 200
+  SURF step  69  xc = 0.647500  xt = 0.630000  K/Kap = 1.0000  J = 3.017855e+00  J/Gc = 1.117724  J2/Gc = 1.097046  J/Gceff = 0.993533  Gs = 4.688177e-01
+  step  69  u = 6.475e-01  F =   3.0179  d_tip = 0.998  a = 0.1736  H/Hc =  2473.85  stagg = 200
+  SURF step  70  xc = 0.650000  xt = 0.632500  K/Kap = 1.0000  J = 3.017516e+00  J/Gc = 1.117599  J2/Gc = 1.096990  J/Gceff = 0.993421  Gs = 4.770633e-01
+  step  70  u = 6.500e-01  F =   3.0175  d_tip = 0.999  a = 0.1767  H/Hc =  2532.57  stagg = 200
+  SURF step  71  xc = 0.652500  xt = 0.635000  K/Kap = 1.0000  J = 3.017214e+00  J/Gc = 1.117487  J2/Gc = 1.096945  J/Gceff = 0.993322  Gs = 4.853031e-01
+  step  71  u = 6.525e-01  F =   3.0172  d_tip = 0.999  a = 0.1797  H/Hc =  2591.23  stagg = 200
+  SURF step  72  xc = 0.655000  xt = 0.637500  K/Kap = 1.0000  J = 3.016946e+00  J/Gc = 1.117388  J2/Gc = 1.096908  J/Gceff = 0.993233  Gs = 4.935380e-01
+  step  72  u = 6.550e-01  F =   3.0169  d_tip = 0.999  a = 0.1828  H/Hc =  2649.81  stagg = 200
+  SURF step  73  xc = 0.657500  xt = 0.640000  K/Kap = 1.0000  J = 3.016709e+00  J/Gc = 1.117300  J2/Gc = 1.096879  J/Gceff = 0.993155  Gs = 5.017680e-01
+  step  73  u = 6.575e-01  F =   3.0167  d_tip = 0.999  a = 0.1858  H/Hc =  2708.32  stagg = 200
+  SURF step  74  xc = 0.660000  xt = 0.642500  K/Kap = 1.0000  J = 3.016501e+00  J/Gc = 1.117223  J2/Gc = 1.096855  J/Gceff = 0.993087  Gs = 5.099943e-01
+  step  74  u = 6.600e-01  F =   3.0165  d_tip = 0.999  a = 0.1889  H/Hc =  2766.77  stagg = 200
+  SURF step  75  xc = 0.662500  xt = 0.645000  K/Kap = 1.0000  J = 3.016318e+00  J/Gc = 1.117155  J2/Gc = 1.096836  J/Gceff = 0.993027  Gs = 5.182176e-01
+  step  75  u = 6.625e-01  F =   3.0163  d_tip = 0.999  a = 0.1919  H/Hc =  2825.16  stagg = 200
+  SURF step  76  xc = 0.665000  xt = 0.647500  K/Kap = 1.0000  J = 3.016159e+00  J/Gc = 1.117096  J2/Gc = 1.096820  J/Gceff = 0.992974  Gs = 5.264381e-01
+  step  76  u = 6.650e-01  F =   3.0162  d_tip = 0.999  a = 0.1950  H/Hc =  2883.51  stagg = 200
+  SURF step  77  xc = 0.667500  xt = 0.650000  K/Kap = 1.0000  J = 3.016021e+00  J/Gc = 1.117045  J2/Gc = 1.096807  J/Gceff = 0.992929  Gs = 5.346563e-01
+  step  77  u = 6.675e-01  F =   3.0160  d_tip = 0.999  a = 0.1980  H/Hc =  2941.81  stagg = 200
+  SURF step  78  xc = 0.670000  xt = 0.652500  K/Kap = 1.0000  J = 3.015901e+00  J/Gc = 1.117001  J2/Gc = 1.096796  J/Gceff = 0.992889  Gs = 5.428727e-01
+  step  78  u = 6.700e-01  F =   3.0159  d_tip = 0.999  a = 0.2011  H/Hc =  3000.06  stagg = 200
+  SURF step  79  xc = 0.672500  xt = 0.655000  K/Kap = 1.0000  J = 3.015800e+00  J/Gc = 1.116963  J2/Gc = 1.096787  J/Gceff = 0.992856  Gs = 5.510872e-01
+  step  79  u = 6.725e-01  F =   3.0158  d_tip = 0.999  a = 0.2041  H/Hc =  3058.27  stagg = 200
+  SURF step  80  xc = 0.675000  xt = 0.657500  K/Kap = 1.0000  J = 3.015714e+00  J/Gc = 1.116931  J2/Gc = 1.096780  J/Gceff = 0.992828  Gs = 5.593003e-01
+  step  80  u = 6.750e-01  F =   3.0157  d_tip = 0.999  a = 0.2071  H/Hc =  3116.44  stagg = 200
+
+============================================================
+  model AT2   ell = 0.01 mm
+  PEAK LOAD = 3.8910 N/mm   at step 49 of 80
+  nominal peak stress = 3.8910 MPa   (f_t = 3.5 MPa)
+  expected for a half-ligament notch: 1.750 MPa
+  final load = 77.5 % of peak ; final d ahead of the tip = 0.999 ; crack extension = 0.2071 mm (20.7 ell)
+  *** NOT A FRACTURE PEAK: the load never fell below 60 % of
+      its maximum, or no crack ran (d stayed under 0.5 and the
+      crack grew less than 2 ell).  The maximum above is a
+      plateau value, which is noise.
+      NOTE: the run stopped at u = 6.750e-01 mm of 4.6286 mm,
+      so it ended early -- look at the failed damage solves below,
+      not at umax.
+  wrote loaddisp_KS12_dg0_nx400_n4.txt
+============================================================
+=== EXIT=0 2026-12-11T23:50:14Z
