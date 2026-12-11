@@ -1,0 +1,528 @@
+=== CHANG 1 2026-12-11T01:43:07Z tu dau (GitHub Actions)
+=== MAY: 4 nhan;  AMD EPYC 9V74 80-Core Processor
+  w_c = 2Gc/ft = 1.54286 mm ; elastic limit = 1.667e-05 mm (92571x smaller)
+  ramp: 100 fine steps to 1.000e-03 (step 1.00e-05), then 700 steps to 8.000e-03 (step 1.00e-05)
+model=AT2  ell=0.01 mm  nx=400  h=0.0025 mm  h/ell=0.25
+  KHIA: --notch geom  khe hinh hoc, 212 nut nhan doi tren y = 0.5, x < 0.5 (ban sao y + 1e-08); khong dat d = 1
+  TINH CUC BO: --refine-tip 0.03 --refine-levels 1 --refine-band 2  N = 424 o/phuong  h mui khe = 1.250000e-03 (1/800)  h tho = 2.500000e-03  vung min |s-0.5| <= 0.03
+  PHAN HOACH: --phanhoach mac-dinh --xao 0  nhan = 4  o so huu/ghost = [44944, 44945, 44311, 45576]/[423, 213, 212, 424]  thieu = 0  crc = 8fadae99  cot qua y=0.5 khac nhan = 245/400
+  LUOI: --cell quad  (tu giac Q1)  so phan tu = 179776  so dinh = 180837
+  NHIEU LUOI: --jitter 0 --seed 0   (tat)
+  KHONG GIAN H: --hspace dg0
+  PHEP TACH NANG LUONG: --split amor
+  DIEU KIEN NGAM: --grip clamp  (u_x = 0 tren ca hai canh)
+  NOTCH DOFS (nhan 0, cuc bo) = 0   --notch geom
+  damage threshold H_crit = 1.3500e+02 ; ft^2/(2E) = 2.9167e-05
+  H-INVARIANT step1: sum=1.380711111035e+00 max=1.289318636999e-03 L2=6.110192772318e-03
+  step   1  u = 1.000e-05  F =   1.4154  d_tip = 0.000  a = 0.0000  H/Hc =     0.00  stagg = 2
+  step   2  u = 2.000e-05  F =   2.8309  d_tip = 0.000  a = 0.0000  H/Hc =     0.00  stagg = 2
+  step   3  u = 3.000e-05  F =   4.2463  d_tip = 0.000  a = 0.0000  H/Hc =     0.00  stagg = 2
+  step   4  u = 4.000e-05  F =   5.6617  d_tip = 0.000  a = 0.0000  H/Hc =     0.00  stagg = 2
+  step   5  u = 5.000e-05  F =   7.0772  d_tip = 0.000  a = 0.0000  H/Hc =     0.00  stagg = 2
+  step   6  u = 6.000e-05  F =   8.4926  d_tip = 0.000  a = 0.0000  H/Hc =     0.00  stagg = 2
+  step   7  u = 7.000e-05  F =   9.9080  d_tip = 0.000  a = 0.0000  H/Hc =     0.00  stagg = 2
+  step   8  u = 8.000e-05  F =  11.3234  d_tip = 0.000  a = 0.0000  H/Hc =     0.00  stagg = 2
+  step   9  u = 9.000e-05  F =  12.7387  d_tip = 0.000  a = 0.0000  H/Hc =     0.00  stagg = 2
+  step  10  u = 1.000e-04  F =  14.1541  d_tip = 0.000  a = 0.0000  H/Hc =     0.00  stagg = 2
+  step  11  u = 1.100e-04  F =  15.5694  d_tip = 0.000  a = 0.0000  H/Hc =     0.00  stagg = 2
+  step  12  u = 1.200e-04  F =  16.9847  d_tip = 0.000  a = 0.0000  H/Hc =     0.00  stagg = 2
+  step  13  u = 1.300e-04  F =  18.4000  d_tip = 0.000  a = 0.0000  H/Hc =     0.00  stagg = 2
+  step  14  u = 1.400e-04  F =  19.8153  d_tip = 0.000  a = 0.0000  H/Hc =     0.00  stagg = 2
+  step  15  u = 1.500e-04  F =  21.2305  d_tip = 0.000  a = 0.0000  H/Hc =     0.00  stagg = 2
+  step  16  u = 1.600e-04  F =  22.6458  d_tip = 0.000  a = 0.0000  H/Hc =     0.00  stagg = 2
+  step  17  u = 1.700e-04  F =  24.0609  d_tip = 0.000  a = 0.0000  H/Hc =     0.00  stagg = 2
+  step  18  u = 1.800e-04  F =  25.4761  d_tip = 0.000  a = 0.0000  H/Hc =     0.00  stagg = 2
+  step  19  u = 1.900e-04  F =  26.8912  d_tip = 0.000  a = 0.0000  H/Hc =     0.00  stagg = 2
+  step  20  u = 2.000e-04  F =  28.3063  d_tip = 0.000  a = 0.0000  H/Hc =     0.00  stagg = 2
+  step  21  u = 2.100e-04  F =  29.7213  d_tip = 0.000  a = 0.0000  H/Hc =     0.00  stagg = 2
+  step  22  u = 2.200e-04  F =  31.1363  d_tip = 0.000  a = 0.0000  H/Hc =     0.00  stagg = 2
+  step  23  u = 2.300e-04  F =  32.5513  d_tip = 0.000  a = 0.0000  H/Hc =     0.00  stagg = 2
+  step  24  u = 2.400e-04  F =  33.9662  d_tip = 0.000  a = 0.0000  H/Hc =     0.00  stagg = 2
+  step  25  u = 2.500e-04  F =  35.3811  d_tip = 0.000  a = 0.0000  H/Hc =     0.00  stagg = 2
+  step  26  u = 2.600e-04  F =  36.7959  d_tip = 0.000  a = 0.0000  H/Hc =     0.00  stagg = 2
+  step  27  u = 2.700e-04  F =  38.2107  d_tip = 0.000  a = 0.0000  H/Hc =     0.00  stagg = 2
+  step  28  u = 2.800e-04  F =  39.6254  d_tip = 0.000  a = 0.0000  H/Hc =     0.00  stagg = 2
+  step  29  u = 2.900e-04  F =  41.0401  d_tip = 0.000  a = 0.0000  H/Hc =     0.00  stagg = 2
+  step  30  u = 3.000e-04  F =  42.4547  d_tip = 0.000  a = 0.0000  H/Hc =     0.00  stagg = 2
+  step  31  u = 3.100e-04  F =  43.8693  d_tip = 0.000  a = 0.0000  H/Hc =     0.00  stagg = 2
+  step  32  u = 3.200e-04  F =  45.2838  d_tip = 0.000  a = 0.0000  H/Hc =     0.00  stagg = 2
+  step  33  u = 3.300e-04  F =  46.6982  d_tip = 0.000  a = 0.0000  H/Hc =     0.00  stagg = 2
+  step  34  u = 3.400e-04  F =  48.1126  d_tip = 0.000  a = 0.0000  H/Hc =     0.00  stagg = 2
+  step  35  u = 3.500e-04  F =  49.5270  d_tip = 0.000  a = 0.0000  H/Hc =     0.00  stagg = 2
+  step  36  u = 3.600e-04  F =  50.9412  d_tip = 0.000  a = 0.0000  H/Hc =     0.00  stagg = 2
+  step  37  u = 3.700e-04  F =  52.3554  d_tip = 0.000  a = 0.0000  H/Hc =     0.00  stagg = 2
+  step  38  u = 3.800e-04  F =  53.7695  d_tip = 0.000  a = 0.0000  H/Hc =     0.00  stagg = 2
+  step  39  u = 3.900e-04  F =  55.1836  d_tip = 0.000  a = 0.0000  H/Hc =     0.00  stagg = 2
+  H-INVARIANT step40: sum=2.209397245278e+03 max=2.069492427628e+00 L2=9.790229833905e+00
+  step  40  u = 4.000e-04  F =  56.5975  d_tip = 0.001  a = 0.0000  H/Hc =     0.00  stagg = 2
+  step  41  u = 4.100e-04  F =  58.0114  d_tip = 0.001  a = 0.0000  H/Hc =     0.00  stagg = 2
+  step  42  u = 4.200e-04  F =  59.4252  d_tip = 0.001  a = 0.0000  H/Hc =     0.00  stagg = 2
+  step  43  u = 4.300e-04  F =  60.8390  d_tip = 0.001  a = 0.0000  H/Hc =     0.00  stagg = 2
+  step  44  u = 4.400e-04  F =  62.2526  d_tip = 0.001  a = 0.0000  H/Hc =     0.00  stagg = 2  SNES=-5
+  step  45  u = 4.500e-04  F =  63.6662  d_tip = 0.001  a = 0.0000  H/Hc =     0.00  stagg = 2
+  step  46  u = 4.600e-04  F =  65.0797  d_tip = 0.001  a = 0.0000  H/Hc =     0.00  stagg = 2
+  step  47  u = 4.700e-04  F =  66.4931  d_tip = 0.001  a = 0.0000  H/Hc =     0.00  stagg = 2
+  step  48  u = 4.800e-04  F =  67.9064  d_tip = 0.001  a = 0.0000  H/Hc =     0.00  stagg = 2
+  step  49  u = 4.900e-04  F =  69.3197  d_tip = 0.001  a = 0.0000  H/Hc =     0.00  stagg = 2
+  step  50  u = 5.000e-04  F =  70.7328  d_tip = 0.001  a = 0.0000  H/Hc =     0.00  stagg = 2  SNES=-5
+  step  51  u = 5.100e-04  F =  72.1458  d_tip = 0.001  a = 0.0000  H/Hc =     0.00  stagg = 2  SNES=-5
+  step  52  u = 5.200e-04  F =  73.5588  d_tip = 0.001  a = 0.0000  H/Hc =     0.00  stagg = 2
+  step  53  u = 5.300e-04  F =  74.9716  d_tip = 0.001  a = 0.0000  H/Hc =     0.00  stagg = 2  SNES=-5
+  step  54  u = 5.400e-04  F =  76.3844  d_tip = 0.001  a = 0.0000  H/Hc =     0.00  stagg = 3
+  step  55  u = 5.500e-04  F =  77.7970  d_tip = 0.001  a = 0.0000  H/Hc =     0.00  stagg = 3
+  step  56  u = 5.600e-04  F =  79.2095  d_tip = 0.001  a = 0.0000  H/Hc =     0.00  stagg = 3
+  step  57  u = 5.700e-04  F =  80.6220  d_tip = 0.001  a = 0.0000  H/Hc =     0.00  stagg = 3
+  step  58  u = 5.800e-04  F =  82.0343  d_tip = 0.001  a = 0.0000  H/Hc =     0.00  stagg = 3
+  step  59  u = 5.900e-04  F =  83.4465  d_tip = 0.001  a = 0.0000  H/Hc =     0.00  stagg = 3
+  step  60  u = 6.000e-04  F =  84.8586  d_tip = 0.001  a = 0.0000  H/Hc =     0.00  stagg = 3
+  step  61  u = 6.100e-04  F =  86.2706  d_tip = 0.001  a = 0.0000  H/Hc =     0.00  stagg = 3
+  step  62  u = 6.200e-04  F =  87.6825  d_tip = 0.001  a = 0.0000  H/Hc =     0.00  stagg = 3
+  step  63  u = 6.300e-04  F =  89.0943  d_tip = 0.001  a = 0.0000  H/Hc =     0.00  stagg = 3
+  step  64  u = 6.400e-04  F =  90.5059  d_tip = 0.001  a = 0.0000  H/Hc =     0.00  stagg = 3
+  step  65  u = 6.500e-04  F =  91.9174  d_tip = 0.001  a = 0.0000  H/Hc =     0.00  stagg = 3
+  step  66  u = 6.600e-04  F =  93.3288  d_tip = 0.001  a = 0.0000  H/Hc =     0.00  stagg = 3
+  step  67  u = 6.700e-04  F =  94.7401  d_tip = 0.001  a = 0.0000  H/Hc =     0.00  stagg = 3
+  step  68  u = 6.800e-04  F =  96.1513  d_tip = 0.001  a = 0.0000  H/Hc =     0.00  stagg = 3
+  step  69  u = 6.900e-04  F =  97.5623  d_tip = 0.002  a = 0.0000  H/Hc =     0.00  stagg = 3
+  step  70  u = 7.000e-04  F =  98.9732  d_tip = 0.002  a = 0.0000  H/Hc =     0.00  stagg = 3
+  step  71  u = 7.100e-04  F = 100.3839  d_tip = 0.002  a = 0.0000  H/Hc =     0.00  stagg = 3
+  step  72  u = 7.200e-04  F = 101.7946  d_tip = 0.002  a = 0.0000  H/Hc =     0.00  stagg = 3
+  step  73  u = 7.300e-04  F = 103.2050  d_tip = 0.002  a = 0.0000  H/Hc =     0.00  stagg = 3
+  step  74  u = 7.400e-04  F = 104.6154  d_tip = 0.002  a = 0.0000  H/Hc =     0.00  stagg = 3
+  step  75  u = 7.500e-04  F = 106.0256  d_tip = 0.002  a = 0.0000  H/Hc =     0.00  stagg = 3
+  step  76  u = 7.600e-04  F = 107.4357  d_tip = 0.002  a = 0.0000  H/Hc =     0.00  stagg = 3
+  step  77  u = 7.700e-04  F = 108.8456  d_tip = 0.002  a = 0.0000  H/Hc =     0.00  stagg = 3
+  step  78  u = 7.800e-04  F = 110.2554  d_tip = 0.002  a = 0.0000  H/Hc =     0.00  stagg = 3
+  step  79  u = 7.900e-04  F = 111.6650  d_tip = 0.002  a = 0.0000  H/Hc =     0.00  stagg = 3
+  step  80  u = 8.000e-04  F = 113.0745  d_tip = 0.002  a = 0.0000  H/Hc =     0.00  stagg = 3
+  step  81  u = 8.100e-04  F = 114.4839  d_tip = 0.002  a = 0.0000  H/Hc =     0.00  stagg = 3
+  step  82  u = 8.200e-04  F = 115.8930  d_tip = 0.002  a = 0.0000  H/Hc =     0.00  stagg = 3
+  step  83  u = 8.300e-04  F = 117.3021  d_tip = 0.002  a = 0.0000  H/Hc =     0.00  stagg = 3
+  step  84  u = 8.400e-04  F = 118.7110  d_tip = 0.002  a = 0.0000  H/Hc =     0.00  stagg = 3
+  step  85  u = 8.500e-04  F = 120.1197  d_tip = 0.002  a = 0.0000  H/Hc =     0.00  stagg = 3
+  step  86  u = 8.600e-04  F = 121.5282  d_tip = 0.002  a = 0.0000  H/Hc =     0.00  stagg = 3
+  step  87  u = 8.700e-04  F = 122.9366  d_tip = 0.002  a = 0.0000  H/Hc =     0.00  stagg = 3
+  step  88  u = 8.800e-04  F = 124.3448  d_tip = 0.003  a = 0.0000  H/Hc =     0.00  stagg = 3
+  step  89  u = 8.900e-04  F = 125.7529  d_tip = 0.003  a = 0.0000  H/Hc =     0.00  stagg = 3
+  step  90  u = 9.000e-04  F = 127.1608  d_tip = 0.003  a = 0.0000  H/Hc =     0.00  stagg = 3
+  step  91  u = 9.100e-04  F = 128.5685  d_tip = 0.003  a = 0.0000  H/Hc =     0.00  stagg = 3
+  step  92  u = 9.200e-04  F = 129.9761  d_tip = 0.003  a = 0.0000  H/Hc =     0.00  stagg = 3
+  step  93  u = 9.300e-04  F = 131.3835  d_tip = 0.003  a = 0.0000  H/Hc =     0.00  stagg = 3
+  step  94  u = 9.400e-04  F = 132.7907  d_tip = 0.003  a = 0.0000  H/Hc =     0.00  stagg = 3
+  step  95  u = 9.500e-04  F = 134.1977  d_tip = 0.003  a = 0.0000  H/Hc =     0.00  stagg = 3
+  step  96  u = 9.600e-04  F = 135.6046  d_tip = 0.003  a = 0.0000  H/Hc =     0.00  stagg = 3
+  step  97  u = 9.700e-04  F = 137.0112  d_tip = 0.003  a = 0.0000  H/Hc =     0.00  stagg = 3
+  step  98  u = 9.800e-04  F = 138.4177  d_tip = 0.003  a = 0.0000  H/Hc =     0.00  stagg = 3
+  step  99  u = 9.900e-04  F = 139.8240  d_tip = 0.003  a = 0.0000  H/Hc =     0.00  stagg = 3
+  step 100  u = 1.000e-03  F = 141.2301  d_tip = 0.003  a = 0.0000  H/Hc =     0.00  stagg = 3
+  step 101  u = 1.010e-03  F = 142.6360  d_tip = 0.003  a = 0.0000  H/Hc =     0.00  stagg = 3
+  step 102  u = 1.020e-03  F = 144.0418  d_tip = 0.003  a = 0.0000  H/Hc =     0.00  stagg = 3
+  step 103  u = 1.030e-03  F = 145.4473  d_tip = 0.003  a = 0.0000  H/Hc =     0.00  stagg = 3
+  step 104  u = 1.040e-03  F = 146.8527  d_tip = 0.004  a = 0.0000  H/Hc =     0.00  stagg = 3
+  step 105  u = 1.050e-03  F = 148.2578  d_tip = 0.004  a = 0.0000  H/Hc =     0.00  stagg = 3
+  step 106  u = 1.060e-03  F = 149.6628  d_tip = 0.004  a = 0.0000  H/Hc =     0.00  stagg = 3
+  step 107  u = 1.070e-03  F = 151.0675  d_tip = 0.004  a = 0.0000  H/Hc =     0.00  stagg = 3
+  step 108  u = 1.080e-03  F = 152.4721  d_tip = 0.004  a = 0.0000  H/Hc =     0.00  stagg = 3
+  step 109  u = 1.090e-03  F = 153.8764  d_tip = 0.004  a = 0.0000  H/Hc =     0.00  stagg = 3
+  step 110  u = 1.100e-03  F = 155.2806  d_tip = 0.004  a = 0.0000  H/Hc =     0.00  stagg = 3
+  step 111  u = 1.110e-03  F = 156.6845  d_tip = 0.004  a = 0.0000  H/Hc =     0.00  stagg = 3
+  step 112  u = 1.120e-03  F = 158.0882  d_tip = 0.004  a = 0.0000  H/Hc =     0.00  stagg = 3
+  step 113  u = 1.130e-03  F = 159.4918  d_tip = 0.004  a = 0.0000  H/Hc =     0.00  stagg = 3
+  step 114  u = 1.140e-03  F = 160.8951  d_tip = 0.004  a = 0.0000  H/Hc =     0.00  stagg = 3
+  step 115  u = 1.150e-03  F = 162.2982  d_tip = 0.004  a = 0.0001  H/Hc =     0.00  stagg = 3
+  step 116  u = 1.160e-03  F = 163.7010  d_tip = 0.004  a = 0.0001  H/Hc =     0.00  stagg = 3
+  step 117  u = 1.170e-03  F = 165.1037  d_tip = 0.004  a = 0.0001  H/Hc =     0.00  stagg = 3
+  step 118  u = 1.180e-03  F = 166.5061  d_tip = 0.005  a = 0.0001  H/Hc =     0.00  stagg = 3
+  step 119  u = 1.190e-03  F = 167.9083  d_tip = 0.005  a = 0.0001  H/Hc =     0.00  stagg = 3
+  step 120  u = 1.200e-03  F = 169.3103  d_tip = 0.005  a = 0.0001  H/Hc =     0.00  stagg = 3
+  step 121  u = 1.210e-03  F = 170.7121  d_tip = 0.005  a = 0.0001  H/Hc =     0.00  stagg = 3
+  step 122  u = 1.220e-03  F = 172.1136  d_tip = 0.005  a = 0.0001  H/Hc =     0.00  stagg = 3
+  step 123  u = 1.230e-03  F = 173.5149  d_tip = 0.005  a = 0.0001  H/Hc =     0.00  stagg = 3
+  step 124  u = 1.240e-03  F = 174.9160  d_tip = 0.005  a = 0.0001  H/Hc =     0.00  stagg = 3
+  step 125  u = 1.250e-03  F = 176.3168  d_tip = 0.005  a = 0.0001  H/Hc =     0.00  stagg = 3
+  step 126  u = 1.260e-03  F = 177.7174  d_tip = 0.005  a = 0.0001  H/Hc =     0.00  stagg = 3
+  step 127  u = 1.270e-03  F = 179.1177  d_tip = 0.005  a = 0.0001  H/Hc =     0.00  stagg = 3
+  step 128  u = 1.280e-03  F = 180.5179  d_tip = 0.005  a = 0.0001  H/Hc =     0.00  stagg = 3
+  step 129  u = 1.290e-03  F = 181.9177  d_tip = 0.005  a = 0.0001  H/Hc =     0.00  stagg = 3
+  step 130  u = 1.300e-03  F = 183.3174  d_tip = 0.005  a = 0.0001  H/Hc =     0.00  stagg = 3
+  step 131  u = 1.310e-03  F = 184.7168  d_tip = 0.006  a = 0.0001  H/Hc =     0.01  stagg = 3  SNES=-5
+  step 132  u = 1.320e-03  F = 186.1159  d_tip = 0.006  a = 0.0001  H/Hc =     0.01  stagg = 3
+  step 133  u = 1.330e-03  F = 187.5148  d_tip = 0.006  a = 0.0001  H/Hc =     0.01  stagg = 3
+  step 134  u = 1.340e-03  F = 188.9134  d_tip = 0.006  a = 0.0001  H/Hc =     0.01  stagg = 3
+  step 135  u = 1.350e-03  F = 190.3118  d_tip = 0.006  a = 0.0001  H/Hc =     0.01  stagg = 3
+  step 136  u = 1.360e-03  F = 191.7100  d_tip = 0.006  a = 0.0001  H/Hc =     0.01  stagg = 3  SNES=-5
+  step 137  u = 1.370e-03  F = 193.1078  d_tip = 0.006  a = 0.0001  H/Hc =     0.01  stagg = 3
+  step 138  u = 1.380e-03  F = 194.5055  d_tip = 0.006  a = 0.0001  H/Hc =     0.01  stagg = 3
+  step 139  u = 1.390e-03  F = 195.9028  d_tip = 0.006  a = 0.0001  H/Hc =     0.01  stagg = 3  SNES=-5
+  step 140  u = 1.400e-03  F = 197.2999  d_tip = 0.006  a = 0.0001  H/Hc =     0.01  stagg = 3
+  step 141  u = 1.410e-03  F = 198.6967  d_tip = 0.006  a = 0.0001  H/Hc =     0.01  stagg = 3  SNES=-5
+  step 142  u = 1.420e-03  F = 200.0933  d_tip = 0.007  a = 0.0001  H/Hc =     0.01  stagg = 3
+  step 143  u = 1.430e-03  F = 201.4896  d_tip = 0.007  a = 0.0001  H/Hc =     0.01  stagg = 3
+  step 144  u = 1.440e-03  F = 202.8856  d_tip = 0.007  a = 0.0001  H/Hc =     0.01  stagg = 3
+  step 145  u = 1.450e-03  F = 204.2814  d_tip = 0.007  a = 0.0001  H/Hc =     0.01  stagg = 3
+  step 146  u = 1.460e-03  F = 205.6768  d_tip = 0.007  a = 0.0001  H/Hc =     0.01  stagg = 3
+  step 147  u = 1.470e-03  F = 207.0721  d_tip = 0.007  a = 0.0001  H/Hc =     0.01  stagg = 3
+  step 148  u = 1.480e-03  F = 208.4670  d_tip = 0.007  a = 0.0001  H/Hc =     0.01  stagg = 3  SNES=-5
+  step 149  u = 1.490e-03  F = 209.8616  d_tip = 0.007  a = 0.0001  H/Hc =     0.01  stagg = 3
+  step 150  u = 1.500e-03  F = 211.2560  d_tip = 0.007  a = 0.0001  H/Hc =     0.01  stagg = 3  SNES=-5
+  step 151  u = 1.510e-03  F = 212.6501  d_tip = 0.007  a = 0.0002  H/Hc =     0.01  stagg = 3  SNES=-5
+  step 152  u = 1.520e-03  F = 214.0439  d_tip = 0.008  a = 0.0002  H/Hc =     0.01  stagg = 3  SNES=-5
+  step 153  u = 1.530e-03  F = 215.4374  d_tip = 0.008  a = 0.0002  H/Hc =     0.01  stagg = 3  SNES=-5
+  step 154  u = 1.540e-03  F = 216.8306  d_tip = 0.008  a = 0.0002  H/Hc =     0.01  stagg = 3  SNES=-5
+  step 155  u = 1.550e-03  F = 218.2235  d_tip = 0.008  a = 0.0002  H/Hc =     0.01  stagg = 4
+  step 156  u = 1.560e-03  F = 219.6162  d_tip = 0.008  a = 0.0002  H/Hc =     0.01  stagg = 4
+  step 157  u = 1.570e-03  F = 221.0085  d_tip = 0.008  a = 0.0002  H/Hc =     0.01  stagg = 4
+  step 158  u = 1.580e-03  F = 222.4005  d_tip = 0.008  a = 0.0002  H/Hc =     0.01  stagg = 4
+  step 159  u = 1.590e-03  F = 223.7923  d_tip = 0.008  a = 0.0002  H/Hc =     0.01  stagg = 4
+  step 160  u = 1.600e-03  F = 225.1837  d_tip = 0.008  a = 0.0002  H/Hc =     0.01  stagg = 4
+  step 161  u = 1.610e-03  F = 226.5749  d_tip = 0.008  a = 0.0002  H/Hc =     0.01  stagg = 4
+  step 162  u = 1.620e-03  F = 227.9657  d_tip = 0.009  a = 0.0002  H/Hc =     0.01  stagg = 4
+  step 163  u = 1.630e-03  F = 229.3562  d_tip = 0.009  a = 0.0002  H/Hc =     0.01  stagg = 4
+  step 164  u = 1.640e-03  F = 230.7464  d_tip = 0.009  a = 0.0002  H/Hc =     0.01  stagg = 4
+  step 165  u = 1.650e-03  F = 232.1364  d_tip = 0.009  a = 0.0002  H/Hc =     0.01  stagg = 4
+  step 166  u = 1.660e-03  F = 233.5260  d_tip = 0.009  a = 0.0002  H/Hc =     0.01  stagg = 4
+  step 167  u = 1.670e-03  F = 234.9152  d_tip = 0.009  a = 0.0002  H/Hc =     0.01  stagg = 4
+  step 168  u = 1.680e-03  F = 236.3042  d_tip = 0.009  a = 0.0002  H/Hc =     0.01  stagg = 4
+  step 169  u = 1.690e-03  F = 237.6929  d_tip = 0.009  a = 0.0002  H/Hc =     0.01  stagg = 4
+  step 170  u = 1.700e-03  F = 239.0812  d_tip = 0.009  a = 0.0002  H/Hc =     0.01  stagg = 4
+  step 171  u = 1.710e-03  F = 240.4692  d_tip = 0.010  a = 0.0002  H/Hc =     0.01  stagg = 4
+  step 172  u = 1.720e-03  F = 241.8569  d_tip = 0.010  a = 0.0003  H/Hc =     0.01  stagg = 4
+  step 173  u = 1.730e-03  F = 243.2442  d_tip = 0.010  a = 0.0003  H/Hc =     0.01  stagg = 4
+  step 174  u = 1.740e-03  F = 244.6313  d_tip = 0.010  a = 0.0003  H/Hc =     0.01  stagg = 4
+  step 175  u = 1.750e-03  F = 246.0180  d_tip = 0.010  a = 0.0003  H/Hc =     0.01  stagg = 4
+  step 176  u = 1.760e-03  F = 247.4044  d_tip = 0.010  a = 0.0003  H/Hc =     0.01  stagg = 4
+  step 177  u = 1.770e-03  F = 248.7904  d_tip = 0.010  a = 0.0003  H/Hc =     0.01  stagg = 4
+  step 178  u = 1.780e-03  F = 250.1761  d_tip = 0.010  a = 0.0003  H/Hc =     0.01  stagg = 4
+  step 179  u = 1.790e-03  F = 251.5615  d_tip = 0.011  a = 0.0003  H/Hc =     0.01  stagg = 4
+  step 180  u = 1.800e-03  F = 252.9465  d_tip = 0.011  a = 0.0003  H/Hc =     0.01  stagg = 4
+  step 181  u = 1.810e-03  F = 254.3312  d_tip = 0.011  a = 0.0003  H/Hc =     0.01  stagg = 4
+  step 182  u = 1.820e-03  F = 255.7155  d_tip = 0.011  a = 0.0003  H/Hc =     0.01  stagg = 4
+  step 183  u = 1.830e-03  F = 257.0995  d_tip = 0.011  a = 0.0003  H/Hc =     0.01  stagg = 4
+  step 184  u = 1.840e-03  F = 258.4832  d_tip = 0.011  a = 0.0003  H/Hc =     0.01  stagg = 4
+  step 185  u = 1.850e-03  F = 259.8665  d_tip = 0.011  a = 0.0003  H/Hc =     0.01  stagg = 4
+  step 186  u = 1.860e-03  F = 261.2494  d_tip = 0.011  a = 0.0003  H/Hc =     0.01  stagg = 4
+  step 187  u = 1.870e-03  F = 262.6320  d_tip = 0.012  a = 0.0004  H/Hc =     0.01  stagg = 4
+  step 188  u = 1.880e-03  F = 264.0143  d_tip = 0.012  a = 0.0004  H/Hc =     0.01  stagg = 4
+  step 189  u = 1.890e-03  F = 265.3961  d_tip = 0.012  a = 0.0004  H/Hc =     0.01  stagg = 4
+  step 190  u = 1.900e-03  F = 266.7777  d_tip = 0.012  a = 0.0004  H/Hc =     0.01  stagg = 4
+  step 191  u = 1.910e-03  F = 268.1588  d_tip = 0.012  a = 0.0004  H/Hc =     0.01  stagg = 4
+  step 192  u = 1.920e-03  F = 269.5397  d_tip = 0.012  a = 0.0004  H/Hc =     0.01  stagg = 4
+  step 193  u = 1.930e-03  F = 270.9201  d_tip = 0.012  a = 0.0004  H/Hc =     0.01  stagg = 4
+  step 194  u = 1.940e-03  F = 272.3002  d_tip = 0.012  a = 0.0004  H/Hc =     0.01  stagg = 4
+  step 195  u = 1.950e-03  F = 273.6799  d_tip = 0.013  a = 0.0004  H/Hc =     0.01  stagg = 4
+  step 196  u = 1.960e-03  F = 275.0592  d_tip = 0.013  a = 0.0004  H/Hc =     0.01  stagg = 4
+  step 197  u = 1.970e-03  F = 276.4382  d_tip = 0.013  a = 0.0004  H/Hc =     0.01  stagg = 4
+  step 198  u = 1.980e-03  F = 277.8168  d_tip = 0.013  a = 0.0004  H/Hc =     0.01  stagg = 4
+  step 199  u = 1.990e-03  F = 279.1950  d_tip = 0.013  a = 0.0005  H/Hc =     0.01  stagg = 4
+  step 200  u = 2.000e-03  F = 280.5728  d_tip = 0.013  a = 0.0005  H/Hc =     0.01  stagg = 4
+  step 201  u = 2.010e-03  F = 281.9503  d_tip = 0.013  a = 0.0005  H/Hc =     0.01  stagg = 4
+  step 202  u = 2.020e-03  F = 283.3274  d_tip = 0.013  a = 0.0005  H/Hc =     0.01  stagg = 4
+  step 203  u = 2.030e-03  F = 284.7041  d_tip = 0.014  a = 0.0005  H/Hc =     0.01  stagg = 4
+  step 204  u = 2.040e-03  F = 286.0804  d_tip = 0.014  a = 0.0005  H/Hc =     0.01  stagg = 4
+  step 205  u = 2.050e-03  F = 287.4563  d_tip = 0.014  a = 0.0005  H/Hc =     0.01  stagg = 4
+  step 206  u = 2.060e-03  F = 288.8318  d_tip = 0.014  a = 0.0005  H/Hc =     0.01  stagg = 4
+  step 207  u = 2.070e-03  F = 290.2070  d_tip = 0.014  a = 0.0005  H/Hc =     0.01  stagg = 4
+  step 208  u = 2.080e-03  F = 291.5817  d_tip = 0.014  a = 0.0005  H/Hc =     0.01  stagg = 4
+  step 209  u = 2.090e-03  F = 292.9561  d_tip = 0.014  a = 0.0006  H/Hc =     0.01  stagg = 4  SNES=-5
+  step 210  u = 2.100e-03  F = 294.3300  d_tip = 0.015  a = 0.0006  H/Hc =     0.01  stagg = 4  SNES=-5
+  step 211  u = 2.110e-03  F = 295.7036  d_tip = 0.015  a = 0.0006  H/Hc =     0.01  stagg = 4
+  step 212  u = 2.120e-03  F = 297.0767  d_tip = 0.015  a = 0.0006  H/Hc =     0.01  stagg = 4
+  step 213  u = 2.130e-03  F = 298.4495  d_tip = 0.015  a = 0.0006  H/Hc =     0.01  stagg = 4
+  step 214  u = 2.140e-03  F = 299.8218  d_tip = 0.015  a = 0.0006  H/Hc =     0.01  stagg = 4
+  step 215  u = 2.150e-03  F = 301.1938  d_tip = 0.015  a = 0.0006  H/Hc =     0.01  stagg = 4
+  step 216  u = 2.160e-03  F = 302.5653  d_tip = 0.015  a = 0.0006  H/Hc =     0.01  stagg = 4
+  step 217  u = 2.170e-03  F = 303.9364  d_tip = 0.016  a = 0.0006  H/Hc =     0.01  stagg = 4
+  step 218  u = 2.180e-03  F = 305.3071  d_tip = 0.016  a = 0.0007  H/Hc =     0.01  stagg = 4
+  step 219  u = 2.190e-03  F = 306.6774  d_tip = 0.016  a = 0.0007  H/Hc =     0.01  stagg = 4
+  step 220  u = 2.200e-03  F = 308.0473  d_tip = 0.016  a = 0.0007  H/Hc =     0.01  stagg = 4
+  step 221  u = 2.210e-03  F = 309.4167  d_tip = 0.016  a = 0.0007  H/Hc =     0.01  stagg = 4  SNES=-5
+  step 222  u = 2.220e-03  F = 310.7858  d_tip = 0.016  a = 0.0007  H/Hc =     0.01  stagg = 4
+  step 223  u = 2.230e-03  F = 312.1544  d_tip = 0.017  a = 0.0007  H/Hc =     0.01  stagg = 4  SNES=-5
+  step 224  u = 2.240e-03  F = 313.5226  d_tip = 0.017  a = 0.0007  H/Hc =     0.02  stagg = 4  SNES=-5
+  step 225  u = 2.250e-03  F = 314.8903  d_tip = 0.017  a = 0.0007  H/Hc =     0.02  stagg = 4  SNES=-5
+  step 226  u = 2.260e-03  F = 316.2577  d_tip = 0.017  a = 0.0008  H/Hc =     0.02  stagg = 4  SNES=-5
+  step 227  u = 2.270e-03  F = 317.6246  d_tip = 0.017  a = 0.0008  H/Hc =     0.02  stagg = 4  SNES=-5
+  step 228  u = 2.280e-03  F = 318.9910  d_tip = 0.017  a = 0.0008  H/Hc =     0.02  stagg = 4  SNES=-5
+  step 229  u = 2.290e-03  F = 320.3571  d_tip = 0.017  a = 0.0008  H/Hc =     0.02  stagg = 4  SNES=-5
+  step 230  u = 2.300e-03  F = 321.7226  d_tip = 0.018  a = 0.0008  H/Hc =     0.02  stagg = 4
+  step 231  u = 2.310e-03  F = 323.0878  d_tip = 0.018  a = 0.0008  H/Hc =     0.02  stagg = 4  SNES=-5
+  step 232  u = 2.320e-03  F = 324.4525  d_tip = 0.018  a = 0.0008  H/Hc =     0.02  stagg = 4  SNES=-5
+  step 233  u = 2.330e-03  F = 325.8168  d_tip = 0.018  a = 0.0009  H/Hc =     0.02  stagg = 4  SNES=-5
+  step 234  u = 2.340e-03  F = 327.1806  d_tip = 0.018  a = 0.0009  H/Hc =     0.02  stagg = 4
+  step 235  u = 2.350e-03  F = 328.5440  d_tip = 0.018  a = 0.0009  H/Hc =     0.02  stagg = 4  SNES=-5
+  step 236  u = 2.360e-03  F = 329.9069  d_tip = 0.019  a = 0.0009  H/Hc =     0.02  stagg = 4
+  step 237  u = 2.370e-03  F = 331.2694  d_tip = 0.019  a = 0.0009  H/Hc =     0.02  stagg = 4
+  step 238  u = 2.380e-03  F = 332.6315  d_tip = 0.019  a = 0.0009  H/Hc =     0.02  stagg = 4
+  step 239  u = 2.390e-03  F = 333.9930  d_tip = 0.019  a = 0.0009  H/Hc =     0.02  stagg = 4
+  step 240  u = 2.400e-03  F = 335.3542  d_tip = 0.019  a = 0.0010  H/Hc =     0.02  stagg = 4  SNES=-5
+  step 241  u = 2.410e-03  F = 336.7148  d_tip = 0.019  a = 0.0010  H/Hc =     0.02  stagg = 4
+  step 242  u = 2.420e-03  F = 338.0750  d_tip = 0.020  a = 0.0010  H/Hc =     0.02  stagg = 4  SNES=-5
+  step 243  u = 2.430e-03  F = 339.4348  d_tip = 0.020  a = 0.0010  H/Hc =     0.02  stagg = 5  SNES=-5
+  step 244  u = 2.440e-03  F = 340.7940  d_tip = 0.020  a = 0.0010  H/Hc =     0.02  stagg = 5
+  step 245  u = 2.450e-03  F = 342.1528  d_tip = 0.020  a = 0.0010  H/Hc =     0.02  stagg = 5
+  step 246  u = 2.460e-03  F = 343.5112  d_tip = 0.020  a = 0.0011  H/Hc =     0.02  stagg = 5
+  step 247  u = 2.470e-03  F = 344.8691  d_tip = 0.020  a = 0.0011  H/Hc =     0.02  stagg = 5  SNES=-5
+  step 248  u = 2.480e-03  F = 346.2265  d_tip = 0.021  a = 0.0011  H/Hc =     0.02  stagg = 5  SNES=-5
+  step 249  u = 2.490e-03  F = 347.5834  d_tip = 0.021  a = 0.0011  H/Hc =     0.02  stagg = 5
+  step 250  u = 2.500e-03  F = 348.9398  d_tip = 0.021  a = 0.0011  H/Hc =     0.02  stagg = 5
+  step 251  u = 2.510e-03  F = 350.2958  d_tip = 0.021  a = 0.0012  H/Hc =     0.02  stagg = 5
+  step 252  u = 2.520e-03  F = 351.6513  d_tip = 0.021  a = 0.0012  H/Hc =     0.02  stagg = 5
+  step 253  u = 2.530e-03  F = 353.0063  d_tip = 0.022  a = 0.0012  H/Hc =     0.02  stagg = 5
+  step 254  u = 2.540e-03  F = 354.3608  d_tip = 0.022  a = 0.0012  H/Hc =     0.02  stagg = 5
+  step 255  u = 2.550e-03  F = 355.7148  d_tip = 0.022  a = 0.0012  H/Hc =     0.02  stagg = 5
+  step 256  u = 2.560e-03  F = 357.0684  d_tip = 0.022  a = 0.0013  H/Hc =     0.02  stagg = 5
+  step 257  u = 2.570e-03  F = 358.4214  d_tip = 0.022  a = 0.0013  H/Hc =     0.02  stagg = 5  SNES=-5
+  step 258  u = 2.580e-03  F = 359.7740  d_tip = 0.022  a = 0.0013  H/Hc =     0.02  stagg = 5
+  step 259  u = 2.590e-03  F = 361.1261  d_tip = 0.023  a = 0.0013  H/Hc =     0.02  stagg = 5
+  step 260  u = 2.600e-03  F = 362.4776  d_tip = 0.023  a = 0.0013  H/Hc =     0.02  stagg = 5
+  step 261  u = 2.610e-03  F = 363.8287  d_tip = 0.023  a = 0.0014  H/Hc =     0.02  stagg = 5
+  step 262  u = 2.620e-03  F = 365.1793  d_tip = 0.023  a = 0.0014  H/Hc =     0.02  stagg = 5
+  step 263  u = 2.630e-03  F = 366.5293  d_tip = 0.023  a = 0.0014  H/Hc =     0.02  stagg = 5
+  step 264  u = 2.640e-03  F = 367.8789  d_tip = 0.024  a = 0.0014  H/Hc =     0.02  stagg = 5  SNES=-5
+  step 265  u = 2.650e-03  F = 369.2280  d_tip = 0.024  a = 0.0014  H/Hc =     0.02  stagg = 5  SNES=-5
+  step 266  u = 2.660e-03  F = 370.5765  d_tip = 0.024  a = 0.0015  H/Hc =     0.02  stagg = 5
+  step 267  u = 2.670e-03  F = 371.9245  d_tip = 0.024  a = 0.0015  H/Hc =     0.02  stagg = 5
+  step 268  u = 2.680e-03  F = 373.2721  d_tip = 0.024  a = 0.0015  H/Hc =     0.02  stagg = 5
+  step 269  u = 2.690e-03  F = 374.6191  d_tip = 0.025  a = 0.0015  H/Hc =     0.02  stagg = 5
+  step 270  u = 2.700e-03  F = 375.9656  d_tip = 0.025  a = 0.0015  H/Hc =     0.02  stagg = 5
+  step 271  u = 2.710e-03  F = 377.3115  d_tip = 0.025  a = 0.0016  H/Hc =     0.02  stagg = 5
+  step 272  u = 2.720e-03  F = 378.6570  d_tip = 0.025  a = 0.0016  H/Hc =     0.02  stagg = 5
+  step 273  u = 2.730e-03  F = 380.0019  d_tip = 0.025  a = 0.0016  H/Hc =     0.02  stagg = 5
+  step 274  u = 2.740e-03  F = 381.3463  d_tip = 0.025  a = 0.0016  H/Hc =     0.02  stagg = 5  SNES=-5
+  step 275  u = 2.750e-03  F = 382.6902  d_tip = 0.026  a = 0.0017  H/Hc =     0.02  stagg = 5  SNES=-5
+  step 276  u = 2.760e-03  F = 384.0335  d_tip = 0.026  a = 0.0017  H/Hc =     0.02  stagg = 5
+  step 277  u = 2.770e-03  F = 385.3763  d_tip = 0.026  a = 0.0017  H/Hc =     0.02  stagg = 5
+  step 278  u = 2.780e-03  F = 386.7186  d_tip = 0.026  a = 0.0017  H/Hc =     0.02  stagg = 5  SNES=-5
+  step 279  u = 2.790e-03  F = 388.0603  d_tip = 0.026  a = 0.0018  H/Hc =     0.02  stagg = 5
+  step 280  u = 2.800e-03  F = 389.4015  d_tip = 0.027  a = 0.0018  H/Hc =     0.02  stagg = 5  SNES=-5
+  step 281  u = 2.810e-03  F = 390.7422  d_tip = 0.027  a = 0.0018  H/Hc =     0.02  stagg = 5
+  step 282  u = 2.820e-03  F = 392.0823  d_tip = 0.027  a = 0.0018  H/Hc =     0.02  stagg = 5  SNES=-5
+  step 283  u = 2.830e-03  F = 393.4219  d_tip = 0.027  a = 0.0019  H/Hc =     0.02  stagg = 5  SNES=-5
+  step 284  u = 2.840e-03  F = 394.7609  d_tip = 0.028  a = 0.0019  H/Hc =     0.02  stagg = 5
+  step 285  u = 2.850e-03  F = 396.0994  d_tip = 0.028  a = 0.0019  H/Hc =     0.02  stagg = 5
+  step 286  u = 2.860e-03  F = 397.4373  d_tip = 0.028  a = 0.0020  H/Hc =     0.03  stagg = 5  SNES=-5
+  step 287  u = 2.870e-03  F = 398.7747  d_tip = 0.028  a = 0.0020  H/Hc =     0.03  stagg = 5  SNES=-5
+  step 288  u = 2.880e-03  F = 400.1115  d_tip = 0.028  a = 0.0020  H/Hc =     0.03  stagg = 5
+  step 289  u = 2.890e-03  F = 401.4478  d_tip = 0.029  a = 0.0020  H/Hc =     0.03  stagg = 5  SNES=-5
+  step 290  u = 2.900e-03  F = 402.7835  d_tip = 0.029  a = 0.0021  H/Hc =     0.03  stagg = 5  SNES=-5
+  step 291  u = 2.910e-03  F = 404.1186  d_tip = 0.029  a = 0.0021  H/Hc =     0.03  stagg = 5  SNES=-5
+  step 292  u = 2.920e-03  F = 405.4532  d_tip = 0.029  a = 0.0021  H/Hc =     0.03  stagg = 5
+  step 293  u = 2.930e-03  F = 406.7872  d_tip = 0.029  a = 0.0022  H/Hc =     0.03  stagg = 5
+  step 294  u = 2.940e-03  F = 408.1207  d_tip = 0.030  a = 0.0022  H/Hc =     0.03  stagg = 5
+  step 295  u = 2.950e-03  F = 409.4536  d_tip = 0.030  a = 0.0022  H/Hc =     0.03  stagg = 5  SNES=-5
+  step 296  u = 2.960e-03  F = 410.7859  d_tip = 0.030  a = 0.0022  H/Hc =     0.03  stagg = 5  SNES=-5
+  step 297  u = 2.970e-03  F = 412.1176  d_tip = 0.030  a = 0.0023  H/Hc =     0.03  stagg = 5
+  step 298  u = 2.980e-03  F = 413.4487  d_tip = 0.030  a = 0.0023  H/Hc =     0.03  stagg = 5  SNES=-5
+  step 299  u = 2.990e-03  F = 414.7793  d_tip = 0.031  a = 0.0023  H/Hc =     0.03  stagg = 5  SNES=-5
+  step 300  u = 3.000e-03  F = 416.1093  d_tip = 0.031  a = 0.0024  H/Hc =     0.03  stagg = 5  SNES=-5
+  step 301  u = 3.010e-03  F = 417.4387  d_tip = 0.031  a = 0.0024  H/Hc =     0.03  stagg = 5
+  step 302  u = 3.020e-03  F = 418.7676  d_tip = 0.031  a = 0.0024  H/Hc =     0.03  stagg = 5  SNES=-5
+  step 303  u = 3.030e-03  F = 420.0958  d_tip = 0.032  a = 0.0025  H/Hc =     0.03  stagg = 5
+  step 304  u = 3.040e-03  F = 421.4235  d_tip = 0.032  a = 0.0025  H/Hc =     0.03  stagg = 5  SNES=-5
+  step 305  u = 3.050e-03  F = 422.7505  d_tip = 0.032  a = 0.0025  H/Hc =     0.03  stagg = 5
+  step 306  u = 3.060e-03  F = 424.0770  d_tip = 0.032  a = 0.0026  H/Hc =     0.03  stagg = 5  SNES=-5
+  step 307  u = 3.070e-03  F = 425.4029  d_tip = 0.033  a = 0.0026  H/Hc =     0.03  stagg = 5  SNES=-5
+  step 308  u = 3.080e-03  F = 426.7281  d_tip = 0.033  a = 0.0026  H/Hc =     0.03  stagg = 5  SNES=-5
+  step 309  u = 3.090e-03  F = 428.0528  d_tip = 0.033  a = 0.0027  H/Hc =     0.03  stagg = 6  SNES=-5
+  step 310  u = 3.100e-03  F = 429.3769  d_tip = 0.033  a = 0.0027  H/Hc =     0.03  stagg = 6
+  step 311  u = 3.110e-03  F = 430.7003  d_tip = 0.033  a = 0.0027  H/Hc =     0.03  stagg = 6
+  step 312  u = 3.120e-03  F = 432.0232  d_tip = 0.034  a = 0.0028  H/Hc =     0.03  stagg = 6
+  step 313  u = 3.130e-03  F = 433.3454  d_tip = 0.034  a = 0.0028  H/Hc =     0.03  stagg = 6  SNES=-5
+  step 314  u = 3.140e-03  F = 434.6671  d_tip = 0.034  a = 0.0028  H/Hc =     0.03  stagg = 6
+  step 315  u = 3.150e-03  F = 435.9881  d_tip = 0.034  a = 0.0029  H/Hc =     0.03  stagg = 6
+  step 316  u = 3.160e-03  F = 437.3085  d_tip = 0.035  a = 0.0029  H/Hc =     0.03  stagg = 6
+  step 317  u = 3.170e-03  F = 438.6283  d_tip = 0.035  a = 0.0030  H/Hc =     0.03  stagg = 6
+  step 318  u = 3.180e-03  F = 439.9475  d_tip = 0.035  a = 0.0030  H/Hc =     0.03  stagg = 6
+  step 319  u = 3.190e-03  F = 441.2660  d_tip = 0.035  a = 0.0030  H/Hc =     0.03  stagg = 6
+  step 320  u = 3.200e-03  F = 442.5839  d_tip = 0.036  a = 0.0031  H/Hc =     0.03  stagg = 6
+  step 321  u = 3.210e-03  F = 443.9012  d_tip = 0.036  a = 0.0031  H/Hc =     0.03  stagg = 6
+  step 322  u = 3.220e-03  F = 445.2179  d_tip = 0.036  a = 0.0031  H/Hc =     0.03  stagg = 6
+  step 323  u = 3.230e-03  F = 446.5339  d_tip = 0.036  a = 0.0032  H/Hc =     0.03  stagg = 6
+  step 324  u = 3.240e-03  F = 447.8493  d_tip = 0.037  a = 0.0032  H/Hc =     0.03  stagg = 6
+  step 325  u = 3.250e-03  F = 449.1641  d_tip = 0.037  a = 0.0033  H/Hc =     0.03  stagg = 6
+  step 326  u = 3.260e-03  F = 450.4782  d_tip = 0.037  a = 0.0033  H/Hc =     0.03  stagg = 6  SNES=-5
+  step 327  u = 3.270e-03  F = 451.7917  d_tip = 0.037  a = 0.0033  H/Hc =     0.03  stagg = 6
+  step 328  u = 3.280e-03  F = 453.1045  d_tip = 0.038  a = 0.0034  H/Hc =     0.03  stagg = 6  SNES=-5
+  step 329  u = 3.290e-03  F = 454.4167  d_tip = 0.038  a = 0.0034  H/Hc =     0.03  stagg = 6  SNES=-5
+  step 330  u = 3.300e-03  F = 455.7283  d_tip = 0.038  a = 0.0035  H/Hc =     0.03  stagg = 6
+  step 331  u = 3.310e-03  F = 457.0392  d_tip = 0.038  a = 0.0035  H/Hc =     0.03  stagg = 6  SNES=-5
+  step 332  u = 3.320e-03  F = 458.3494  d_tip = 0.039  a = 0.0036  H/Hc =     0.03  stagg = 6
+  step 333  u = 3.330e-03  F = 459.6590  d_tip = 0.039  a = 0.0036  H/Hc =     0.03  stagg = 6
+  step 334  u = 3.340e-03  F = 460.9679  d_tip = 0.039  a = 0.0036  H/Hc =     0.04  stagg = 6  SNES=-5
+  step 335  u = 3.350e-03  F = 462.2762  d_tip = 0.039  a = 0.0037  H/Hc =     0.04  stagg = 6  SNES=-5
+  step 336  u = 3.360e-03  F = 463.5838  d_tip = 0.040  a = 0.0037  H/Hc =     0.04  stagg = 6  SNES=-5
+  step 337  u = 3.370e-03  F = 464.8908  d_tip = 0.040  a = 0.0038  H/Hc =     0.04  stagg = 6  SNES=-5
+  step 338  u = 3.380e-03  F = 466.1971  d_tip = 0.040  a = 0.0038  H/Hc =     0.04  stagg = 6  SNES=-5
+  step 339  u = 3.390e-03  F = 467.5027  d_tip = 0.040  a = 0.0039  H/Hc =     0.04  stagg = 6
+  step 340  u = 3.400e-03  F = 468.8076  d_tip = 0.041  a = 0.0039  H/Hc =     0.04  stagg = 6
+  step 341  u = 3.410e-03  F = 470.1119  d_tip = 0.041  a = 0.0040  H/Hc =     0.04  stagg = 6  SNES=-5
+  step 342  u = 3.420e-03  F = 471.4155  d_tip = 0.041  a = 0.0040  H/Hc =     0.04  stagg = 6  SNES=-5
+  step 343  u = 3.430e-03  F = 472.7184  d_tip = 0.041  a = 0.0041  H/Hc =     0.04  stagg = 6  SNES=-5
+  step 344  u = 3.440e-03  F = 474.0206  d_tip = 0.042  a = 0.0041  H/Hc =     0.04  stagg = 6  SNES=-5
+  step 345  u = 3.450e-03  F = 475.3221  d_tip = 0.042  a = 0.0042  H/Hc =     0.04  stagg = 6
+  step 346  u = 3.460e-03  F = 476.6230  d_tip = 0.042  a = 0.0042  H/Hc =     0.04  stagg = 6
+  step 347  u = 3.470e-03  F = 477.9232  d_tip = 0.043  a = 0.0043  H/Hc =     0.04  stagg = 6  SNES=-5
+  step 348  u = 3.480e-03  F = 479.2227  d_tip = 0.043  a = 0.0043  H/Hc =     0.04  stagg = 6  SNES=-5
+  step 349  u = 3.490e-03  F = 480.5214  d_tip = 0.043  a = 0.0044  H/Hc =     0.04  stagg = 6
+  step 350  u = 3.500e-03  F = 481.8195  d_tip = 0.043  a = 0.0044  H/Hc =     0.04  stagg = 6
+  step 351  u = 3.510e-03  F = 483.1169  d_tip = 0.044  a = 0.0045  H/Hc =     0.04  stagg = 6
+  step 352  u = 3.520e-03  F = 484.4136  d_tip = 0.044  a = 0.0045  H/Hc =     0.04  stagg = 6  SNES=-5
+  step 353  u = 3.530e-03  F = 485.7096  d_tip = 0.044  a = 0.0046  H/Hc =     0.04  stagg = 6
+  step 354  u = 3.540e-03  F = 487.0049  d_tip = 0.044  a = 0.0046  H/Hc =     0.04  stagg = 6  SNES=-5
+  step 355  u = 3.550e-03  F = 488.2995  d_tip = 0.045  a = 0.0047  H/Hc =     0.04  stagg = 6  SNES=-5
+  step 356  u = 3.560e-03  F = 489.5933  d_tip = 0.045  a = 0.0047  H/Hc =     0.04  stagg = 6
+  step 357  u = 3.570e-03  F = 490.8865  d_tip = 0.045  a = 0.0048  H/Hc =     0.04  stagg = 6
+  step 358  u = 3.580e-03  F = 492.1789  d_tip = 0.046  a = 0.0048  H/Hc =     0.04  stagg = 7
+  step 359  u = 3.590e-03  F = 493.4706  d_tip = 0.046  a = 0.0049  H/Hc =     0.04  stagg = 7  SNES=-5
+  step 360  u = 3.600e-03  F = 494.7616  d_tip = 0.046  a = 0.0049  H/Hc =     0.04  stagg = 7
+  step 361  u = 3.610e-03  F = 496.0519  d_tip = 0.046  a = 0.0050  H/Hc =     0.04  stagg = 7  SNES=-5
+  step 362  u = 3.620e-03  F = 497.3414  d_tip = 0.047  a = 0.0051  H/Hc =     0.04  stagg = 7
+  step 363  u = 3.630e-03  F = 498.6302  d_tip = 0.047  a = 0.0051  H/Hc =     0.04  stagg = 7  SNES=-5
+  step 364  u = 3.640e-03  F = 499.9183  d_tip = 0.047  a = 0.0052  H/Hc =     0.04  stagg = 7
+  step 365  u = 3.650e-03  F = 501.2056  d_tip = 0.048  a = 0.0052  H/Hc =     0.04  stagg = 7  SNES=-5
+  step 366  u = 3.660e-03  F = 502.4922  d_tip = 0.048  a = 0.0053  H/Hc =     0.04  stagg = 7
+  step 367  u = 3.670e-03  F = 503.7781  d_tip = 0.048  a = 0.0053  H/Hc =     0.04  stagg = 7
+  step 368  u = 3.680e-03  F = 505.0632  d_tip = 0.049  a = 0.0054  H/Hc =     0.04  stagg = 7
+  step 369  u = 3.690e-03  F = 506.3476  d_tip = 0.049  a = 0.0055  H/Hc =     0.04  stagg = 7
+  step 370  u = 3.700e-03  F = 507.6312  d_tip = 0.049  a = 0.0055  H/Hc =     0.04  stagg = 7
+  step 371  u = 3.710e-03  F = 508.9141  d_tip = 0.049  a = 0.0056  H/Hc =     0.04  stagg = 7
+  step 372  u = 3.720e-03  F = 510.1962  d_tip = 0.050  a = 0.0056  H/Hc =     0.04  stagg = 7  SNES=-5
+  step 373  u = 3.730e-03  F = 511.4776  d_tip = 0.050  a = 0.0057  H/Hc =     0.05  stagg = 7
+  step 374  u = 3.740e-03  F = 512.7582  d_tip = 0.050  a = 0.0058  H/Hc =     0.05  stagg = 7  SNES=-5
+  step 375  u = 3.750e-03  F = 514.0381  d_tip = 0.051  a = 0.0058  H/Hc =     0.05  stagg = 7  SNES=-5
+  step 376  u = 3.760e-03  F = 515.3171  d_tip = 0.051  a = 0.0059  H/Hc =     0.05  stagg = 7  SNES=-5
+  step 377  u = 3.770e-03  F = 516.5955  d_tip = 0.051  a = 0.0060  H/Hc =     0.05  stagg = 7
+  step 378  u = 3.780e-03  F = 517.8730  d_tip = 0.052  a = 0.0060  H/Hc =     0.05  stagg = 7
+  step 379  u = 3.790e-03  F = 519.1498  d_tip = 0.052  a = 0.0061  H/Hc =     0.05  stagg = 7  SNES=-5
+  step 380  u = 3.800e-03  F = 520.4258  d_tip = 0.052  a = 0.0062  H/Hc =     0.05  stagg = 7
+  step 381  u = 3.810e-03  F = 521.7010  d_tip = 0.053  a = 0.0062  H/Hc =     0.05  stagg = 7  SNES=-5
+  step 382  u = 3.820e-03  F = 522.9754  d_tip = 0.053  a = 0.0063  H/Hc =     0.05  stagg = 7  SNES=-5
+  step 383  u = 3.830e-03  F = 524.2490  d_tip = 0.053  a = 0.0064  H/Hc =     0.05  stagg = 7  SNES=-5
+  step 384  u = 3.840e-03  F = 525.5219  d_tip = 0.054  a = 0.0064  H/Hc =     0.05  stagg = 7  SNES=-5
+  step 385  u = 3.850e-03  F = 526.7940  d_tip = 0.054  a = 0.0065  H/Hc =     0.05  stagg = 7
+  step 386  u = 3.860e-03  F = 528.0653  d_tip = 0.054  a = 0.0066  H/Hc =     0.05  stagg = 7
+  step 387  u = 3.870e-03  F = 529.3357  d_tip = 0.055  a = 0.0066  H/Hc =     0.05  stagg = 7  SNES=-5
+  step 388  u = 3.880e-03  F = 530.6054  d_tip = 0.055  a = 0.0067  H/Hc =     0.05  stagg = 7  SNES=-5
+  step 389  u = 3.890e-03  F = 531.8743  d_tip = 0.055  a = 0.0068  H/Hc =     0.05  stagg = 7  SNES=-5
+  step 390  u = 3.900e-03  F = 533.1424  d_tip = 0.055  a = 0.0068  H/Hc =     0.05  stagg = 7  SNES=-5
+  step 391  u = 3.910e-03  F = 534.4096  d_tip = 0.056  a = 0.0069  H/Hc =     0.05  stagg = 7  SNES=-5
+  step 392  u = 3.920e-03  F = 535.6761  d_tip = 0.056  a = 0.0070  H/Hc =     0.05  stagg = 7  SNES=-5
+  step 393  u = 3.930e-03  F = 536.9417  d_tip = 0.056  a = 0.0071  H/Hc =     0.05  stagg = 7
+  step 394  u = 3.940e-03  F = 538.2065  d_tip = 0.057  a = 0.0071  H/Hc =     0.05  stagg = 8  SNES=-5
+  step 395  u = 3.950e-03  F = 539.4705  d_tip = 0.057  a = 0.0072  H/Hc =     0.05  stagg = 8
+  step 396  u = 3.960e-03  F = 540.7336  d_tip = 0.058  a = 0.0073  H/Hc =     0.05  stagg = 8  SNES=-5
+  step 397  u = 3.970e-03  F = 541.9960  d_tip = 0.058  a = 0.0074  H/Hc =     0.05  stagg = 8
+  step 398  u = 3.980e-03  F = 543.2575  d_tip = 0.058  a = 0.0074  H/Hc =     0.05  stagg = 8  SNES=-5
+  step 399  u = 3.990e-03  F = 544.5182  d_tip = 0.059  a = 0.0075  H/Hc =     0.05  stagg = 8
+  step 400  u = 4.000e-03  F = 545.7780  d_tip = 0.059  a = 0.0076  H/Hc =     0.05  stagg = 8
+  step 401  u = 4.010e-03  F = 547.0370  d_tip = 0.059  a = 0.0077  H/Hc =     0.05  stagg = 8
+  step 402  u = 4.020e-03  F = 548.2951  d_tip = 0.060  a = 0.0077  H/Hc =     0.05  stagg = 8  SNES=-5
+  step 403  u = 4.030e-03  F = 549.5524  d_tip = 0.060  a = 0.0078  H/Hc =     0.05  stagg = 8
+  step 404  u = 4.040e-03  F = 550.8089  d_tip = 0.060  a = 0.0079  H/Hc =     0.05  stagg = 8
+  step 405  u = 4.050e-03  F = 552.0644  d_tip = 0.061  a = 0.0080  H/Hc =     0.05  stagg = 8  SNES=-5
+  step 406  u = 4.060e-03  F = 553.3192  d_tip = 0.061  a = 0.0081  H/Hc =     0.06  stagg = 8
+  step 407  u = 4.070e-03  F = 554.5730  d_tip = 0.061  a = 0.0081  H/Hc =     0.06  stagg = 8  SNES=-5
+  step 408  u = 4.080e-03  F = 555.8260  d_tip = 0.062  a = 0.0082  H/Hc =     0.06  stagg = 8  SNES=-5
+  step 409  u = 4.090e-03  F = 557.0782  d_tip = 0.062  a = 0.0083  H/Hc =     0.06  stagg = 8  SNES=-5
+  step 410  u = 4.100e-03  F = 558.3294  d_tip = 0.062  a = 0.0084  H/Hc =     0.06  stagg = 8
+  step 411  u = 4.110e-03  F = 559.5798  d_tip = 0.063  a = 0.0085  H/Hc =     0.06  stagg = 8  SNES=-5
+  step 412  u = 4.120e-03  F = 560.8293  d_tip = 0.063  a = 0.0086  H/Hc =     0.06  stagg = 8  SNES=-5
+  step 413  u = 4.130e-03  F = 562.0779  d_tip = 0.064  a = 0.0086  H/Hc =     0.06  stagg = 8  SNES=-5
+  step 414  u = 4.140e-03  F = 563.3257  d_tip = 0.064  a = 0.0087  H/Hc =     0.06  stagg = 8  SNES=-5
+  step 415  u = 4.150e-03  F = 564.5725  d_tip = 0.064  a = 0.0088  H/Hc =     0.06  stagg = 8  SNES=-5
+  step 416  u = 4.160e-03  F = 565.8184  d_tip = 0.065  a = 0.0089  H/Hc =     0.06  stagg = 8  SNES=-5
+  step 417  u = 4.170e-03  F = 567.0635  d_tip = 0.065  a = 0.0090  H/Hc =     0.06  stagg = 8  SNES=-5
+  step 418  u = 4.180e-03  F = 568.3076  d_tip = 0.065  a = 0.0091  H/Hc =     0.06  stagg = 8  SNES=-5
+  step 419  u = 4.190e-03  F = 569.5509  d_tip = 0.066  a = 0.0092  H/Hc =     0.06  stagg = 8
+  step 420  u = 4.200e-03  F = 570.7932  d_tip = 0.066  a = 0.0093  H/Hc =     0.06  stagg = 8  SNES=-5
+  step 421  u = 4.210e-03  F = 572.0346  d_tip = 0.067  a = 0.0094  H/Hc =     0.06  stagg = 9
+  step 422  u = 4.220e-03  F = 573.2751  d_tip = 0.067  a = 0.0094  H/Hc =     0.06  stagg = 9
+  step 423  u = 4.230e-03  F = 574.5146  d_tip = 0.067  a = 0.0095  H/Hc =     0.06  stagg = 9  SNES=-5
+  step 424  u = 4.240e-03  F = 575.7533  d_tip = 0.068  a = 0.0096  H/Hc =     0.06  stagg = 9
+  step 425  u = 4.250e-03  F = 576.9910  d_tip = 0.068  a = 0.0097  H/Hc =     0.06  stagg = 9
+  step 426  u = 4.260e-03  F = 578.2277  d_tip = 0.069  a = 0.0098  H/Hc =     0.06  stagg = 9  SNES=-5
+  step 427  u = 4.270e-03  F = 579.4635  d_tip = 0.069  a = 0.0099  H/Hc =     0.06  stagg = 9  SNES=-5
+  step 428  u = 4.280e-03  F = 580.6984  d_tip = 0.069  a = 0.0100  H/Hc =     0.06  stagg = 9  SNES=-5
+  step 429  u = 4.290e-03  F = 581.9324  d_tip = 0.070  a = 0.0101  H/Hc =     0.06  stagg = 9  SNES=-5
+  step 430  u = 4.300e-03  F = 583.1653  d_tip = 0.070  a = 0.0102  H/Hc =     0.06  stagg = 9  SNES=-5
+  step 431  u = 4.310e-03  F = 584.3973  d_tip = 0.071  a = 0.0103  H/Hc =     0.06  stagg = 9  SNES=-5
+  step 432  u = 4.320e-03  F = 585.6284  d_tip = 0.071  a = 0.0104  H/Hc =     0.06  stagg = 9  SNES=-5
+  step 433  u = 4.330e-03  F = 586.8585  d_tip = 0.071  a = 0.0105  H/Hc =     0.06  stagg = 9  SNES=-5
+  step 434  u = 4.340e-03  F = 588.0876  d_tip = 0.072  a = 0.0106  H/Hc =     0.06  stagg = 9  SNES=-5
+  step 435  u = 4.350e-03  F = 589.3157  d_tip = 0.072  a = 0.0107  H/Hc =     0.07  stagg = 9  SNES=-5
+  step 436  u = 4.360e-03  F = 590.5429  d_tip = 0.073  a = 0.0108  H/Hc =     0.07  stagg = 9
+  step 437  u = 4.370e-03  F = 591.7690  d_tip = 0.073  a = 0.0109  H/Hc =     0.07  stagg = 9  SNES=-5
+  step 438  u = 4.380e-03  F = 592.9942  d_tip = 0.073  a = 0.0110  H/Hc =     0.07  stagg = 9  SNES=-5
+  step 439  u = 4.390e-03  F = 594.2184  d_tip = 0.074  a = 0.0111  H/Hc =     0.07  stagg = 9  SNES=-5
+  step 440  u = 4.400e-03  F = 595.4416  d_tip = 0.074  a = 0.0112  H/Hc =     0.07  stagg = 9  SNES=-5
+  step 441  u = 4.410e-03  F = 596.6637  d_tip = 0.075  a = 0.0113  H/Hc =     0.07  stagg = 9  SNES=-5
+  step 442  u = 4.420e-03  F = 597.8849  d_tip = 0.075  a = 0.0114  H/Hc =     0.07  stagg = 10  SNES=-5
+  step 443  u = 4.430e-03  F = 599.1050  d_tip = 0.076  a = 0.0115  H/Hc =     0.07  stagg = 10  SNES=-5
+  step 444  u = 4.440e-03  F = 600.3241  d_tip = 0.076  a = 0.0117  H/Hc =     0.07  stagg = 10  SNES=-5
+  step 445  u = 4.450e-03  F = 601.5422  d_tip = 0.076  a = 0.0118  H/Hc =     0.07  stagg = 10  SNES=-5
+  step 446  u = 4.460e-03  F = 602.7592  d_tip = 0.077  a = 0.0119  H/Hc =     0.07  stagg = 10  SNES=-5
+  step 447  u = 4.470e-03  F = 603.9752  d_tip = 0.077  a = 0.0120  H/Hc =     0.07  stagg = 10  SNES=-5
+  step 448  u = 4.480e-03  F = 605.1902  d_tip = 0.078  a = 0.0121  H/Hc =     0.07  stagg = 10  SNES=-5
+  step 449  u = 4.490e-03  F = 606.4040  d_tip = 0.078  a = 0.0122  H/Hc =     0.07  stagg = 10  SNES=-5
+  step 450  u = 4.500e-03  F = 607.6169  d_tip = 0.079  a = 0.0123  H/Hc =     0.07  stagg = 10  SNES=-5
+  step 451  u = 4.510e-03  F = 608.8287  d_tip = 0.079  a = 0.0124  H/Hc =     0.07  stagg = 10  SNES=-5
+  step 452  u = 4.520e-03  F = 610.0394  d_tip = 0.080  a = 0.0126  H/Hc =     0.07  stagg = 10  SNES=-5
+  step 453  u = 4.530e-03  F = 611.2490  d_tip = 0.080  a = 0.0127  H/Hc =     0.07  stagg = 10  SNES=-5
+  step 454  u = 4.540e-03  F = 612.4575  d_tip = 0.081  a = 0.0128  H/Hc =     0.07  stagg = 10  SNES=-5
+  step 455  u = 4.550e-03  F = 613.6649  d_tip = 0.081  a = 0.0129  H/Hc =     0.07  stagg = 10  SNES=-5
+  step 456  u = 4.560e-03  F = 614.8713  d_tip = 0.081  a = 0.0130  H/Hc =     0.07  stagg = 10  SNES=-5
+  step 457  u = 4.570e-03  F = 616.0765  d_tip = 0.082  a = 0.0131  H/Hc =     0.07  stagg = 10  SNES=-5
+  step 458  u = 4.580e-03  F = 617.2806  d_tip = 0.082  a = 0.0133  H/Hc =     0.07  stagg = 11  SNES=-5
+  step 459  u = 4.590e-03  F = 618.4836  d_tip = 0.083  a = 0.0134  H/Hc =     0.08  stagg = 11  SNES=-5
+  step 460  u = 4.600e-03  F = 619.6855  d_tip = 0.083  a = 0.0135  H/Hc =     0.08  stagg = 11  SNES=-5
+  step 461  u = 4.610e-03  F = 620.8863  d_tip = 0.084  a = 0.0136  H/Hc =     0.08  stagg = 11  SNES=-5
+  step 462  u = 4.620e-03  F = 622.0859  d_tip = 0.084  a = 0.0138  H/Hc =     0.08  stagg = 11  SNES=-5
+  step 463  u = 4.630e-03  F = 623.2843  d_tip = 0.085  a = 0.0139  H/Hc =     0.08  stagg = 11  SNES=-5
+  step 464  u = 4.640e-03  F = 624.4816  d_tip = 0.085  a = 0.0140  H/Hc =     0.08  stagg = 11  SNES=-5
+  step 465  u = 4.650e-03  F = 625.6777  d_tip = 0.086  a = 0.0141  H/Hc =     0.08  stagg = 11  SNES=-5
+  step 466  u = 4.660e-03  F = 626.8727  d_tip = 0.086  a = 0.0143  H/Hc =     0.08  stagg = 11  SNES=-5
+  step 467  u = 4.670e-03  F = 628.0664  d_tip = 0.087  a = 0.0144  H/Hc =     0.08  stagg = 11  SNES=-5
+  step 468  u = 4.680e-03  F = 629.2590  d_tip = 0.087  a = 0.0145  H/Hc =     0.08  stagg = 11  SNES=-5
+  step 469  u = 4.690e-03  F = 630.4504  d_tip = 0.088  a = 0.0147  H/Hc =     0.08  stagg = 11  SNES=-5
+  step 470  u = 4.700e-03  F = 631.6405  d_tip = 0.088  a = 0.0148  H/Hc =     0.08  stagg = 11  SNES=-5
+  step 471  u = 4.710e-03  F = 632.8294  d_tip = 0.089  a = 0.0149  H/Hc =     0.08  stagg = 12  SNES=-5
+  step 472  u = 4.720e-03  F = 634.0171  d_tip = 0.089  a = 0.0151  H/Hc =     0.08  stagg = 12  SNES=-5
+  step 473  u = 4.730e-03  F = 635.2036  d_tip = 0.090  a = 0.0152  H/Hc =     0.08  stagg = 12  SNES=-5
+  step 474  u = 4.740e-03  F = 636.3888  d_tip = 0.090  a = 0.0153  H/Hc =     0.08  stagg = 12  SNES=-5
+  step 475  u = 4.750e-03  F = 637.5727  d_tip = 0.091  a = 0.0155  H/Hc =     0.08  stagg = 12  SNES=-5
+  step 476  u = 4.760e-03  F = 638.7554  d_tip = 0.092  a = 0.0156  H/Hc =     0.08  stagg = 12  SNES=-5
+  step 477  u = 4.770e-03  F = 639.9368  d_tip = 0.092  a = 0.0158  H/Hc =     0.08  stagg = 12  SNES=-5
+  step 478  u = 4.780e-03  F = 641.1169  d_tip = 0.093  a = 0.0159  H/Hc =     0.08  stagg = 12  SNES=-5
+  step 479  u = 4.790e-03  F = 642.2957  d_tip = 0.093  a = 0.0160  H/Hc =     0.08  stagg = 12  SNES=-5
+  step 480  u = 4.800e-03  F = 643.4731  d_tip = 0.094  a = 0.0162  H/Hc =     0.09  stagg = 12  SNES=-5
+  step 481  u = 4.810e-03  F = 644.6493  d_tip = 0.094  a = 0.0163  H/Hc =     0.09  stagg = 13  SNES=-5
+  step 482  u = 4.820e-03  F = 645.8240  d_tip = 0.095  a = 0.0165  H/Hc =     0.09  stagg = 13  SNES=-5
+  step 483  u = 4.830e-03  F = 646.9975  d_tip = 0.095  a = 0.0166  H/Hc =     0.09  stagg = 13  SNES=-5
+  step 484  u = 4.840e-03  F = 648.1695  d_tip = 0.096  a = 0.0168  H/Hc =     0.09  stagg = 13  SNES=-5
+  step 485  u = 4.850e-03  F = 649.3402  d_tip = 0.097  a = 0.0169  H/Hc =     0.09  stagg = 13  SNES=-5
+  step 486  u = 4.860e-03  F = 650.5095  d_tip = 0.097  a = 0.0171  H/Hc =     0.09  stagg = 13  SNES=-5
+  step 487  u = 4.870e-03  F = 651.6773  d_tip = 0.098  a = 0.0172  H/Hc =     0.09  stagg = 13  SNES=-5
+  step 488  u = 4.880e-03  F = 652.8437  d_tip = 0.098  a = 0.0174  H/Hc =     0.09  stagg = 13  SNES=-5
+  step 489  u = 4.890e-03  F = 654.0087  d_tip = 0.099  a = 0.0175  H/Hc =     0.09  stagg = 13  SNES=-5
+  step 490  u = 4.900e-03  F = 655.1722  d_tip = 0.100  a = 0.0177  H/Hc =     0.09  stagg = 14  SNES=-5
+  step 491  u = 4.910e-03  F = 656.3342  d_tip = 0.100  a = 0.0179  H/Hc =     0.09  stagg = 14  SNES=-5
+  step 492  u = 4.920e-03  F = 657.4947  d_tip = 0.101  a = 0.0180  H/Hc =     0.09  stagg = 14  SNES=-5
+  step 493  u = 4.930e-03  F = 658.6537  d_tip = 0.101  a = 0.0182  H/Hc =     0.09  stagg = 14  SNES=-5
+  step 494  u = 4.940e-03  F = 659.8111  d_tip = 0.102  a = 0.0183  H/Hc =     0.09  stagg = 14  SNES=-5
+  step 495  u = 4.950e-03  F = 660.9670  d_tip = 0.103  a = 0.0185  H/Hc =     0.09  stagg = 14  SNES=-5
+  step 496  u = 4.960e-03  F = 662.1213  d_tip = 0.103  a = 0.0187  H/Hc =     0.09  stagg = 14  SNES=-5
+  step 497  u = 4.970e-03  F = 663.2739  d_tip = 0.104  a = 0.0188  H/Hc =     0.09  stagg = 15  SNES=-5
+  step 498  u = 4.980e-03  F = 664.4250  d_tip = 0.104  a = 0.0190  H/Hc =     0.10  stagg = 15  SNES=-5
+  step 499  u = 4.990e-03  F = 665.5744  d_tip = 0.105  a = 0.0192  H/Hc =     0.10  stagg = 15  SNES=-5
+  step 500  u = 5.000e-03  F = 666.7221  d_tip = 0.106  a = 0.0193  H/Hc =     0.10  stagg = 15  SNES=-5
+  step 501  u = 5.010e-03  F = 667.8681  d_tip = 0.106  a = 0.0195  H/Hc =     0.10  stagg = 15  SNES=-5
+  step 502  u = 5.020e-03  F = 669.0123  d_tip = 0.107  a = 0.0197  H/Hc =     0.10  stagg = 15  SNES=-5
+  step 503  u = 5.030e-03  F = 670.1548  d_tip = 0.108  a = 0.0199  H/Hc =     0.10  stagg = 16  SNES=-5
+[0]PETSC ERROR: ------------------------------------------------------------------------
+[0]PETSC ERROR: Caught signal number 15 Terminate: Some process (or the batch system) has told this process to end
+[0]PETSC ERROR: Try option -start_in_debugger or -on_error_attach_debugger
+[0]PETSC ERROR: or see https://petsc.org/release/faq/#valgrind and https://petsc.org/release/faq/
+[0]PETSC ERROR: configure using --with-debugging=yes, recompile, link, and run 
+[0]PETSC ERROR: to get more information on the crash.
+Abort(59) on node 0 (rank 0 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 59) - process 0
+=== EXIT=124 2026-12-11T07:03:07Z
