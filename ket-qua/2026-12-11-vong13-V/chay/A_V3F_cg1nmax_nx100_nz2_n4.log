@@ -482,3 +482,16 @@ model=AT2  ell=0.01 mm  nx=100  h=0.0100 mm  h/ell=1.00  nz=2  t=0.0200 mm  --zb
 [0]PETSC ERROR: to get more information on the crash.
 Abort(59) on node 0 (rank 0 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 59) - process 0
 === EXIT=124 2026-12-11T17:20:53Z thoi gian chang 20100 s
+=== CHANG 2 2026-12-11T21:26:16Z --resume benchmark_A3D.py 4 nhan (GitHub Actions)
+=== MAY: 4 nhan;  AMD EPYC 9V74 80-Core Processor
+=== DOLFINx 0.12.0 PETSc (3, 26, 1)
+=== ARGS: --model AT2 --ell 0.01 --grip clamp --split amor3d --E 210000 --nu 0.3 --Gc 2.7 --n1 100 --u1 0.001 --load tension --steps 800 --umax 0.008 --notch geom --nx 100 --nz 2 --zbc free --hspace cg1nmax
+--------------------------------------------------------------------------
+Sorry!  You were supposed to get help about:
+    prte-rmaps-base:alloc-error
+But I couldn't open the help file:
+    /usr/lib/x86_64-linux-gnu/pmix2/share/pmix/help-prte-rmaps-base.txt: No such file or directory
+    /usr/lib/x86_64-linux-gnu/prrte3/share/prte/help-prte-rmaps-base.txt: No such file or directory.
+Sorry!
+--------------------------------------------------------------------------
+ === EXIT=1 2026-12-11T21:26:16Z thoi gian chang 0 s
