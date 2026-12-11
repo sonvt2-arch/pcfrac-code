@@ -50,3 +50,9 @@ job hồi quy (main cũ vs nhánh, 40 bước, dg0 + cg1nmax, so từng byte loa
 - 11/12 16:30Z: thẻ `dolfinx:stable` đổi sang bản mới giữa run (mất `mesh.create_cell_partitioner`) → 4/5 ca EXIT=1 ngay khi
   dựng lưới; chỉ U13_MO_cg1nmean chạy (ảnh cũ). Ghim digest 0.11.0.post0 (như `MOI-TRUONG-anh-container.md`), chạy lại 4 ca:
   run 48824567197. Không đổi ca, args, cách đo hay phán quyết.
+- 11/12 21:10Z (trước khi có cg1nmax monolithic): U13_MO_dg0 có bước cứu 584–594 (SNES=−5, hết 100 vòng) TRONG cửa sổ
+  đỉnh (F 760→768) → theo quy tắc trên DG0 không tính "monolithic qua đỉnh". Kích hoạt dự phòng đã ghi: cờ mới
+  `--bo-giai stag-omega --omega 1.5` (d_{k+1} = clip(d_k + ω(d̃ − d_k), d_n, 1), d̃ giải với cận dưới d_n; H = max(H_n, Π_S ψ0+(u_k))).
+  Ca `U13_OM_<S>`, S ∈ {dg0, cg1nmax, cg1nmean, cg1l2}, cùng args; e_S^om so DG0^om; phán quyết bền/lẫn/đổ áp CÙNG quy tắc
+  cho họ stag-omega (thay cho monolithic). Monolithic vẫn báo kèm (e so DG0^mo, nêu rõ đỉnh DG0^mo do bước cứu).
+  Run 48876070983 (kèm hồi quy byte của nhánh có cờ mới).
