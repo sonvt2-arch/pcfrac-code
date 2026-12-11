@@ -60,3 +60,6 @@ không đổi đỉnh mọi sơ đồ (|Δ_cyc| < 0,5 %), G2 sai (cg1 không l�
 ## Theo dõi (thêm sau, không đổi nội dung trên)
 - 11/12 ~11:20Z: hồi quy `--duong-tai` TRÙNG TỪNG BYTE (dg0, cg1nmax, loaddisp + H-INVARIANT), khói EXIT=0, đường u
   đúng 5→0→5 µm rồi tiếp đường cũ (`hoi-quy/ket-luan.txt`) → gộp nhánh vào main → kích hoạt 5 ca (chay-noi-11D.yml).
+- 11/12 21:57Z: run 48772190833 (dispatch trên :stable, chưa có job nào chạy) bị tôi huỷ vì ảnh :stable lên dolfinx 0.12;
+  dispatch lại trên main ebf0d9c (ghim dolfinx v0.11.0, cùng phiên bản với các tham chiếu): run 48884108113. Hồi quy
+  `--duong-tai` (so cũ/mới trong cùng container) không bị ảnh hưởng.
