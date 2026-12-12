@@ -733,3 +733,47 @@ model=AT2  ell=0.01 mm  nx=100  h=0.0100 mm  h/ell=1.00  nz=2  t=0.0200 mm  --zb
 [0]PETSC ERROR: to get more information on the crash.
 Abort(59) on node 0 (rank 0 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 59) - process 0
 === EXIT=124 2026-12-12T08:59:43Z thoi gian chang 20100 s
+=== CHANG 3 2026-12-12T14:01:45Z --resume benchmark_A3D.py 4 nhan (GitHub Actions)
+=== MAY: 4 nhan;  AMD EPYC 7763 64-Core Processor
+=== DOLFINx 0.11.0.post0 PETSc (3, 25, 1)
+=== ARGS: --model AT2 --ell 0.01 --grip clamp --split amor3d --E 210000 --nu 0.3 --Gc 2.7 --n1 100 --u1 0.001 --load tension --steps 800 --umax 0.008 --notch geom --nx 100 --nz 2 --zbc free --hspace dg0
+  BENCHMARK P3D (tam mong 3D, hex Q1)  dolfinx 0.11.0.post0
+model=AT2  ell=0.01 mm  nx=100  h=0.0100 mm  h/ell=1.00  nz=2  t=0.0200 mm  --zbc free
+  ramp: 100 fine steps to 1.000e-03, then 700 steps to 8.000e-03
+  KHIA: --notch geom  khe hinh hoc dun z, 50x3 nut nhan doi tren y = 0.5, x < 0.5 (ban sao y + 1e-08); khong dat d = 1
+  LUOI: hex Q1  so phan tu = 20000  so dinh = 30753
+  KHONG GIAN H: --hspace dg0
+  PHEP TACH NANG LUONG: --split amor (Amor 3D, K = lambda + 2mu/3)
+  DIEU KIEN NGAM: --grip clamp;  z: --zbc free  (mat z tu do -- chi chan doan)
+  NOTCH DOFS (toan cuc) = 0   (mong doi 0)
+  damage threshold H_crit = 1.3500e+02
+  RESUME: chay tiep tu buoc 691 (diem kiem buoc 690)
+  step 691  u = 6.910e-03  F = 785.4441  d_tip = 0.257  a = 0.0584  H/Hc =     0.26  stagg = 39  t = 381s
+  step 692  u = 6.920e-03  F = 786.1140  d_tip = 0.260  a = 0.0590  H/Hc =     0.26  stagg = 41  t = 789s
+  step 693  u = 6.930e-03  F = 786.7674  d_tip = 0.263  a = 0.0596  H/Hc =     0.27  stagg = 43  t = 1215s
+  step 694  u = 6.940e-03  F = 787.4022  d_tip = 0.266  a = 0.0602  H/Hc =     0.27  stagg = 45  t = 1669s
+  step 695  u = 6.950e-03  F = 788.0160  d_tip = 0.270  a = 0.0608  H/Hc =     0.28  stagg = 48  t = 2153s
+  step 696  u = 6.960e-03  F = 788.6058  d_tip = 0.274  a = 0.0615  H/Hc =     0.28  stagg = 50  t = 2645s
+  step 697  u = 6.970e-03  F = 789.1667  d_tip = 0.278  a = 0.0622  H/Hc =     0.29  stagg = 54  t = 3185s
+  step 698  u = 6.980e-03  F = 789.6927  d_tip = 0.282  a = 0.0629  H/Hc =     0.29  stagg = 58  t = 3767s
+  step 699  u = 6.990e-03  F = 790.1762  d_tip = 0.287  a = 0.0637  H/Hc =     0.30  stagg = 63  t = 4399s
+  step 700  u = 7.000e-03  F = 790.6067  d_tip = 0.292  a = 0.0645  H/Hc =     0.31  stagg = 69  t = 5100s
+  step 701  u = 7.010e-03  F = 790.9665  d_tip = 0.298  a = 0.0655  H/Hc =     0.32  stagg = 78  t = 5889s
+  step 702  u = 7.020e-03  F = 791.2284  d_tip = 0.305  a = 0.0665  H/Hc =     0.33  stagg = 90  t = 6784s
+  step 703  u = 7.030e-03  F = 791.3440  d_tip = 0.314  a = 0.0678  H/Hc =     0.34  stagg = 110  t = 7890s
+  step 704  u = 7.040e-03  F = 791.2064  d_tip = 0.325  a = 0.0693  H/Hc =     0.36  stagg = 147  t = 9376s
+  step 705  u = 7.050e-03  F = 790.4009  d_tip = 0.342  a = 0.0717  H/Hc =     0.39  stagg = 200  t = 11423s
+  step 706  u = 7.060e-03  F = 724.5445  d_tip = 0.967  a = 0.1549  H/Hc =    31.88  stagg = 200  t = 13421s
+  step 707  u = 7.070e-03  F =   2.6016  d_tip = 0.997  a = 0.9142  H/Hc =   519.30  stagg = 177  t = 15317s
+  load has fallen below 25 % of peak -- stopping
+
+============================================================
+  model AT2   ell = 0.01 mm   3D hex nx=100 nz=2 t=0.02
+  PEAK LOAD = 791.3440 N/mm   at step 703 of 707
+  final load = 0.3 % of peak ; final d ahead = 0.997 ; crack extension = 0.9142 mm
+  wrote loaddisp_V3F_dg0_nx100_nz2_n4.txt
+============================================================
+  LAT z = 0.0100 (giua): 10251 nut -> damage_AT2_ell0.01.xdmf ; so nut d>0.9: 103
+  LAT z = 0.0000 (_z0): 10251 nut -> damage_AT2_ell0.01_z0.xdmf ; so nut d>0.9: 103
+  LAT z = 0.0200 (_zt): 10251 nut -> damage_AT2_ell0.01_zt.xdmf ; so nut d>0.9: 103
+=== EXIT=0 2026-12-12T18:17:08Z thoi gian chang 15322 s
