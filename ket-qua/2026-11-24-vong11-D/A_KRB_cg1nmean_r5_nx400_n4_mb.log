@@ -615,3 +615,40 @@ model=AT2  ell=0.01 mm  nx=400  h=0.0025 mm  h/ell=0.25
 [0]PETSC ERROR: to get more information on the crash.
 Abort(59) on node 0 (rank 0 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 59) - process 0
 === EXIT=124 2026-12-12T13:53:47Z
+=== CHANG 2 2026-12-12T15:20:17Z --resume (GitHub Actions)
+=== MAY: 4 nhan;  AMD EPYC 7763 64-Core Processor
+  w_c = 2Gc/ft = 1.54286 mm ; elastic limit = 1.667e-05 mm (92571x smaller)
+  ramp: 100 fine steps to 1.000e-03 (step 1.00e-05), then 700 steps to 8.000e-03 (step 1.00e-05)
+model=AT2  ell=0.01 mm  nx=400  h=0.0025 mm  h/ell=0.25
+  KHIA: --notch round  rho = 0.05 mm (20 h), 8000 o bi bo, 441 nut bien khia, 152000 o; det goc nho nhat / h^2 = 0.9988; khong dat d = 1
+  PHAN HOACH: --phanhoach mac-dinh --xao 0  nhan = 4  o so huu/ghost = [37893, 37894, 37896, 38317]/[369, 190, 182, 383]  thieu = 8012  crc = 9c67e71b  cot qua y=0.5 khac nhan = 1/400
+  LUOI: --cell quad  (tu giac Q1)  so phan tu = 152000  so dinh = 153001
+  NHIEU LUOI: --jitter 0 --seed 0   (tat)
+  KHONG GIAN H: --hspace cg1nmean   (psi+ tai nut cua TUNG phan tu ke, trung binh qua phan tu, H = max tung nut)
+  PHEP TACH NANG LUONG: --split amor
+  DIEU KIEN NGAM: --grip clamp  (u_x = 0 tren ca hai canh)
+  NOTCH DOFS (nhan 0, cuc bo) = 0   --notch round
+  damage threshold H_crit = 1.3500e+02 ; ft^2/(2E) = 2.9167e-05
+  RESUME: thu tu bac tu do khac, anh xa lai theo toa do
+  RESUME: chay tiep tu buoc 594 (diem kiem buoc 593)
+  step 594  u = 5.940e-03  F = 755.9323  d_tip = 0.186  a = 0.0399  H/Hc =     0.22  stagg = 51
+  step 595  u = 5.950e-03  F = 756.7945  d_tip = 0.189  a = 0.0403  H/Hc =     0.22  stagg = 57
+  step 596  u = 5.960e-03  F = 757.6224  d_tip = 0.191  a = 0.0408  H/Hc =     0.22  stagg = 65
+  step 597  u = 5.970e-03  F = 758.3992  d_tip = 0.195  a = 0.0414  H/Hc =     0.23  stagg = 78
+  step 598  u = 5.980e-03  F = 759.0839  d_tip = 0.199  a = 0.0420  H/Hc =     0.24  stagg = 103
+  step 599  u = 5.990e-03  F = 759.4947  d_tip = 0.205  a = 0.0430  H/Hc =     0.25  stagg = 200
+  step 600  u = 6.000e-03  F = 472.6887  d_tip = 1.000  a = 0.3399  H/Hc =  2113.71  stagg = 200  SNES=-5
+  step 601  u = 6.010e-03  F =   0.0340  d_tip = 1.000  a = 0.7854  H/Hc =  3057.31  stagg = 187
+  load has fallen below 25 % of peak -- stopping
+
+============================================================
+  model AT2   ell = 0.01 mm
+  PEAK LOAD = 759.4947 N/mm   at step 599 of 601
+  nominal peak stress = 759.4947 MPa   (f_t = 3.5 MPa)
+  expected for a half-ligament notch: 1.750 MPa
+  final load = 0.0 % of peak ; final d ahead of the tip = 1.000 ; crack extension = 0.7854 mm (78.5 ell)
+  fracture peak confirmed: load fell past 60 % and a crack ran
+  *** 115 of 601 steps had a failed damage solve
+  wrote loaddisp_KRB_cg1nmean_r5_nx400_n4_mb.txt
+============================================================
+=== EXIT=0 2026-12-12T17:35:54Z
