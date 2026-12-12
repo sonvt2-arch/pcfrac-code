@@ -1481,3 +1481,81 @@ model=AT2  ell=0.01 mm  nx=200  h=0.0050 mm  h/ell=0.50
 [0]PETSC ERROR: to get more information on the crash.
 Abort(59) on node 0 (rank 0 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 59) - process 0
 === EXIT=124 2026-12-12T07:52:37Z
+=== CHANG 2 2026-12-12T10:52:37Z --resume (GitHub Actions)
+=== MAY: 4 nhan;  AMD EPYC 7763 64-Core Processor
+  DUONG TAI CHU KY: u_A = 5.670000e-03 (buoc 567), do ve 0.000e+00 trong 50 buoc, tai lai trong 50 buoc (buoc 568-667); tong 900 buoc
+  w_c = 2Gc/ft = 1.54286 mm ; elastic limit = 1.667e-05 mm (92571x smaller)
+  ramp: 100 fine steps to 1.000e-03 (step 1.00e-05), then 700 steps to 8.000e-03 (step 1.00e-05)
+model=AT2  ell=0.01 mm  nx=200  h=0.0050 mm  h/ell=0.50
+  KHIA: --notch geom  khe hinh hoc, 100 nut nhan doi tren y = 0.5, x < 0.5 (ban sao y + 1e-08); khong dat d = 1
+  PHAN HOACH: --phanhoach mac-dinh --xao 0  nhan = 1  o so huu/ghost = [40000]/[0]  thieu = 0  crc = 27f1082d  cot qua y=0.5 khac nhan = 0/200
+  LUOI: --cell quad  (tu giac Q1)  so phan tu = 40000  so dinh = 40501
+  NHIEU LUOI: --jitter 0 --seed 0   (tat)
+  KHONG GIAN H: --hspace cg1   *** BAN TRUOC KHI SUA -- CHI DE DO TAT
+  PHEP TACH NANG LUONG: --split amor
+  DIEU KIEN NGAM: --grip clamp  (u_x = 0 tren ca hai canh)
+  NOTCH DOFS (nhan 0, cuc bo) = 0   --notch geom
+  damage threshold H_crit = 1.3500e+02 ; ft^2/(2E) = 2.9167e-05
+  RESUME: chay tiep tu buoc 728 (diem kiem buoc 727)
+  B NGUOI GHI (XUOI <- dung): nut tren n=72 f_gan(T)=0.000; nut duoi n=72 f_gan(B)=1.000; W=f_gan(B)-f_gan(T)=+1.000; nut tren mat n=9 ti le nguoi ghi o tren=1.000; ti le nguoi ghi phia x lon=0.941
+  B NGUOI GHI (NGUOC): nut tren n=72 f_gan(T)=1.000; nut duoi n=72 f_gan(B)=0.000; W=f_gan(B)-f_gan(T)=-1.000; nut tren mat n=9 ti le nguoi ghi o tren=0.000; ti le nguoi ghi phia x lon=0.052
+  step 728  u = 6.280e-03  F = 573.5547  d_tip = 1.000  a = 0.4714  H/Hc =   445.36  stagg = 199
+  B buoc 728: A_H=-9.963e-01 A_psiS=-9.999e-01 A_psiU=-9.998e-01 a_tip=0.00 ell tip=(nan,nan)
+  step 729  u = 6.290e-03  F = 574.1096  d_tip = 1.000  a = 0.4727  H/Hc =   445.36  stagg = 110
+  B buoc 729: A_H=-9.963e-01 A_psiS=-9.999e-01 A_psiU=-9.998e-01 a_tip=0.00 ell tip=(nan,nan)
+  step 730  u = 6.300e-03  F = 574.5943  d_tip = 1.000  a = 0.4735  H/Hc =   445.36  stagg = 142
+  B buoc 730: A_H=-9.963e-01 A_psiS=-9.999e-01 A_psiU=-9.998e-01 a_tip=0.00 ell tip=(nan,nan)
+  step 731  u = 6.310e-03  F = 569.8806  d_tip = 1.000  a = 0.4840  H/Hc =   445.36  stagg = 195
+  B buoc 731: A_H=-9.963e-01 A_psiS=-9.999e-01 A_psiU=-9.998e-01 a_tip=0.00 ell tip=(nan,nan)
+  step 732  u = 6.320e-03  F = 570.3012  d_tip = 1.000  a = 0.4849  H/Hc =   445.36  stagg = 185
+  B buoc 732: A_H=-9.963e-01 A_psiS=-9.999e-01 A_psiU=-9.998e-01 a_tip=0.00 ell tip=(nan,nan)
+  step 733  u = 6.330e-03  F = 565.4434  d_tip = 1.000  a = 0.4956  H/Hc =   445.36  stagg = 200
+  B buoc 733: A_H=-9.964e-01 A_psiS=-9.999e-01 A_psiU=-9.999e-01 a_tip=0.00 ell tip=(nan,nan)
+  step 734  u = 6.340e-03  F = 560.7626  d_tip = 1.000  a = 0.5058  H/Hc =   445.36  stagg = 200
+  B buoc 734: A_H=-9.964e-01 A_psiS=-9.999e-01 A_psiU=-9.999e-01 a_tip=0.00 ell tip=(nan,nan)
+  step 735  u = 6.350e-03  F = 561.0374  d_tip = 1.000  a = 0.5069  H/Hc =   445.36  stagg = 139
+  B buoc 735: A_H=-9.964e-01 A_psiS=-9.999e-01 A_psiU=-9.999e-01 a_tip=0.00 ell tip=(nan,nan)
+  step 736  u = 6.360e-03  F = 556.0688  d_tip = 1.000  a = 0.5176  H/Hc =   445.36  stagg = 200
+  B buoc 736: A_H=-9.965e-01 A_psiS=-9.999e-01 A_psiU=-9.999e-01 a_tip=0.00 ell tip=(nan,nan)
+  step 737  u = 6.370e-03  F = 556.3556  d_tip = 1.000  a = 0.5187  H/Hc =   445.36  stagg = 182
+  B buoc 737: A_H=-9.965e-01 A_psiS=-9.999e-01 A_psiU=-9.999e-01 a_tip=0.00 ell tip=(nan,nan)
+  step 738  u = 6.380e-03  F = 537.6107  d_tip = 1.000  a = 0.5659  H/Hc =   445.36  stagg = 200
+  B buoc 738: A_H=-9.966e-01 A_psiS=-9.999e-01 A_psiU=-9.999e-01 a_tip=0.00 ell tip=(nan,nan)
+  step 739  u = 6.390e-03  F = 532.6219  d_tip = 1.000  a = 0.5784  H/Hc =   445.36  stagg = 155
+  B buoc 739: A_H=-9.966e-01 A_psiS=-9.999e-01 A_psiU=-9.999e-01 a_tip=0.00 ell tip=(nan,nan)
+  step 740  u = 6.400e-03  F = 532.9275  d_tip = 1.000  a = 0.5794  H/Hc =   445.36  stagg = 200
+  B buoc 740: A_H=-9.966e-01 A_psiS=-9.999e-01 A_psiU=-9.999e-01 a_tip=0.00 ell tip=(nan,nan)
+  step 741  u = 6.410e-03  F = 527.8105  d_tip = 1.000  a = 0.5918  H/Hc =   445.36  stagg = 200
+  B buoc 741: A_H=-9.966e-01 A_psiS=-9.999e-01 A_psiU=-9.999e-01 a_tip=0.00 ell tip=(nan,nan)
+  step 742  u = 6.420e-03  F = 522.6071  d_tip = 1.000  a = 0.6033  H/Hc =   445.36  stagg = 200
+  B buoc 742: A_H=-9.967e-01 A_psiS=-9.999e-01 A_psiU=-9.999e-01 a_tip=0.00 ell tip=(nan,nan)
+  step 743  u = 6.430e-03  F = 522.6305  d_tip = 1.000  a = 0.6048  H/Hc =   445.36  stagg = 200
+  B buoc 743: A_H=-9.967e-01 A_psiS=-9.999e-01 A_psiU=-9.999e-01 a_tip=0.00 ell tip=(nan,nan)
+  step 744  u = 6.440e-03  F = 511.9115  d_tip = 1.000  a = 0.6267  H/Hc =   445.36  stagg = 200
+  B buoc 744: A_H=-9.967e-01 A_psiS=-9.999e-01 A_psiU=-9.999e-01 a_tip=0.00 ell tip=(nan,nan)
+  step 745  u = 6.450e-03  F = 512.0010  d_tip = 1.000  a = 0.6279  H/Hc =   445.36  stagg = 187
+  B buoc 745: A_H=-9.967e-01 A_psiS=-9.999e-01 A_psiU=-9.999e-01 a_tip=0.00 ell tip=(nan,nan)
+  step 746  u = 6.460e-03  F = 505.7959  d_tip = 1.000  a = 0.6422  H/Hc =   445.36  stagg = 200
+  B buoc 746: A_H=-9.968e-01 A_psiS=-1.000e+00 A_psiU=-9.999e-01 a_tip=0.00 ell tip=(nan,nan)
+  step 747  u = 6.470e-03  F = 494.3133  d_tip = 1.000  a = 0.6651  H/Hc =   445.36  stagg = 200
+  B buoc 747: A_H=-9.968e-01 A_psiS=-1.000e+00 A_psiU=-9.999e-01 a_tip=0.00 ell tip=(nan,nan)
+  step 748  u = 6.480e-03  F = 488.2494  d_tip = 1.000  a = 0.6779  H/Hc =   445.36  stagg = 200
+  B buoc 748: A_H=-9.968e-01 A_psiS=-1.000e+00 A_psiU=-1.000e+00 a_tip=0.00 ell tip=(nan,nan)
+  step 749  u = 6.490e-03  F = 475.9294  d_tip = 1.000  a = 0.7028  H/Hc =   445.36  stagg = 200
+  B buoc 749: A_H=-9.969e-01 A_psiS=-1.000e+00 A_psiU=-1.000e+00 a_tip=0.00 ell tip=(nan,nan)
+  step 750  u = 6.500e-03  F = 392.4456  d_tip = 1.000  a = 0.8864  H/Hc =   445.36  stagg = 200
+  B buoc 750: A_H=-9.970e-01 A_psiS=-1.000e+00 A_psiU=-1.000e+00 a_tip=0.00 ell tip=(nan,nan)
+  step 751  u = 6.510e-03  F =   0.2104  d_tip = 1.000  a = 1.3976  H/Hc =   445.36  stagg = 103
+  B buoc 751: A_H=-9.974e-01 A_psiS=-1.000e+00 A_psiU=-1.000e+00 a_tip=0.00 ell tip=(nan,nan)
+  load has fallen below 25 % of peak -- stopping
+
+============================================================
+  model AT2   ell = 0.01 mm
+  PEAK LOAD = 739.4243 N/mm   at step 670 of 751
+  nominal peak stress = 739.4243 MPa   (f_t = 3.5 MPa)
+  expected for a half-ligament notch: 1.750 MPa
+  final load = 0.0 % of peak ; final d ahead of the tip = 1.000 ; crack extension = 1.3976 mm (139.8 ell)
+  fracture peak confirmed: load fell past 60 % and a crack ran
+  wrote loaddisp_S13_CY_cg1_geo_n1.txt
+============================================================
+=== EXIT=0 2026-12-12T12:49:23Z
