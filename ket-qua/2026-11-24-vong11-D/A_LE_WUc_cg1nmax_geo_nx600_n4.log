@@ -300,3 +300,66 @@ YOUR APPLICATION TERMINATED WITH THE EXIT STRING: Terminated (signal 15)
 This typically refers to a problem with your application.
 Please see the FAQ page for debugging suggestions
 === EXIT=124 2026-12-12T09:37:20Z
+=== CHANG 2 2026-12-12T12:58:10Z --resume (GitHub Actions)
+=== MAY: 4 nhan;  Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz
+[warn] nx = 600 (nguoi dung dat, vuot tran cu 400); so nut = 361201 -- theo doi RAM
+  w_c = 2Gc/ft = 0.00018 mm ; elastic limit = 8.788e-05 mm (2x smaller)
+  ramp: 200 fine steps to 2.000e-04 (step 1.00e-06), then 400 steps to 1.400e-03 (step 3.00e-06)
+model=WU  ell=0.01 mm  nx=600  h=0.0017 mm  h/ell=0.17
+  KHIA: --notch geom  khe hinh hoc, 300 nut nhan doi tren y = 0.5, x < 0.5 (ban sao y + 1e-08); khong dat d = 1
+  PHAN HOACH: --phanhoach mac-dinh --xao 0  nhan = 4  o so huu/ghost = [89472, 90453, 90208, 89867]/[572, 328, 697, 314]  thieu = 0  crc = 060a069a  cot qua y=0.5 khac nhan = 303/600
+  LUOI: --cell quad  (tu giac Q1)  so phan tu = 360000  so dinh = 361501
+  NHIEU LUOI: --jitter 0 --seed 0   (tat)
+  KHONG GIAN H: --hspace cg1nmax   (psi+ tai nut cua TUNG phan tu ke, max qua phan tu, H = max tung nut)
+  PHEP TACH NANG LUONG: --split amor
+  Wu cohesive: a1 = 127.40
+  DIEU KIEN NGAM: --grip clamp  (u_x = 0 tren ca hai canh)
+  NOTCH DOFS (nhan 0, cuc bo) = 0   --notch geom
+  damage threshold H_crit = 1.2742e-04 ; ft^2/(2E) = 1.2742e-04
+  RESUME: chay tiep tu buoc 136 (diem kiem buoc 135)
+  B NGUOI GHI (XUOI <- dung): nut tren n=600 f_gan(T)=0.942; nut duoi n=600 f_gan(B)=0.000; W=f_gan(B)-f_gan(T)=-0.942; nut tren mat n=25 ti le nguoi ghi o tren=0.080; ti le nguoi ghi phia x lon=0.991
+  B NGUOI GHI (NGUOC): nut tren n=600 f_gan(T)=0.018; nut duoi n=600 f_gan(B)=1.000; W=f_gan(B)-f_gan(T)=+0.982; nut tren mat n=25 ti le nguoi ghi o tren=0.920; ti le nguoi ghi phia x lon=0.011
+  step 136  u = 1.360e-04  F =   0.9530  d_tip = 0.706  a = 0.2787  H/Hc = 18249.82  stagg = 77
+  B buoc 136: A_H=+7.943e-05 A_psiS=+8.822e-05 A_psiU=+1.246e-04 a_tip=0.00 ell tip=(nan,nan)
+  step 137  u = 1.370e-04  F =   0.9342  d_tip = 0.722  a = 0.2866  H/Hc = 20156.18  stagg = 79
+  B buoc 137: A_H=+1.227e-04 A_psiS=+1.370e-04 A_psiU=+1.919e-04 a_tip=0.00 ell tip=(nan,nan)
+  step 138  u = 1.380e-04  F =   0.9142  d_tip = 0.740  a = 0.2949  H/Hc = 22400.49  stagg = 81
+  B buoc 138: A_H=+1.865e-04 A_psiS=+2.083e-04 A_psiU=+2.896e-04 a_tip=0.00 ell tip=(nan,nan)
+  step 139  u = 1.390e-04  F =   0.8931  d_tip = 0.758  a = 0.3037  H/Hc = 25084.44  stagg = 83
+  B buoc 139: A_H=+2.814e-04 A_psiS=+3.132e-04 A_psiU=+4.329e-04 a_tip=0.00 ell tip=(nan,nan)
+  step 140  u = 1.400e-04  F =   0.8704  d_tip = 0.777  a = 0.3130  H/Hc = 28355.14  stagg = 87
+  B buoc 140: A_H=+4.237e-04 A_psiS=+4.695e-04 A_psiU=+6.461e-04 a_tip=0.00 ell tip=(nan,nan)
+  step 141  u = 1.410e-04  F =   0.8459  d_tip = 0.797  a = 0.3229  H/Hc = 32433.36  stagg = 90
+  B buoc 141: A_H=+5.322e-04 A_psiS=+6.051e-04 A_psiU=+8.355e-04 a_tip=0.00 ell tip=(nan,nan)
+  step 142  u = 1.420e-04  F =   0.8191  d_tip = 0.818  a = 0.3337  H/Hc = 37656.68  stagg = 93
+  B buoc 142: A_H=+6.516e-04 A_psiS=+7.613e-04 A_psiU=+1.056e-03 a_tip=0.00 ell tip=(nan,nan)
+  step 143  u = 1.430e-04  F =   0.7892  d_tip = 0.841  a = 0.3455  H/Hc = 44545.97  stagg = 99
+  B buoc 143: A_H=+8.680e-04 A_psiS=+1.025e-03 A_psiU=+1.429e-03 a_tip=0.00 ell tip=(nan,nan)
+  step 144  u = 1.440e-04  F =   0.7552  d_tip = 0.864  a = 0.3589  H/Hc = 53957.61  stagg = 109
+  B buoc 144: A_H=+1.181e-03 A_psiS=+1.408e-03 A_psiU=+1.975e-03 a_tip=0.00 ell tip=(nan,nan)
+  step 145  u = 1.450e-04  F =   0.7157  d_tip = 0.889  a = 0.3743  H/Hc = 66990.36  stagg = 123
+  B buoc 145: A_H=+1.599e-03 A_psiS=+1.935e-03 A_psiU=+2.738e-03 a_tip=0.00 ell tip=(nan,nan)
+  step 146  u = 1.460e-04  F =   0.6694  d_tip = 0.912  a = 0.3921  H/Hc = 83909.21  stagg = 143
+  B buoc 146: A_H=+2.432e-03 A_psiS=+2.956e-03 A_psiU=+4.226e-03 a_tip=0.00 ell tip=(nan,nan)
+  step 147  u = 1.470e-04  F =   0.6161  d_tip = 0.930  a = 0.4127  H/Hc = 102659.39  stagg = 165
+  B buoc 147: A_H=+5.579e-03 A_psiS=+6.685e-03 A_psiU=+9.670e-03 a_tip=0.00 ell tip=(nan,nan)
+  step 148  u = 1.480e-04  F =   0.5261  d_tip = 0.997  a = 0.4533  H/Hc = 973060.03  stagg = 200
+  B buoc 148: A_H=+4.005e-01 A_psiS=+4.932e-01 A_psiU=+9.822e-01 a_tip=0.00 ell tip=(nan,nan)
+  step 149  u = 1.490e-04  F =   0.4425  d_tip = 0.998  a = 0.4882  H/Hc = 1023127.51  stagg = 200
+  B buoc 149: A_H=+4.065e-01 A_psiS=+4.954e-01 A_psiU=+9.886e-01 a_tip=0.00 ell tip=(nan,nan)
+  step 150  u = 1.500e-04  F =   0.3613  d_tip = 0.998  a = 0.5216  H/Hc = 1064572.13  stagg = 200
+  B buoc 150: A_H=+4.106e-01 A_psiS=+4.964e-01 A_psiU=+9.917e-01 a_tip=0.00 ell tip=(nan,nan)
+  step 151  u = 1.510e-04  F =   0.2574  d_tip = 0.998  a = 0.5646  H/Hc = 1105497.41  stagg = 200
+  B buoc 151: A_H=+4.140e-01 A_psiS=+4.970e-01 A_psiU=+9.937e-01 a_tip=0.00 ell tip=(nan,nan)
+  load has fallen below 25 % of peak -- stopping
+
+============================================================
+  model WU   ell = 0.01 mm
+  PEAK LOAD = 1.3685 N/mm   at step 89 of 151
+  nominal peak stress = 1.3685 MPa   (f_t = 2.9 MPa)
+  expected for a half-ligament notch: 1.450 MPa
+  final load = 18.8 % of peak ; final d ahead of the tip = 0.998 ; crack extension = 0.5646 mm (56.5 ell)
+  fracture peak confirmed: load fell past 60 % and a crack ran
+  wrote loaddisp_LE_WUc_cg1nmax_geo_nx600_n4.txt
+============================================================
+=== EXIT=0 2026-12-12T15:27:25Z
