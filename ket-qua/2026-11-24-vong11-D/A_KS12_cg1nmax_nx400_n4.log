@@ -252,3 +252,45 @@ YOUR APPLICATION TERMINATED WITH THE EXIT STRING: Terminated (signal 15)
 This typically refers to a problem with your application.
 Please see the FAQ page for debugging suggestions
 === EXIT=124 2026-12-12T16:51:14Z
+=== CHANG 4 2026-12-12T17:25:15Z --resume (GitHub Actions)
+=== MAY: 4 nhan;  AMD EPYC 7763 64-Core Processor
+  w_c = 2Gc/ft = 1.54286 mm ; elastic limit = 1.667e-05 mm (92571x smaller)
+  ramp: 40 fine steps to 6.667e-05 (step 1.67e-06), then 40 steps to 4.629e+00 (step 1.16e-01)
+model=AT2  ell=0.01 mm  nx=400  h=0.0025 mm  h/ell=0.25
+  KHIA: --notch geom  khe hinh hoc, 200 nut nhan doi tren y = 0.5, x < 0.5 (ban sao y + 1e-08); khong dat d = 1
+  PHAN HOACH: --phanhoach mac-dinh --xao 0  nhan = 4  o so huu/ghost = [40423, 40005, 39490, 40082]/[408, 208, 393, 208]  thieu = 0  crc = acdbb88e  cot qua y=0.5 khac nhan = 210/400
+  LUOI: --cell quad  (tu giac Q1)  so phan tu = 160000  so dinh = 161001
+  NHIEU LUOI: --jitter 0 --seed 0   (tat)
+  KHONG GIAN H: --hspace cg1nmax   (psi+ tai nut cua TUNG phan tu ke, max qua phan tu, H = max tung nut)
+  PHEP TACH NANG LUONG: --split amor
+  TAI: --load surfing  K_ap = 8.372345e+02  (K^2/E' = 1.125000 Gc)  da = 2.500000e-03 mm/buoc  nr = 10  kappa = 1.8000  E' = 2.307692e+05
+  DIEU KIEN NGAM: --grip clamp  (u_x = 0 tren ca hai canh)
+  NOTCH DOFS (nhan 0, cuc bo) = 0   --notch geom
+  damage threshold H_crit = 1.3500e+02 ; ft^2/(2E) = 2.9167e-05
+  RESUME: thu tu bac tu do khac, anh xa lai theo toa do
+  RESUME: chay tiep tu buoc 77 (diem kiem buoc 76)
+  SURF step  77  xc = 0.667500  xt = 0.725000  K/Kap = 1.0000  J = 2.321793e+00  J/Gc = 0.859923  J2/Gc = 0.847524  J/Gceff = 0.764376  Gs = 8.968235e-01
+  step  77  u = 6.675e-01  F =   2.3218  d_tip = 1.000  a = 0.3322  H/Hc =  3675.87  stagg = 200
+  SURF step  78  xc = 0.670000  xt = 0.727500  K/Kap = 1.0000  J = 2.321733e+00  J/Gc = 0.859901  J2/Gc = 0.847521  J/Gceff = 0.764357  Gs = 9.062505e-01
+  step  78  u = 6.700e-01  F =   2.3217  d_tip = 1.000  a = 0.3356  H/Hc =  3721.34  stagg = 200
+  SURF step  79  xc = 0.672500  xt = 0.730000  K/Kap = 1.0000  J = 2.321600e+00  J/Gc = 0.859852  J2/Gc = 0.847488  J/Gceff = 0.764313  Gs = 9.157031e-01
+  step  79  u = 6.725e-01  F =   2.3216  d_tip = 1.000  a = 0.3391  H/Hc =  3766.86  stagg = 200
+  SURF step  80  xc = 0.675000  xt = 0.732500  K/Kap = 1.0000  J = 2.321416e+00  J/Gc = 0.859784  J2/Gc = 0.847434  J/Gceff = 0.764252  Gs = 9.251719e-01
+  step  80  u = 6.750e-01  F =   2.3214  d_tip = 1.000  a = 0.3427  H/Hc =  3812.42  stagg = 200
+
+============================================================
+  model AT2   ell = 0.01 mm
+  PEAK LOAD = 2.4379 N/mm   at step 10 of 80
+  nominal peak stress = 2.4379 MPa   (f_t = 3.5 MPa)
+  expected for a half-ligament notch: 1.750 MPa
+  final load = 95.2 % of peak ; final d ahead of the tip = 1.000 ; crack extension = 0.3427 mm (34.3 ell)
+  *** NOT A FRACTURE PEAK: the load never fell below 60 % of
+      its maximum, or no crack ran (d stayed under 0.5 and the
+      crack grew less than 2 ell).  The maximum above is a
+      plateau value, which is noise.
+      NOTE: the run stopped at u = 6.750e-01 mm of 4.6286 mm,
+      so it ended early -- look at the failed damage solves below,
+      not at umax.
+  wrote loaddisp_KS12_cg1nmax_nx400_n4.txt
+============================================================
+=== EXIT=0 2026-12-12T18:53:29Z
