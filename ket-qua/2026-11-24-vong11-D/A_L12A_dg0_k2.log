@@ -615,3 +615,36 @@ model=AT2  ell=0.01 mm  nx=400  h=0.0025 mm  h/ell=0.25
 [0]PETSC ERROR: configure using --with-debugging=yes, recompile, link, and run 
 [0]PETSC ERROR: to get more information on the crash.
 === EXIT=124 2026-12-12T06:26:07Z
+=== CHANG 3 2026-12-12T10:50:37Z --resume (GitHub Actions)
+=== MAY: 4 nhan;  Intel(R) Xeon(R) 6975P-C
+  w_c = 2Gc/ft = 1.54286 mm ; elastic limit = 1.667e-05 mm (92571x smaller)
+  ramp: 100 fine steps to 1.000e-03 (step 1.00e-05), then 700 steps to 8.000e-03 (step 1.00e-05)
+model=AT2  ell=0.01 mm  nx=400  h=0.0025 mm  h/ell=0.25
+  KHIA: --notch geom  khe hinh hoc, 238 nut nhan doi tren y = 0.5, x < 0.5 (ban sao y + 1e-08); khong dat d = 1
+  TINH CUC BO: --refine-tip 0.03 --refine-levels 2 --refine-band 2  N = 476 o/phuong  h mui khe = 6.250000e-04 (1/1600)  h tho = 2.500000e-03  vung min |s-0.5| <= 0.03
+  PHAN HOACH: --phanhoach mac-dinh --xao 0  nhan = 4  o so huu/ghost = [56458, 56902, 57051, 56165]/[242, 478, 266, 453]  thieu = 0  crc = f0d2e441  cot qua y=0.5 khac nhan = 235/400
+  LUOI: --cell quad  (tu giac Q1)  so phan tu = 226576  so dinh = 227767
+  NHIEU LUOI: --jitter 0 --seed 0   (tat)
+  KHONG GIAN H: --hspace dg0
+  PHEP TACH NANG LUONG: --split amor
+  DIEU KIEN NGAM: --grip clamp  (u_x = 0 tren ca hai canh)
+  NOTCH DOFS (nhan 0, cuc bo) = 0   --notch geom
+  damage threshold H_crit = 1.3500e+02 ; ft^2/(2E) = 2.9167e-05
+  RESUME: thu tu bac tu do khac, anh xa lai theo toa do
+  RESUME: chay tiep tu buoc 542 (diem kiem buoc 541)
+  step 542  u = 5.420e-03  F = 499.7161  d_tip = 1.000  a = 0.2192  H/Hc = 45253.04  stagg = 200  SNES=-5
+  step 543  u = 5.430e-03  F = 284.6086  d_tip = 1.000  a = 0.4176  H/Hc = 69217.75  stagg = 200  SNES=-5
+  step 544  u = 5.440e-03  F =   0.1647  d_tip = 1.000  a = 0.6320  H/Hc = 79073.04  stagg = 170  SNES=-5
+  load has fallen below 25 % of peak -- stopping
+
+============================================================
+  model AT2   ell = 0.01 mm
+  PEAK LOAD = 709.1621 N/mm   at step 541 of 544
+  nominal peak stress = 709.1621 MPa   (f_t = 3.5 MPa)
+  expected for a half-ligament notch: 1.750 MPa
+  final load = 0.0 % of peak ; final d ahead of the tip = 1.000 ; crack extension = 0.6320 mm (63.2 ell)
+  fracture peak confirmed: load fell past 60 % and a crack ran
+  *** 134 of 544 steps had a failed damage solve
+  wrote loaddisp_L12A_dg0_k2.txt
+============================================================
+=== EXIT=0 2026-12-12T12:39:25Z
