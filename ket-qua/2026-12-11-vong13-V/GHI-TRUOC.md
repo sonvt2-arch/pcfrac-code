@@ -57,3 +57,5 @@ Phép thử có thông tin thật là cg1 (thứ tự ghi 3D, MPI 4 nhân) và c
   Ghim ảnh vào digest 0.11.0.post0 đã ghi ở `ket-qua/MOI-TRUONG-anh-container.md`; chạy lại 14 ca bằng `.github/vong13-V-b.json`.
   Log hỏng chuyển vào `chay/that-bai-dolfinx0.12/`. Ba ca chạy trên 0.11 (V2_cg1_nx100_n1, V2_cg1_nx200_n4 xong; V3F_cg1nmax
   đang chạy) giữ nguyên. Ca, args, cách đo, phán quyết không đổi.
+- 12/12 00:55Z: V3F_cg1nmax (run 48766743801, chặng 1 trên 0.11 tới bước 462) — chặng 2 của run cũ lại kéo ảnh `stable` = 0.12 → EXIT=1.
+  Huỷ run 48766743801 (chỉ còn ca này); chạy lại V3F_cg1nmax từ đầu trên ảnh ghim (`.github/vong13-V-c.json`). Log cũ ở `that-bai-dolfinx0.12/`.
