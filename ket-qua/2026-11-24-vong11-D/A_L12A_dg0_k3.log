@@ -427,3 +427,122 @@ model=AT2  ell=0.01 mm  nx=400  h=0.0025 mm  h/ell=0.25
 [0]PETSC ERROR: to get more information on the crash.
 Abort(59) on node 0 (rank 0 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 59) - process 0
 === EXIT=124 2026-12-11T20:51:12Z
+=== CHANG 2 2026-12-11T23:01:29Z --resume (GitHub Actions)
+=== MAY: 4 nhan;  AMD EPYC 9V45 96-Core Processor
+  w_c = 2Gc/ft = 1.54286 mm ; elastic limit = 1.667e-05 mm (92571x smaller)
+  ramp: 100 fine steps to 1.000e-03 (step 1.00e-05), then 700 steps to 8.000e-03 (step 1.00e-05)
+model=AT2  ell=0.01 mm  nx=400  h=0.0025 mm  h/ell=0.25
+  KHIA: --notch geom  khe hinh hoc, 292 nut nhan doi tren y = 0.5, x < 0.5 (ban sao y + 1e-08); khong dat d = 1
+  TINH CUC BO: --refine-tip 0.03 --refine-levels 3 --refine-band 2  N = 584 o/phuong  h mui khe = 3.125000e-04 (1/3200)  h tho = 2.500000e-03  vung min |s-0.5| <= 0.03
+  PHAN HOACH: --phanhoach mac-dinh --xao 0  nhan = 4  o so huu/ghost = [85165, 85168, 85344, 85379]/[636, 310, 366, 594]  thieu = 0  crc = 6305acce  cot qua y=0.5 khac nhan = 213/400
+  LUOI: --cell quad  (tu giac Q1)  so phan tu = 341056  so dinh = 342517
+  NHIEU LUOI: --jitter 0 --seed 0   (tat)
+  KHONG GIAN H: --hspace dg0
+  PHEP TACH NANG LUONG: --split amor
+  DIEU KIEN NGAM: --grip clamp  (u_x = 0 tren ca hai canh)
+  NOTCH DOFS (nhan 0, cuc bo) = 0   --notch geom
+  damage threshold H_crit = 1.3500e+02 ; ft^2/(2E) = 2.9167e-05
+  RESUME: chay tiep tu buoc 370 (diem kiem buoc 369)
+  step 370  u = 3.700e-03  F = 507.3624  d_tip = 0.049  a = 0.0056  H/Hc =     0.05  stagg = 7  SNES=-5
+  step 371  u = 3.710e-03  F = 508.6441  d_tip = 0.049  a = 0.0056  H/Hc =     0.05  stagg = 7  SNES=-5
+  step 372  u = 3.720e-03  F = 509.9250  d_tip = 0.050  a = 0.0057  H/Hc =     0.05  stagg = 7  SNES=-5
+  step 373  u = 3.730e-03  F = 511.2051  d_tip = 0.050  a = 0.0057  H/Hc =     0.05  stagg = 7  SNES=-5
+  step 374  u = 3.740e-03  F = 512.4845  d_tip = 0.050  a = 0.0058  H/Hc =     0.05  stagg = 7  SNES=-5
+  step 375  u = 3.750e-03  F = 513.7631  d_tip = 0.051  a = 0.0059  H/Hc =     0.05  stagg = 7  SNES=-5
+  step 376  u = 3.760e-03  F = 515.0409  d_tip = 0.051  a = 0.0059  H/Hc =     0.05  stagg = 7  SNES=-5
+  step 377  u = 3.770e-03  F = 516.3180  d_tip = 0.051  a = 0.0060  H/Hc =     0.05  stagg = 7  SNES=-5
+  step 378  u = 3.780e-03  F = 517.5943  d_tip = 0.051  a = 0.0061  H/Hc =     0.05  stagg = 7  SNES=-5
+  step 379  u = 3.790e-03  F = 518.8698  d_tip = 0.052  a = 0.0061  H/Hc =     0.05  stagg = 7  SNES=-5
+  step 380  u = 3.800e-03  F = 520.1445  d_tip = 0.052  a = 0.0062  H/Hc =     0.05  stagg = 7  SNES=-5
+  step 381  u = 3.810e-03  F = 521.4184  d_tip = 0.052  a = 0.0063  H/Hc =     0.05  stagg = 7  SNES=-5
+  step 382  u = 3.820e-03  F = 522.6915  d_tip = 0.053  a = 0.0063  H/Hc =     0.05  stagg = 7  SNES=-5
+  step 383  u = 3.830e-03  F = 523.9638  d_tip = 0.053  a = 0.0064  H/Hc =     0.05  stagg = 7  SNES=-5
+  step 384  u = 3.840e-03  F = 525.2354  d_tip = 0.053  a = 0.0065  H/Hc =     0.05  stagg = 7  SNES=-5
+  step 385  u = 3.850e-03  F = 526.5061  d_tip = 0.054  a = 0.0065  H/Hc =     0.05  stagg = 7  SNES=-5
+  step 386  u = 3.860e-03  F = 527.7760  d_tip = 0.054  a = 0.0066  H/Hc =     0.05  stagg = 7  SNES=-5
+  step 387  u = 3.870e-03  F = 529.0451  d_tip = 0.054  a = 0.0067  H/Hc =     0.05  stagg = 8  SNES=-5
+  step 388  u = 3.880e-03  F = 530.3135  d_tip = 0.055  a = 0.0067  H/Hc =     0.05  stagg = 8  SNES=-5
+  step 389  u = 3.890e-03  F = 531.5810  d_tip = 0.055  a = 0.0068  H/Hc =     0.05  stagg = 8  SNES=-5
+  step 390  u = 3.900e-03  F = 532.8476  d_tip = 0.055  a = 0.0069  H/Hc =     0.05  stagg = 8  SNES=-5
+  step 391  u = 3.910e-03  F = 534.1135  d_tip = 0.056  a = 0.0070  H/Hc =     0.05  stagg = 8  SNES=-5
+  step 392  u = 3.920e-03  F = 535.3785  d_tip = 0.056  a = 0.0070  H/Hc =     0.05  stagg = 8  SNES=-5
+  step 393  u = 3.930e-03  F = 536.6428  d_tip = 0.056  a = 0.0071  H/Hc =     0.05  stagg = 8  SNES=-5
+  step 394  u = 3.940e-03  F = 537.9061  d_tip = 0.057  a = 0.0072  H/Hc =     0.05  stagg = 8  SNES=-5
+  step 395  u = 3.950e-03  F = 539.1687  d_tip = 0.057  a = 0.0073  H/Hc =     0.05  stagg = 8  SNES=-5
+  step 396  u = 3.960e-03  F = 540.4304  d_tip = 0.057  a = 0.0073  H/Hc =     0.05  stagg = 8  SNES=-5
+  step 397  u = 3.970e-03  F = 541.6913  d_tip = 0.058  a = 0.0074  H/Hc =     0.05  stagg = 8  SNES=-5
+  step 398  u = 3.980e-03  F = 542.9513  d_tip = 0.058  a = 0.0075  H/Hc =     0.05  stagg = 8  SNES=-5
+  step 399  u = 3.990e-03  F = 544.2105  d_tip = 0.058  a = 0.0076  H/Hc =     0.05  stagg = 8  SNES=-5
+  step 400  u = 4.000e-03  F = 545.4688  d_tip = 0.059  a = 0.0076  H/Hc =     0.06  stagg = 8  SNES=-5
+  step 401  u = 4.010e-03  F = 546.7263  d_tip = 0.059  a = 0.0077  H/Hc =     0.06  stagg = 8  SNES=-5
+  step 402  u = 4.020e-03  F = 547.9829  d_tip = 0.059  a = 0.0078  H/Hc =     0.06  stagg = 8  SNES=-5
+  step 403  u = 4.030e-03  F = 549.2387  d_tip = 0.060  a = 0.0079  H/Hc =     0.06  stagg = 8  SNES=-5
+  step 404  u = 4.040e-03  F = 550.4936  d_tip = 0.060  a = 0.0080  H/Hc =     0.06  stagg = 8  SNES=-5
+  step 405  u = 4.050e-03  F = 551.7476  d_tip = 0.060  a = 0.0080  H/Hc =     0.06  stagg = 8  SNES=-5
+  step 406  u = 4.060e-03  F = 553.0008  d_tip = 0.061  a = 0.0081  H/Hc =     0.06  stagg = 8  SNES=-5
+  step 407  u = 4.070e-03  F = 554.2530  d_tip = 0.061  a = 0.0082  H/Hc =     0.06  stagg = 8  SNES=-5
+  step 408  u = 4.080e-03  F = 555.5044  d_tip = 0.061  a = 0.0083  H/Hc =     0.06  stagg = 8  SNES=-5
+  step 409  u = 4.090e-03  F = 556.7550  d_tip = 0.062  a = 0.0084  H/Hc =     0.06  stagg = 8  SNES=-5
+  step 410  u = 4.100e-03  F = 558.0046  d_tip = 0.062  a = 0.0084  H/Hc =     0.06  stagg = 8  SNES=-5
+  step 411  u = 4.110e-03  F = 559.2533  d_tip = 0.063  a = 0.0085  H/Hc =     0.06  stagg = 8  SNES=-5
+  step 412  u = 4.120e-03  F = 560.5012  d_tip = 0.063  a = 0.0086  H/Hc =     0.06  stagg = 8  SNES=-5
+  step 413  u = 4.130e-03  F = 561.7481  d_tip = 0.063  a = 0.0087  H/Hc =     0.06  stagg = 9  SNES=-5
+  step 414  u = 4.140e-03  F = 562.9941  d_tip = 0.064  a = 0.0088  H/Hc =     0.06  stagg = 9  SNES=-5
+  step 415  u = 4.150e-03  F = 564.2392  d_tip = 0.064  a = 0.0089  H/Hc =     0.06  stagg = 9  SNES=-5
+  step 416  u = 4.160e-03  F = 565.4834  d_tip = 0.064  a = 0.0090  H/Hc =     0.06  stagg = 9  SNES=-5
+  step 417  u = 4.170e-03  F = 566.7267  d_tip = 0.065  a = 0.0091  H/Hc =     0.06  stagg = 9  SNES=-5
+  step 418  u = 4.180e-03  F = 567.9691  d_tip = 0.065  a = 0.0091  H/Hc =     0.06  stagg = 9  SNES=-5
+  step 419  u = 4.190e-03  F = 569.2106  d_tip = 0.066  a = 0.0092  H/Hc =     0.06  stagg = 9  SNES=-5
+  step 420  u = 4.200e-03  F = 570.4511  d_tip = 0.066  a = 0.0093  H/Hc =     0.06  stagg = 9  SNES=-5
+  step 421  u = 4.210e-03  F = 571.6907  d_tip = 0.066  a = 0.0094  H/Hc =     0.06  stagg = 9  SNES=-5
+  step 422  u = 4.220e-03  F = 572.9293  d_tip = 0.067  a = 0.0095  H/Hc =     0.06  stagg = 9  SNES=-5
+  step 423  u = 4.230e-03  F = 574.1670  d_tip = 0.067  a = 0.0096  H/Hc =     0.06  stagg = 9  SNES=-5
+  step 424  u = 4.240e-03  F = 575.4038  d_tip = 0.067  a = 0.0097  H/Hc =     0.06  stagg = 9  SNES=-5
+  step 425  u = 4.250e-03  F = 576.6396  d_tip = 0.068  a = 0.0098  H/Hc =     0.06  stagg = 9  SNES=-5
+  step 426  u = 4.260e-03  F = 577.8744  d_tip = 0.068  a = 0.0099  H/Hc =     0.06  stagg = 9  SNES=-5
+  step 427  u = 4.270e-03  F = 579.1083  d_tip = 0.069  a = 0.0100  H/Hc =     0.06  stagg = 9  SNES=-5
+  step 428  u = 4.280e-03  F = 580.3412  d_tip = 0.069  a = 0.0101  H/Hc =     0.07  stagg = 9  SNES=-5
+  step 429  u = 4.290e-03  F = 581.5732  d_tip = 0.069  a = 0.0102  H/Hc =     0.07  stagg = 9  SNES=-5
+  step 430  u = 4.300e-03  F = 582.8042  d_tip = 0.070  a = 0.0103  H/Hc =     0.07  stagg = 9  SNES=-5
+  step 431  u = 4.310e-03  F = 584.0341  d_tip = 0.070  a = 0.0104  H/Hc =     0.07  stagg = 9  SNES=-5
+  step 432  u = 4.320e-03  F = 585.2631  d_tip = 0.071  a = 0.0105  H/Hc =     0.07  stagg = 9  SNES=-5
+  step 433  u = 4.330e-03  F = 586.4912  d_tip = 0.071  a = 0.0106  H/Hc =     0.07  stagg = 9  SNES=-5
+  step 434  u = 4.340e-03  F = 587.7182  d_tip = 0.071  a = 0.0107  H/Hc =     0.07  stagg = 10  SNES=-5
+  step 435  u = 4.350e-03  F = 588.9442  d_tip = 0.072  a = 0.0108  H/Hc =     0.07  stagg = 10  SNES=-5
+  step 436  u = 4.360e-03  F = 590.1692  d_tip = 0.072  a = 0.0109  H/Hc =     0.07  stagg = 10  SNES=-5
+  step 437  u = 4.370e-03  F = 591.3931  d_tip = 0.073  a = 0.0110  H/Hc =     0.07  stagg = 10  SNES=-5
+  step 438  u = 4.380e-03  F = 592.6161  d_tip = 0.073  a = 0.0111  H/Hc =     0.07  stagg = 10  SNES=-5
+  step 439  u = 4.390e-03  F = 593.8380  d_tip = 0.073  a = 0.0112  H/Hc =     0.07  stagg = 10  SNES=-5
+  step 440  u = 4.400e-03  F = 595.0590  d_tip = 0.074  a = 0.0113  H/Hc =     0.07  stagg = 10  SNES=-5
+  step 441  u = 4.410e-03  F = 596.2788  d_tip = 0.074  a = 0.0114  H/Hc =     0.07  stagg = 10  SNES=-5
+  step 442  u = 4.420e-03  F = 597.4977  d_tip = 0.075  a = 0.0115  H/Hc =     0.07  stagg = 10  SNES=-5
+  step 443  u = 4.430e-03  F = 598.7154  d_tip = 0.075  a = 0.0116  H/Hc =     0.07  stagg = 10  SNES=-5
+  step 444  u = 4.440e-03  F = 599.9322  d_tip = 0.076  a = 0.0118  H/Hc =     0.07  stagg = 10  SNES=-5
+  step 445  u = 4.450e-03  F = 601.1478  d_tip = 0.076  a = 0.0119  H/Hc =     0.07  stagg = 10  SNES=-5
+  step 446  u = 4.460e-03  F = 602.3624  d_tip = 0.076  a = 0.0120  H/Hc =     0.07  stagg = 10  SNES=-5
+  step 447  u = 4.470e-03  F = 603.5759  d_tip = 0.077  a = 0.0121  H/Hc =     0.07  stagg = 10  SNES=-5
+  step 448  u = 4.480e-03  F = 604.7883  d_tip = 0.077  a = 0.0122  H/Hc =     0.07  stagg = 10  SNES=-5
+  step 449  u = 4.490e-03  F = 605.9997  d_tip = 0.078  a = 0.0123  H/Hc =     0.07  stagg = 10  SNES=-5
+  step 450  u = 4.500e-03  F = 607.2099  d_tip = 0.078  a = 0.0124  H/Hc =     0.07  stagg = 11  SNES=-5
+  step 451  u = 4.510e-03  F = 608.4191  d_tip = 0.079  a = 0.0126  H/Hc =     0.07  stagg = 11  SNES=-5
+  step 452  u = 4.520e-03  F = 609.6271  d_tip = 0.079  a = 0.0127  H/Hc =     0.08  stagg = 11  SNES=-5
+  step 453  u = 4.530e-03  F = 610.8340  d_tip = 0.080  a = 0.0128  H/Hc =     0.08  stagg = 11  SNES=-5
+  step 454  u = 4.540e-03  F = 612.0398  d_tip = 0.080  a = 0.0129  H/Hc =     0.08  stagg = 11  SNES=-5
+  step 455  u = 4.550e-03  F = 613.2444  d_tip = 0.081  a = 0.0130  H/Hc =     0.08  stagg = 11  SNES=-5
+  step 456  u = 4.560e-03  F = 614.4479  d_tip = 0.081  a = 0.0132  H/Hc =     0.08  stagg = 11  SNES=-5
+  step 457  u = 4.570e-03  F = 615.6503  d_tip = 0.082  a = 0.0133  H/Hc =     0.08  stagg = 11  SNES=-5
+  step 458  u = 4.580e-03  F = 616.8515  d_tip = 0.082  a = 0.0134  H/Hc =     0.08  stagg = 11  SNES=-5
+  step 459  u = 4.590e-03  F = 618.0515  d_tip = 0.082  a = 0.0135  H/Hc =     0.08  stagg = 11  SNES=-5
+  step 460  u = 4.600e-03  F = 619.2503  d_tip = 0.083  a = 0.0136  H/Hc =     0.08  stagg = 11  SNES=-5
+  step 461  u = 4.610e-03  F = 620.4480  d_tip = 0.083  a = 0.0138  H/Hc =     0.08  stagg = 11  SNES=-5
+  step 462  u = 4.620e-03  F = 621.6445  d_tip = 0.084  a = 0.0139  H/Hc =     0.08  stagg = 11  SNES=-5
+  step 463  u = 4.630e-03  F = 622.8397  d_tip = 0.084  a = 0.0140  H/Hc =     0.08  stagg = 12  SNES=-5
+  step 464  u = 4.640e-03  F = 624.0337  d_tip = 0.085  a = 0.0142  H/Hc =     0.08  stagg = 12  SNES=-5
+[0]PETSC ERROR: ------------------------------------------------------------------------
+[0]PETSC ERROR: Caught signal number 15 Terminate: Some process (or the batch system) has told this process to end
+[0]PETSC ERROR: Try option -start_in_debugger or -on_error_attach_debugger
+[0]PETSC ERROR: or see https://petsc.org/release/faq/#valgrind and https://petsc.org/release/faq/
+[0]PETSC ERROR: configure using --with-debugging=yes, recompile, link, and run 
+[0]PETSC ERROR: to get more information on the crash.
+Abort(59) on node 0 (rank 0 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 59) - process 0
+=== EXIT=124 2026-12-12T04:21:29Z
