@@ -1150,3 +1150,45 @@ But I couldn't open the help file:
 Sorry!
 --------------------------------------------------------------------------
  === EXIT=1 2026-12-11T15:35:52Z
+=== CHANG 1 2026-12-12T07:02:48Z --resume (GitHub Actions)
+=== MAY: 4 nhan;  Intel(R) Xeon(R) 6975P-C
+  w_c = 2Gc/ft = 1.54286 mm ; elastic limit = 1.667e-05 mm (92571x smaller)
+  ramp: 100 fine steps to 1.000e-03 (step 1.00e-05), then 700 steps to 8.000e-03 (step 1.00e-05)
+model=AT2  ell=0.01 mm  nx=400  h=0.0025 mm  h/ell=0.25
+  KHIA: --notch geom  khe hinh hoc, 200 nut nhan doi tren y = 0.5, x < 0.5 (ban sao y + 1e-08); khong dat d = 1
+  PHAN HOACH: --phanhoach mac-dinh --xao 0  nhan = 4  o so huu/ghost = [40423, 40005, 39490, 40082]/[408, 208, 393, 208]  thieu = 0  crc = acdbb88e  cot qua y=0.5 khac nhan = 210/400
+  LUOI: --cell quad  (tu giac Q1)  so phan tu = 160000  so dinh = 161001
+  NHIEU LUOI: --jitter 0 --seed 0   (tat)
+  KHONG GIAN H: --hspace dg0
+  PHEP TACH NANG LUONG: --split amor3d   *** BIEN THE CHAN DOAN -- DINH LUC KHONG DUNG DUOC
+  DIEU KIEN NGAM: --grip clamp  (u_x = 0 tren ca hai canh)
+  NOTCH DOFS (nhan 0, cuc bo) = 0   --notch geom
+  damage threshold H_crit = 1.3500e+02 ; ft^2/(2E) = 2.9167e-05
+  RESUME: chay tiep tu buoc 560 (diem kiem buoc 559)
+  B NGUOI GHI (XUOI <- dung): nut tren n=272 f_gan(T)=0.471; nut duoi n=272 f_gan(B)=0.401; W=f_gan(B)-f_gan(T)=-0.070; nut tren mat n=17 ti le nguoi ghi o tren=0.294; ti le nguoi ghi phia x lon=0.713
+  B NGUOI GHI (NGUOC): nut tren n=272 f_gan(T)=0.507; nut duoi n=272 f_gan(B)=0.614; W=f_gan(B)-f_gan(T)=+0.107; nut tren mat n=17 ti le nguoi ghi o tren=0.765; ti le nguoi ghi phia x lon=0.291
+  step 560  u = 5.600e-03  F = 732.1197  d_tip = 0.157  a = 0.0334  H/Hc =     0.16  stagg = 71
+  B buoc 560: A_H=+3.256e-07 A_psiS=+3.273e-07 A_psiU=+3.313e-07 a_tip=0.00 ell tip=(nan,nan)
+  step 561  u = 5.610e-03  F = 732.8591  d_tip = 0.160  a = 0.0339  H/Hc =     0.16  stagg = 91
+  B buoc 561: A_H=+3.485e-07 A_psiS=+3.507e-07 A_psiU=+3.549e-07 a_tip=0.00 ell tip=(nan,nan)
+  step 562  u = 5.620e-03  F = 733.4103  d_tip = 0.164  a = 0.0347  H/Hc =     0.17  stagg = 144
+  B buoc 562: A_H=+3.855e-07 A_psiS=+3.890e-07 A_psiU=+3.936e-07 a_tip=0.00 ell tip=(nan,nan)
+  step 563  u = 5.630e-03  F = 606.5854  d_tip = 1.000  a = 0.1554  H/Hc =  1868.61  stagg = 200  SNES=-5
+  B buoc 563: A_H=+8.809e-01 A_psiS=+9.997e-01 A_psiU=+9.997e-01 a_tip=8.10 ell tip=(0.5800,0.5025)
+  step 564  u = 5.640e-03  F = 334.7150  d_tip = 1.000  a = 0.4121  H/Hc =  4551.76  stagg = 200
+  B buoc 564: A_H=+9.439e-01 A_psiS=+1.000e+00 A_psiU=+1.000e+00 a_tip=28.35 ell tip=(0.7825,0.5025)
+  step 565  u = 5.650e-03  F =   0.3982  d_tip = 1.000  a = 0.6808  H/Hc =  5336.79  stagg = 192
+  B buoc 565: A_H=+9.512e-01 A_psiS=+1.000e+00 A_psiU=+1.000e+00 a_tip=50.21 ell tip=(1.0000,0.5050)
+  load has fallen below 25 % of peak -- stopping
+
+============================================================
+  model AT2   ell = 0.01 mm
+  PEAK LOAD = 733.4103 N/mm   at step 562 of 565
+  nominal peak stress = 733.4103 MPa   (f_t = 3.5 MPa)
+  expected for a half-ligament notch: 1.750 MPa
+  final load = 0.1 % of peak ; final d ahead of the tip = 1.000 ; crack extension = 0.6808 mm (68.1 ell)
+  fracture peak confirmed: load fell past 60 % and a crack ran
+  *** 1 of 565 steps had a failed damage solve
+  wrote loaddisp_KP_dg0_nx400_n4.txt
+============================================================
+=== EXIT=0 2026-12-12T08:29:59Z
