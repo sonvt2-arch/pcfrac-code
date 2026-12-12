@@ -186,3 +186,69 @@ model=AT2  ell=0.01 mm  nx=400  h=0.0025 mm  h/ell=0.25
 [0]PETSC ERROR: to get more information on the crash.
 Abort(59) on node 0 (rank 0 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 59) - process 0
 === EXIT=124 2026-12-12T07:48:45Z
+=== CHANG 3 2026-12-12T11:31:14Z --resume (GitHub Actions)
+=== MAY: 4 nhan;  Intel(R) Xeon(R) 6975P-C
+  w_c = 2Gc/ft = 1.54286 mm ; elastic limit = 1.667e-05 mm (92571x smaller)
+  ramp: 40 fine steps to 6.667e-05 (step 1.67e-06), then 40 steps to 4.629e+00 (step 1.16e-01)
+model=AT2  ell=0.01 mm  nx=400  h=0.0025 mm  h/ell=0.25
+  KHIA: --notch geom  khe hinh hoc, 200 nut nhan doi tren y = 0.5, x < 0.5 (ban sao y + 1e-08); khong dat d = 1
+  PHAN HOACH: --phanhoach mac-dinh --xao 0  nhan = 4  o so huu/ghost = [40423, 40005, 39490, 40082]/[408, 208, 393, 208]  thieu = 0  crc = acdbb88e  cot qua y=0.5 khac nhan = 210/400
+  LUOI: --cell quad  (tu giac Q1)  so phan tu = 160000  so dinh = 161001
+  NHIEU LUOI: --jitter 0 --seed 0   (tat)
+  KHONG GIAN H: --hspace cg1nmax   (psi+ tai nut cua TUNG phan tu ke, max qua phan tu, H = max tung nut)
+  PHEP TACH NANG LUONG: --split amor
+  TAI: --load surfing  K_ap = 8.372345e+02  (K^2/E' = 1.125000 Gc)  da = 2.500000e-03 mm/buoc  nr = 10  kappa = 1.8000  E' = 2.307692e+05
+  DIEU KIEN NGAM: --grip clamp  (u_x = 0 tren ca hai canh)
+  NOTCH DOFS (nhan 0, cuc bo) = 0   --notch geom
+  damage threshold H_crit = 1.3500e+02 ; ft^2/(2E) = 2.9167e-05
+  RESUME: chay tiep tu buoc 58 (diem kiem buoc 57)
+  SURF step  58  xc = 0.620000  xt = 0.680000  K/Kap = 1.0000  J = 2.313608e+00  J/Gc = 0.856892  J2/Gc = 0.844901  J/Gceff = 0.761682  Gs = 7.215975e-01
+  step  58  u = 6.200e-01  F =   2.3136  d_tip = 1.000  a = 0.2673  H/Hc =  2823.46  stagg = 200
+  SURF step  59  xc = 0.622500  xt = 0.682500  K/Kap = 1.0000  J = 2.313763e+00  J/Gc = 0.856949  J2/Gc = 0.844975  J/Gceff = 0.761733  Gs = 7.309886e-01
+  step  59  u = 6.225e-01  F =   2.3138  d_tip = 1.000  a = 0.2707  H/Hc =  2868.48  stagg = 200
+  SURF step  60  xc = 0.625000  xt = 0.685000  K/Kap = 1.0000  J = 2.313998e+00  J/Gc = 0.857036  J2/Gc = 0.845082  J/Gceff = 0.761810  Gs = 7.403432e-01
+  step  60  u = 6.250e-01  F =   2.3140  d_tip = 1.000  a = 0.2742  H/Hc =  2913.44  stagg = 200
+  SURF step  61  xc = 0.627500  xt = 0.687500  K/Kap = 1.0000  J = 2.314339e+00  J/Gc = 0.857163  J2/Gc = 0.845234  J/Gceff = 0.761922  Gs = 7.496498e-01
+  step  61  u = 6.275e-01  F =   2.3143  d_tip = 1.000  a = 0.2776  H/Hc =  2958.30  stagg = 200
+  SURF step  62  xc = 0.630000  xt = 0.690000  K/Kap = 1.0000  J = 2.314820e+00  J/Gc = 0.857341  J2/Gc = 0.845443  J/Gceff = 0.762081  Gs = 7.588926e-01
+  step  62  u = 6.300e-01  F =   2.3148  d_tip = 1.000  a = 0.2811  H/Hc =  3003.04  stagg = 200
+  SURF step  63  xc = 0.632500  xt = 0.692500  K/Kap = 1.0000  J = 2.315500e+00  J/Gc = 0.857592  J2/Gc = 0.845735  J/Gceff = 0.762304  Gs = 7.680442e-01
+  step  63  u = 6.325e-01  F =   2.3155  d_tip = 1.000  a = 0.2845  H/Hc =  3047.61  stagg = 200
+  SURF step  64  xc = 0.635000  xt = 0.695000  K/Kap = 1.0000  J = 2.316433e+00  J/Gc = 0.857938  J2/Gc = 0.846132  J/Gceff = 0.762612  Gs = 7.770770e-01
+  step  64  u = 6.350e-01  F =   2.3164  d_tip = 1.000  a = 0.2878  H/Hc =  3091.97  stagg = 200
+  SURF step  65  xc = 0.637500  xt = 0.697500  K/Kap = 1.0000  J = 2.317552e+00  J/Gc = 0.858353  J2/Gc = 0.846607  J/Gceff = 0.762980  Gs = 7.860176e-01
+  step  65  u = 6.375e-01  F =   2.3176  d_tip = 1.000  a = 0.2911  H/Hc =  3136.17  stagg = 200
+  SURF step  66  xc = 0.640000  xt = 0.700000  K/Kap = 1.0000  J = 2.318688e+00  J/Gc = 0.858773  J2/Gc = 0.847088  J/Gceff = 0.763354  Gs = 7.949576e-01
+  step  66  u = 6.400e-01  F =   2.3187  d_tip = 1.000  a = 0.2944  H/Hc =  3180.40  stagg = 200
+  SURF step  67  xc = 0.642500  xt = 0.702500  K/Kap = 1.0000  J = 2.319681e+00  J/Gc = 0.859141  J2/Gc = 0.847511  J/Gceff = 0.763681  Gs = 8.039571e-01
+  step  67  u = 6.425e-01  F =   2.3197  d_tip = 1.000  a = 0.2978  H/Hc =  3224.80  stagg = 200
+  SURF step  68  xc = 0.645000  xt = 0.705000  K/Kap = 1.0000  J = 2.320443e+00  J/Gc = 0.859423  J2/Gc = 0.847839  J/Gceff = 0.763932  Gs = 8.130572e-01
+  step  68  u = 6.450e-01  F =   2.3204  d_tip = 1.000  a = 0.3011  H/Hc =  3269.44  stagg = 200
+  SURF step  69  xc = 0.647500  xt = 0.707500  K/Kap = 1.0000  J = 2.320986e+00  J/Gc = 0.859625  J2/Gc = 0.848076  J/Gceff = 0.764111  Gs = 8.222514e-01
+  step  69  u = 6.475e-01  F =   2.3210  d_tip = 1.000  a = 0.3045  H/Hc =  3314.29  stagg = 200
+  SURF step  70  xc = 0.650000  xt = 0.710000  K/Kap = 1.0000  J = 2.321365e+00  J/Gc = 0.859765  J2/Gc = 0.848246  J/Gceff = 0.764235  Gs = 8.315140e-01
+  step  70  u = 6.500e-01  F =   2.3214  d_tip = 1.000  a = 0.3080  H/Hc =  3359.31  stagg = 200
+  SURF step  71  xc = 0.652500  xt = 0.712500  K/Kap = 1.0000  J = 2.321661e+00  J/Gc = 0.859874  J2/Gc = 0.848382  J/Gceff = 0.764333  Gs = 8.408095e-01
+  step  71  u = 6.525e-01  F =   2.3217  d_tip = 1.000  a = 0.3114  H/Hc =  3404.42  stagg = 200
+  SURF step  72  xc = 0.655000  xt = 0.715000  K/Kap = 1.0000  J = 2.321936e+00  J/Gc = 0.859976  J2/Gc = 0.848509  J/Gceff = 0.764423  Gs = 8.501121e-01
+  step  72  u = 6.550e-01  F =   2.3219  d_tip = 1.000  a = 0.3149  H/Hc =  3449.56  stagg = 200
+  SURF step  73  xc = 0.657500  xt = 0.717500  K/Kap = 1.0000  J = 2.322149e+00  J/Gc = 0.860055  J2/Gc = 0.848612  J/Gceff = 0.764494  Gs = 8.594386e-01
+  step  73  u = 6.575e-01  F =   2.3221  d_tip = 1.000  a = 0.3183  H/Hc =  3494.76  stagg = 200
+  SURF step  74  xc = 0.660000  xt = 0.720000  K/Kap = 1.0000  J = 2.322361e+00  J/Gc = 0.860134  J2/Gc = 0.848714  J/Gceff = 0.764563  Gs = 8.687632e-01
+  step  74  u = 6.600e-01  F =   2.3224  d_tip = 1.000  a = 0.3218  H/Hc =  3539.98  stagg = 200
+  SURF step  75  xc = 0.662500  xt = 0.722500  K/Kap = 1.0000  J = 2.322578e+00  J/Gc = 0.860214  J2/Gc = 0.848819  J/Gceff = 0.764635  Gs = 8.780832e-01
+  step  75  u = 6.625e-01  F =   2.3226  d_tip = 1.000  a = 0.3252  H/Hc =  3585.20  stagg = 200
+  SURF step  76  xc = 0.665000  xt = 0.722500  K/Kap = 1.0000  J = 2.321757e+00  J/Gc = 0.859910  J2/Gc = 0.847488  J/Gceff = 0.764365  Gs = 8.874324e-01
+  step  76  u = 6.650e-01  F =   2.3218  d_tip = 1.000  a = 0.3287  H/Hc =  3630.49  stagg = 200
+
+===================================================================================
+=   BAD TERMINATION OF ONE OF YOUR APPLICATION PROCESSES
+=   PID 192 RUNNING AT 2f778eb5f032
+=   EXIT CODE: 15
+=   CLEANING UP REMAINING PROCESSES
+=   YOU CAN IGNORE THE BELOW CLEANUP MESSAGES
+===================================================================================
+YOUR APPLICATION TERMINATED WITH THE EXIT STRING: Terminated (signal 15)
+This typically refers to a problem with your application.
+Please see the FAQ page for debugging suggestions
+=== EXIT=124 2026-12-12T16:51:14Z
