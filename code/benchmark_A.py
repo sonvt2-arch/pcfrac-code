@@ -183,7 +183,9 @@ p.add_argument("--stagtol", type=float, default=None,
 p.add_argument("--udeg", type=int, choices=[1, 2], default=1,
                help="bac Lagrange cua chuyen vi u (vong 12-O): 1 = Q1/P1 nhu cu (mac dinh, "
                     "khong doi tung bit); 2 = Q2/P2, d van bac 1")
-p.add_argument("--bo-giai", dest="bo_giai", choices=["staggered", "monolithic"], default="staggered",
+p.add_argument("--omega", type=float, default=1.5,
+               help="(vong 13-U) he so over-relaxation cho --bo-giai stag-omega")
+p.add_argument("--bo-giai", dest="bo_giai", choices=["staggered", "monolithic", "stag-omega"], default="staggered",
                help="(vong 13-U) staggered = nhu cu (mac dinh, khong doi tung bit); monolithic = Newton dong "
                     "thoi tren (u,d), SNES vinewtonrsls voi can duoi d_n, H = max(H_n, Pi_S psi+(u)) danh gia lai "
                     "o MOI lan tinh phan du; buoc that bai -> cuu bang vong staggered (dem, in CUU)")
@@ -1156,6 +1158,8 @@ if _SNES_STYLE:
         # d hien tai bang d_old o thoi diem nay (vong so le vua copy), nen
         # no vua la diem xuat phat kha thi vua la chan duoi.
         _lb_d.x.array[:] = d.x.array
+        if args.bo_giai == "stag-omega":         # vong 13-U: can duoi = d dau buoc
+            _lb_d.x.array[:] = _d_dau.x.array
         prob_d.solver.setVariableBounds(_lb_d.x.petsc_vec, _ub_d.x.petsc_vec)
         out = prob_d.solve()
         # A silently diverging solve looks exactly like "nothing happened",
@@ -1542,6 +1546,16 @@ if args.do_B:
 if args.khong_lich_su and comm.rank == 0:
     print("  KHONG LICH SU: H := psi+ hien tai (khong max theo thoi gian), giu d >= d_cu", flush=True)
 
+if args.bo_giai == "stag-omega":
+    # Vong 13-U (du phong): staggered co gia toc.  d_{k+1} = clip(d_k + omega (d~ - d_k), d_n, 1),
+    # d~ = nghiem bai hu hong voi can duoi d_n (dau buoc, khong phai vong truoc) de vuot qua co the
+    # duoc keo lai; H = max(H_n, Pi_S psi+(u_k)) (khong khoa max qua cac vong).  Thoat cung tieu chi.
+    if args.khong_lich_su or not _SNES_STYLE:
+        raise SystemExit("--bo-giai stag-omega: khong ho tro --khong-lich-su / DOLFINx cu")
+    _d_dau, _H_dau_s = Function(V_d), Function(V_H)
+    if comm.rank == 0:
+        print(f"  BO GIAI: stag-omega (over-relaxation omega = {args.omega})", flush=True)
+
 if args.bo_giai == "monolithic":
     # Vong 13-U.  Newton DONG THOI tren (u, d), mot he khoi (kind="mpi"), LU MUMPS.
     # Phan du: dung F_u (dan hoi suy giam) va F_d (nhu staggered); H trong F_d la
@@ -1641,16 +1655,32 @@ for step in range(start_step, args.steps + 1):
             _n_cuu += 1
             if comm.rank == 0:
                 print(f"  CUU step {step}: monolithic SNES={reason} sau {_km} vong -> staggered", flush=True)
+        if args.bo_giai == "stag-omega" and k == 0:        # vong 13-U
+            _d_dau.x.array[:] = d.x.array
+            _H_dau_s.x.array[:] = H.x.array
         prob_u.solve()
         _psi_update()
         psi_fn.x.scatter_forward()
         H.x.array[:] = np.maximum(H.x.array, psi_fn.x.array)
         if args.khong_lich_su:                          # vong 12-M: bo lich su
             H.x.array[:] = psi_fn.x.array
+        if args.bo_giai == "stag-omega":                # vong 13-U
+            H.x.array[:] = np.maximum(_H_dau_s.x.array, psi_fn.x.array)
         H.x.scatter_forward()
         d_old.x.array[:] = d.x.array
         reason = solve_damage()
         d.x.scatter_forward()
+        if args.bo_giai == "stag-omega":                # vong 13-U
+            d.x.array[:] = np.clip(d_old.x.array + args.omega * (d.x.array - d_old.x.array),
+                                   _d_dau.x.array, 1.0)
+            d.x.scatter_forward()
+            gn = _g_num(d.x.array)
+            go = _g_num(d_old.x.array)
+            dd = float(np.max(np.abs(gn - go))) if gn.size else 0.0
+            dd = comm.allreduce(dd, op=MPI.MAX)
+            if dd < 1e-6 and (args.stagtol is None or dd < args.stagtol):
+                break
+            continue
         # Irreversibility AND the physical bound 0 <= d <= 1.  Only the
         # lower bound was applied before, so d drifted to 1.372 on the
         # ell = 0.1 run: past d = 1 the Wu degradation function and its
