@@ -2120,3 +2120,182 @@ model=AT2  ell=0.01 mm  nx=200  h=0.0050 mm  h/ell=0.50
 [0]PETSC ERROR: to get more information on the crash.
 Abort(59) on node 0 (rank 0 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 59) - process 0
 === EXIT=124 2026-12-12T00:49:01Z
+=== CHANG 2 2026-12-12T04:40:21Z --resume (GitHub Actions)
+=== MAY: 4 nhan;  AMD EPYC 9V74 80-Core Processor
+  w_c = 2Gc/ft = 1.54286 mm ; elastic limit = 1.667e-05 mm (92571x smaller)
+  ramp: 100 fine steps to 1.000e-03 (step 1.00e-05), then 1900 steps to 2.000e-02 (step 1.00e-05)
+model=AT2  ell=0.01 mm  nx=200  h=0.0050 mm  h/ell=0.50
+  KHIA: --notch geom  khe hinh hoc, 100 nut nhan doi tren y = 0.5, x < 0.5 (ban sao y + 1e-08); khong dat d = 1
+  PHAN HOACH: --phanhoach mac-dinh --xao 0  nhan = 1  o so huu/ghost = [40000]/[0]  thieu = 0  crc = 27f1082d  cot qua y=0.5 khac nhan = 0/200
+  LUOI: --cell quad  (tu giac Q1)  so phan tu = 40000  so dinh = 40501
+  NHIEU LUOI: --jitter 0 --seed 0   (tat)
+  KHONG GIAN H: --hspace cg1nmean   (psi+ tai nut cua TUNG phan tu ke, trung binh qua phan tu, H = max tung nut)
+  PHEP TACH NANG LUONG: --split amor
+  TAI: --load shear (SENS)
+  NOTCH DOFS (nhan 0, cuc bo) = 0   --notch geom
+  damage threshold H_crit = 1.3500e+02 ; ft^2/(2E) = 2.9167e-05
+  RESUME: chay tiep tu buoc 1030 (diem kiem buoc 1029)
+  B NGUOI GHI (XUOI <- dung): nut tren n=72 f_gan(T)=0.000; nut duoi n=72 f_gan(B)=1.000; W=f_gan(B)-f_gan(T)=+1.000; nut tren mat n=9 ti le nguoi ghi o tren=1.000; ti le nguoi ghi phia x lon=0.941
+  B NGUOI GHI (NGUOC): nut tren n=72 f_gan(T)=1.000; nut duoi n=72 f_gan(B)=0.000; W=f_gan(B)-f_gan(T)=-1.000; nut tren mat n=9 ti le nguoi ghi o tren=0.000; ti le nguoi ghi phia x lon=0.052
+  step 1030  u = 1.030e-02  F = 293.3125  d_tip = 1.000  a = 0.3576  H/Hc =   826.81  stagg = 200
+  B buoc 1030: A_H=-9.681e-01 A_psiS=-9.693e-01 A_psiU=-9.980e-01 a_tip=18.88 ell tip=(0.6300,0.3650)
+  step 1031  u = 1.031e-02  F = 292.9026  d_tip = 1.000  a = 0.3594  H/Hc =   833.27  stagg = 200
+  B buoc 1031: A_H=-9.681e-01 A_psiS=-9.693e-01 A_psiU=-9.980e-01 a_tip=18.88 ell tip=(0.6300,0.3650)
+  step 1032  u = 1.032e-02  F = 289.6523  d_tip = 1.000  a = 0.3688  H/Hc =   859.83  stagg = 200
+  B buoc 1032: A_H=-9.684e-01 A_psiS=-9.696e-01 A_psiU=-9.981e-01 a_tip=19.59 ell tip=(0.6350,0.3600)
+  step 1033  u = 1.033e-02  F = 289.6255  d_tip = 1.000  a = 0.3696  H/Hc =   863.62  stagg = 200
+  B buoc 1033: A_H=-9.684e-01 A_psiS=-9.696e-01 A_psiU=-9.981e-01 a_tip=19.59 ell tip=(0.6350,0.3600)
+  step 1034  u = 1.034e-02  F = 289.1401  d_tip = 1.000  a = 0.3716  H/Hc =   870.64  stagg = 200
+  B buoc 1034: A_H=-9.685e-01 A_psiS=-9.697e-01 A_psiU=-9.981e-01 a_tip=19.59 ell tip=(0.6350,0.3600)
+  step 1035  u = 1.035e-02  F = 285.9961  d_tip = 1.000  a = 0.3807  H/Hc =   896.46  stagg = 200
+  B buoc 1035: A_H=-9.687e-01 A_psiS=-9.699e-01 A_psiU=-9.982e-01 a_tip=20.30 ell tip=(0.6400,0.3550)
+  step 1036  u = 1.036e-02  F = 285.9764  d_tip = 1.000  a = 0.3815  H/Hc =   900.23  stagg = 200
+  B buoc 1036: A_H=-9.688e-01 A_psiS=-9.699e-01 A_psiU=-9.982e-01 a_tip=20.30 ell tip=(0.6400,0.3550)
+  step 1037  u = 1.037e-02  F = 285.5809  d_tip = 1.000  a = 0.3833  H/Hc =   906.66  stagg = 200
+  B buoc 1037: A_H=-9.688e-01 A_psiS=-9.700e-01 A_psiU=-9.982e-01 a_tip=20.30 ell tip=(0.6400,0.3550)
+  step 1038  u = 1.038e-02  F = 282.3714  d_tip = 1.000  a = 0.3926  H/Hc =   932.96  stagg = 200
+  B buoc 1038: A_H=-9.691e-01 A_psiS=-9.702e-01 A_psiU=-9.983e-01 a_tip=21.01 ell tip=(0.6450,0.3500)
+  step 1039  u = 1.039e-02  F = 282.3594  d_tip = 1.000  a = 0.3934  H/Hc =   936.72  stagg = 200
+  B buoc 1039: A_H=-9.691e-01 A_psiS=-9.702e-01 A_psiU=-9.983e-01 a_tip=21.01 ell tip=(0.6450,0.3500)
+  step 1040  u = 1.040e-02  F = 282.1101  d_tip = 1.000  a = 0.3948  H/Hc =   942.14  stagg = 200
+  B buoc 1040: A_H=-9.691e-01 A_psiS=-9.703e-01 A_psiU=-9.983e-01 a_tip=21.01 ell tip=(0.6450,0.3500)
+  step 1041  u = 1.041e-02  F = 278.7816  d_tip = 1.000  a = 0.4045  H/Hc =   969.31  stagg = 200
+  B buoc 1041: A_H=-9.694e-01 A_psiS=-9.705e-01 A_psiU=-9.984e-01 a_tip=21.71 ell tip=(0.6500,0.3450)
+  step 1042  u = 1.042e-02  F = 278.7685  d_tip = 1.000  a = 0.4052  H/Hc =   973.11  stagg = 200
+  B buoc 1042: A_H=-9.694e-01 A_psiS=-9.705e-01 A_psiU=-9.984e-01 a_tip=21.71 ell tip=(0.6500,0.3450)
+  step 1043  u = 1.043e-02  F = 278.6314  d_tip = 1.000  a = 0.4063  H/Hc =   977.78  stagg = 200
+  B buoc 1043: A_H=-9.694e-01 A_psiS=-9.705e-01 A_psiU=-9.984e-01 a_tip=21.71 ell tip=(0.6500,0.3450)
+  step 1044  u = 1.044e-02  F = 275.2752  d_tip = 1.000  a = 0.4161  H/Hc =  1005.18  stagg = 200
+  B buoc 1044: A_H=-9.696e-01 A_psiS=-9.707e-01 A_psiU=-9.985e-01 a_tip=22.42 ell tip=(0.6550,0.3400)
+  step 1045  u = 1.045e-02  F = 275.1974  d_tip = 1.000  a = 0.4170  H/Hc =  1009.47  stagg = 192
+  B buoc 1045: A_H=-9.697e-01 A_psiS=-9.707e-01 A_psiU=-9.985e-01 a_tip=22.42 ell tip=(0.6550,0.3400)
+  step 1046  u = 1.046e-02  F = 275.1317  d_tip = 1.000  a = 0.4179  H/Hc =  1013.68  stagg = 200
+  B buoc 1046: A_H=-9.697e-01 A_psiS=-9.708e-01 A_psiU=-9.985e-01 a_tip=22.42 ell tip=(0.6550,0.3400)
+  step 1047  u = 1.047e-02  F = 272.9001  d_tip = 1.000  a = 0.4248  H/Hc =  1033.17  stagg = 200
+  B buoc 1047: A_H=-9.698e-01 A_psiS=-9.709e-01 A_psiU=-9.985e-01 a_tip=22.63 ell tip=(0.6600,0.3400)
+  step 1048  u = 1.048e-02  F = 271.6388  d_tip = 1.000  a = 0.4288  H/Hc =  1045.85  stagg = 200
+  B buoc 1048: A_H=-9.699e-01 A_psiS=-9.710e-01 A_psiU=-9.985e-01 a_tip=23.13 ell tip=(0.6600,0.3350)
+  step 1049  u = 1.049e-02  F = 271.6211  d_tip = 1.000  a = 0.4296  H/Hc =  1049.76  stagg = 200
+  B buoc 1049: A_H=-9.699e-01 A_psiS=-9.710e-01 A_psiU=-9.985e-01 a_tip=23.13 ell tip=(0.6600,0.3350)
+  step 1050  u = 1.050e-02  F = 271.2653  d_tip = 1.000  a = 0.4313  H/Hc =  1056.06  stagg = 200
+  B buoc 1050: A_H=-9.700e-01 A_psiS=-9.710e-01 A_psiU=-9.985e-01 a_tip=23.13 ell tip=(0.6600,0.3350)
+  step 1051  u = 1.051e-02  F = 268.1107  d_tip = 1.000  a = 0.4406  H/Hc =  1082.14  stagg = 200
+  B buoc 1051: A_H=-9.702e-01 A_psiS=-9.712e-01 A_psiU=-9.986e-01 a_tip=23.83 ell tip=(0.6650,0.3300)
+  step 1052  u = 1.052e-02  F = 268.1147  d_tip = 1.000  a = 0.4413  H/Hc =  1085.94  stagg = 192
+  B buoc 1052: A_H=-9.702e-01 A_psiS=-9.712e-01 A_psiU=-9.986e-01 a_tip=23.83 ell tip=(0.6650,0.3300)
+  step 1053  u = 1.053e-02  F = 268.0136  d_tip = 1.000  a = 0.4422  H/Hc =  1090.47  stagg = 200
+  B buoc 1053: A_H=-9.702e-01 A_psiS=-9.712e-01 A_psiU=-9.986e-01 a_tip=23.83 ell tip=(0.6650,0.3300)
+  step 1054  u = 1.054e-02  F = 264.8785  d_tip = 1.000  a = 0.4516  H/Hc =  1116.47  stagg = 200
+  B buoc 1054: A_H=-9.704e-01 A_psiS=-9.714e-01 A_psiU=-9.987e-01 a_tip=24.54 ell tip=(0.6700,0.3250)
+  step 1055  u = 1.055e-02  F = 264.6098  d_tip = 1.000  a = 0.4530  H/Hc =  1122.23  stagg = 187
+  B buoc 1055: A_H=-9.704e-01 A_psiS=-9.714e-01 A_psiU=-9.987e-01 a_tip=24.54 ell tip=(0.6700,0.3250)
+  step 1056  u = 1.056e-02  F = 264.5871  d_tip = 1.000  a = 0.4537  H/Hc =  1126.25  stagg = 200
+  B buoc 1056: A_H=-9.704e-01 A_psiS=-9.715e-01 A_psiU=-9.987e-01 a_tip=24.54 ell tip=(0.6700,0.3250)
+  step 1057  u = 1.057e-02  F = 264.2215  d_tip = 1.000  a = 0.4554  H/Hc =  1132.69  stagg = 200
+  B buoc 1057: A_H=-9.705e-01 A_psiS=-9.715e-01 A_psiU=-9.987e-01 a_tip=24.54 ell tip=(0.6700,0.3250)
+  step 1058  u = 1.058e-02  F = 261.1154  d_tip = 1.000  a = 0.4646  H/Hc =  1158.58  stagg = 200
+  B buoc 1058: A_H=-9.706e-01 A_psiS=-9.716e-01 A_psiU=-9.987e-01 a_tip=25.25 ell tip=(0.6750,0.3200)
+  step 1059  u = 1.059e-02  F = 261.1233  d_tip = 1.000  a = 0.4653  H/Hc =  1162.42  stagg = 184
+  B buoc 1059: A_H=-9.706e-01 A_psiS=-9.717e-01 A_psiU=-9.987e-01 a_tip=25.25 ell tip=(0.6750,0.3200)
+  step 1060  u = 1.060e-02  F = 261.0462  d_tip = 1.000  a = 0.4662  H/Hc =  1166.87  stagg = 200
+  B buoc 1060: A_H=-9.707e-01 A_psiS=-9.717e-01 A_psiU=-9.987e-01 a_tip=25.25 ell tip=(0.6750,0.3200)
+  step 1061  u = 1.061e-02  F = 258.6598  d_tip = 1.000  a = 0.4736  H/Hc =  1187.69  stagg = 200
+  B buoc 1061: A_H=-9.708e-01 A_psiS=-9.718e-01 A_psiU=-9.988e-01 a_tip=25.46 ell tip=(0.6800,0.3200)
+  step 1062  u = 1.062e-02  F = 257.6550  d_tip = 1.000  a = 0.4769  H/Hc =  1198.77  stagg = 196
+  B buoc 1062: A_H=-9.709e-01 A_psiS=-9.719e-01 A_psiU=-9.988e-01 a_tip=25.96 ell tip=(0.6800,0.3150)
+  step 1063  u = 1.063e-02  F = 257.6530  d_tip = 1.000  a = 0.4776  H/Hc =  1202.72  stagg = 200
+  B buoc 1063: A_H=-9.709e-01 A_psiS=-9.719e-01 A_psiU=-9.988e-01 a_tip=25.96 ell tip=(0.6800,0.3150)
+  step 1064  u = 1.064e-02  F = 257.4956  d_tip = 1.000  a = 0.4788  H/Hc =  1207.78  stagg = 200
+  B buoc 1064: A_H=-9.709e-01 A_psiS=-9.719e-01 A_psiU=-9.988e-01 a_tip=25.96 ell tip=(0.6800,0.3150)
+  step 1065  u = 1.065e-02  F = 254.2627  d_tip = 1.000  a = 0.4884  H/Hc =  1234.72  stagg = 200
+  B buoc 1065: A_H=-9.710e-01 A_psiS=-9.720e-01 A_psiU=-9.988e-01 a_tip=26.66 ell tip=(0.6850,0.3100)
+  step 1066  u = 1.066e-02  F = 254.2190  d_tip = 1.000  a = 0.4892  H/Hc =  1239.01  stagg = 170
+  B buoc 1066: A_H=-9.711e-01 A_psiS=-9.720e-01 A_psiU=-9.988e-01 a_tip=26.66 ell tip=(0.6850,0.3100)
+  step 1067  u = 1.067e-02  F = 254.1959  d_tip = 1.000  a = 0.4899  H/Hc =  1243.15  stagg = 200
+  B buoc 1067: A_H=-9.711e-01 A_psiS=-9.721e-01 A_psiU=-9.988e-01 a_tip=26.66 ell tip=(0.6850,0.3100)
+  step 1068  u = 1.068e-02  F = 253.8910  d_tip = 1.000  a = 0.4915  H/Hc =  1249.31  stagg = 200
+  B buoc 1068: A_H=-9.711e-01 A_psiS=-9.721e-01 A_psiU=-9.988e-01 a_tip=26.66 ell tip=(0.6850,0.3100)
+  step 1069  u = 1.069e-02  F = 250.7803  d_tip = 1.000  a = 0.5008  H/Hc =  1275.48  stagg = 200
+  B buoc 1069: A_H=-9.712e-01 A_psiS=-9.722e-01 A_psiU=-9.989e-01 a_tip=27.37 ell tip=(0.6900,0.3050)
+  step 1070  u = 1.070e-02  F = 250.7898  d_tip = 1.000  a = 0.5015  H/Hc =  1279.43  stagg = 172
+  B buoc 1070: A_H=-9.713e-01 A_psiS=-9.722e-01 A_psiU=-9.989e-01 a_tip=27.37 ell tip=(0.6900,0.3050)
+  step 1071  u = 1.071e-02  F = 250.7453  d_tip = 1.000  a = 0.5022  H/Hc =  1283.78  stagg = 200
+  B buoc 1071: A_H=-9.713e-01 A_psiS=-9.722e-01 A_psiU=-9.989e-01 a_tip=27.37 ell tip=(0.6900,0.3050)
+  step 1072  u = 1.072e-02  F = 250.1554  d_tip = 1.000  a = 0.5046  H/Hc =  1292.01  stagg = 200
+  B buoc 1072: A_H=-9.713e-01 A_psiS=-9.723e-01 A_psiU=-9.989e-01 a_tip=27.37 ell tip=(0.6900,0.3050)
+  step 1073  u = 1.073e-02  F = 247.3660  d_tip = 1.000  a = 0.5130  H/Hc =  1316.01  stagg = 200
+  B buoc 1073: A_H=-9.714e-01 A_psiS=-9.724e-01 A_psiU=-9.989e-01 a_tip=28.08 ell tip=(0.6950,0.3000)
+  step 1074  u = 1.074e-02  F = 247.3793  d_tip = 1.000  a = 0.5137  H/Hc =  1319.97  stagg = 175
+  B buoc 1074: A_H=-9.714e-01 A_psiS=-9.724e-01 A_psiU=-9.989e-01 a_tip=28.08 ell tip=(0.6950,0.3000)
+  step 1075  u = 1.075e-02  F = 247.3193  d_tip = 1.000  a = 0.5145  H/Hc =  1324.47  stagg = 200
+  B buoc 1075: A_H=-9.715e-01 A_psiS=-9.724e-01 A_psiU=-9.989e-01 a_tip=28.08 ell tip=(0.6950,0.3000)
+  step 1076  u = 1.076e-02  F = 246.3285  d_tip = 1.000  a = 0.5180  H/Hc =  1335.63  stagg = 200
+  B buoc 1076: A_H=-9.715e-01 A_psiS=-9.725e-01 A_psiU=-9.989e-01 a_tip=28.08 ell tip=(0.6950,0.3000)
+  step 1077  u = 1.077e-02  F = 243.9751  d_tip = 1.000  a = 0.5252  H/Hc =  1356.61  stagg = 200
+  B buoc 1077: A_H=-9.716e-01 A_psiS=-9.726e-01 A_psiU=-9.990e-01 a_tip=28.78 ell tip=(0.7000,0.2950)
+  step 1078  u = 1.078e-02  F = 243.9864  d_tip = 1.000  a = 0.5258  H/Hc =  1360.64  stagg = 177
+  B buoc 1078: A_H=-9.716e-01 A_psiS=-9.726e-01 A_psiU=-9.990e-01 a_tip=28.78 ell tip=(0.7000,0.2950)
+  step 1079  u = 1.079e-02  F = 243.9188  d_tip = 1.000  a = 0.5267  H/Hc =  1365.23  stagg = 200
+  B buoc 1079: A_H=-9.716e-01 A_psiS=-9.726e-01 A_psiU=-9.990e-01 a_tip=28.78 ell tip=(0.7000,0.2950)
+  step 1080  u = 1.080e-02  F = 242.6657  d_tip = 1.000  a = 0.5309  H/Hc =  1378.34  stagg = 200
+  B buoc 1080: A_H=-9.717e-01 A_psiS=-9.726e-01 A_psiU=-9.990e-01 a_tip=28.78 ell tip=(0.7000,0.2950)
+  step 1081  u = 1.081e-02  F = 240.5985  d_tip = 1.000  a = 0.5374  H/Hc =  1397.37  stagg = 200
+  B buoc 1081: A_H=-9.718e-01 A_psiS=-9.727e-01 A_psiU=-9.990e-01 a_tip=29.49 ell tip=(0.7050,0.2900)
+  step 1082  u = 1.082e-02  F = 240.6086  d_tip = 1.000  a = 0.5380  H/Hc =  1401.45  stagg = 177
+  B buoc 1082: A_H=-9.718e-01 A_psiS=-9.727e-01 A_psiU=-9.990e-01 a_tip=29.49 ell tip=(0.7050,0.2900)
+  step 1083  u = 1.083e-02  F = 240.5407  d_tip = 1.000  a = 0.5388  H/Hc =  1406.09  stagg = 200
+  B buoc 1083: A_H=-9.718e-01 A_psiS=-9.727e-01 A_psiU=-9.990e-01 a_tip=29.49 ell tip=(0.7050,0.2900)
+  step 1084  u = 1.084e-02  F = 239.3607  d_tip = 1.000  a = 0.5429  H/Hc =  1418.75  stagg = 200
+  B buoc 1084: A_H=-9.719e-01 A_psiS=-9.728e-01 A_psiU=-9.990e-01 a_tip=29.49 ell tip=(0.7050,0.2900)
+  step 1085  u = 1.085e-02  F = 237.2335  d_tip = 1.000  a = 0.5495  H/Hc =  1438.31  stagg = 200
+  B buoc 1085: A_H=-9.720e-01 A_psiS=-9.729e-01 A_psiU=-9.990e-01 a_tip=30.20 ell tip=(0.7100,0.2850)
+  step 1086  u = 1.086e-02  F = 237.2438  d_tip = 1.000  a = 0.5501  H/Hc =  1442.43  stagg = 174
+  B buoc 1086: A_H=-9.720e-01 A_psiS=-9.729e-01 A_psiU=-9.991e-01 a_tip=30.20 ell tip=(0.7100,0.2850)
+  step 1087  u = 1.087e-02  F = 237.1817  d_tip = 1.000  a = 0.5510  H/Hc =  1447.07  stagg = 200
+  B buoc 1087: A_H=-9.720e-01 A_psiS=-9.729e-01 A_psiU=-9.991e-01 a_tip=30.20 ell tip=(0.7100,0.2850)
+  step 1088  u = 1.088e-02  F = 236.3079  d_tip = 1.000  a = 0.5541  H/Hc =  1457.60  stagg = 200
+  B buoc 1088: A_H=-9.720e-01 A_psiS=-9.729e-01 A_psiU=-9.991e-01 a_tip=30.20 ell tip=(0.7100,0.2850)
+  step 1089  u = 1.089e-02  F = 233.8791  d_tip = 1.000  a = 0.5617  H/Hc =  1479.44  stagg = 200
+  B buoc 1089: A_H=-9.721e-01 A_psiS=-9.730e-01 A_psiU=-9.991e-01 a_tip=30.91 ell tip=(0.7150,0.2800)
+  step 1090  u = 1.090e-02  F = 233.8903  d_tip = 1.000  a = 0.5623  H/Hc =  1483.60  stagg = 170
+  B buoc 1090: A_H=-9.721e-01 A_psiS=-9.730e-01 A_psiU=-9.991e-01 a_tip=30.91 ell tip=(0.7150,0.2800)
+  step 1091  u = 1.091e-02  F = 233.8381  d_tip = 1.000  a = 0.5631  H/Hc =  1488.22  stagg = 200
+  B buoc 1091: A_H=-9.722e-01 A_psiS=-9.730e-01 A_psiU=-9.991e-01 a_tip=30.91 ell tip=(0.7150,0.2800)
+  step 1092  u = 1.092e-02  F = 233.2759  d_tip = 1.000  a = 0.5653  H/Hc =  1496.54  stagg = 200
+  B buoc 1092: A_H=-9.722e-01 A_psiS=-9.731e-01 A_psiU=-9.991e-01 a_tip=30.91 ell tip=(0.7150,0.2800)
+  step 1093  u = 1.093e-02  F = 230.5351  d_tip = 1.000  a = 0.5738  H/Hc =  1520.77  stagg = 200
+  B buoc 1093: A_H=-9.723e-01 A_psiS=-9.732e-01 A_psiU=-9.991e-01 a_tip=31.61 ell tip=(0.7200,0.2750)
+  step 1094  u = 1.094e-02  F = 230.5469  d_tip = 1.000  a = 0.5744  H/Hc =  1524.97  stagg = 165
+  B buoc 1094: A_H=-9.723e-01 A_psiS=-9.732e-01 A_psiU=-9.991e-01 a_tip=31.61 ell tip=(0.7200,0.2750)
+  step 1095  u = 1.095e-02  F = 230.5063  d_tip = 1.000  a = 0.5751  H/Hc =  1529.55  stagg = 200
+  B buoc 1095: A_H=-9.723e-01 A_psiS=-9.732e-01 A_psiU=-9.991e-01 a_tip=31.61 ell tip=(0.7200,0.2750)
+  step 1096  u = 1.096e-02  F = 230.1504  d_tip = 1.000  a = 0.5768  H/Hc =  1536.43  stagg = 200
+  B buoc 1096: A_H=-9.723e-01 A_psiS=-9.732e-01 A_psiU=-9.991e-01 a_tip=31.61 ell tip=(0.7200,0.2750)
+  step 1097  u = 1.097e-02  F = 227.2020  d_tip = 1.000  a = 0.5859  H/Hc =  1562.31  stagg = 200
+  B buoc 1097: A_H=-9.724e-01 A_psiS=-9.733e-01 A_psiU=-9.992e-01 a_tip=32.32 ell tip=(0.7250,0.2700)
+  step 1098  u = 1.098e-02  F = 227.2116  d_tip = 1.000  a = 0.5865  H/Hc =  1566.56  stagg = 160
+  B buoc 1098: A_H=-9.725e-01 A_psiS=-9.733e-01 A_psiU=-9.992e-01 a_tip=32.32 ell tip=(0.7250,0.2700)
+  step 1099  u = 1.099e-02  F = 227.1823  d_tip = 1.000  a = 0.5872  H/Hc =  1571.10  stagg = 200
+  B buoc 1099: A_H=-9.725e-01 A_psiS=-9.733e-01 A_psiU=-9.992e-01 a_tip=32.32 ell tip=(0.7250,0.2700)
+  step 1100  u = 1.100e-02  F = 226.9481  d_tip = 1.000  a = 0.5885  H/Hc =  1577.15  stagg = 200
+  B buoc 1100: A_H=-9.725e-01 A_psiS=-9.733e-01 A_psiU=-9.992e-01 a_tip=32.32 ell tip=(0.7250,0.2700)
+  step 1101  u = 1.101e-02  F = 223.8857  d_tip = 1.000  a = 0.5980  H/Hc =  1604.01  stagg = 200
+  B buoc 1101: A_H=-9.726e-01 A_psiS=-9.735e-01 A_psiU=-9.992e-01 a_tip=33.03 ell tip=(0.7300,0.2650)
+  step 1102  u = 1.102e-02  F = 223.8825  d_tip = 1.000  a = 0.5986  H/Hc =  1608.40  stagg = 156
+  B buoc 1102: A_H=-9.726e-01 A_psiS=-9.735e-01 A_psiU=-9.992e-01 a_tip=33.03 ell tip=(0.7300,0.2650)
+  step 1103  u = 1.103e-02  F = 223.8635  d_tip = 1.000  a = 0.5993  H/Hc =  1612.91  stagg = 200
+  B buoc 1103: A_H=-9.726e-01 A_psiS=-9.735e-01 A_psiU=-9.992e-01 a_tip=33.03 ell tip=(0.7300,0.2650)
+  step 1104  u = 1.104e-02  F = 223.7060  d_tip = 1.000  a = 0.6003  H/Hc =  1618.45  stagg = 200
+  B buoc 1104: A_H=-9.726e-01 A_psiS=-9.735e-01 A_psiU=-9.992e-01 a_tip=33.03 ell tip=(0.7300,0.2650)
+  step 1105  u = 1.105e-02  F = 220.6232  d_tip = 1.000  a = 0.6099  H/Hc =  1645.60  stagg = 200
+  B buoc 1105: A_H=-9.727e-01 A_psiS=-9.736e-01 A_psiU=-9.992e-01 a_tip=33.73 ell tip=(0.7350,0.2600)
+  step 1106  u = 1.106e-02  F = 220.5591  d_tip = 1.000  a = 0.6107  H/Hc =  1650.49  stagg = 157
+  B buoc 1106: A_H=-9.727e-01 A_psiS=-9.736e-01 A_psiU=-9.992e-01 a_tip=33.73 ell tip=(0.7350,0.2600)
+[0]PETSC ERROR: ------------------------------------------------------------------------
+[0]PETSC ERROR: Caught signal number 15 Terminate: Some process (or the batch system) has told this process to end
+[0]PETSC ERROR: Try option -start_in_debugger or -on_error_attach_debugger
+[0]PETSC ERROR: or see https://petsc.org/release/faq/#valgrind and https://petsc.org/release/faq/
+[0]PETSC ERROR: configure using --with-debugging=yes, recompile, link, and run 
+[0]PETSC ERROR: to get more information on the crash.
+Abort(59) on node 0 (rank 0 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 59) - process 0
+=== EXIT=124 2026-12-12T10:00:21Z
