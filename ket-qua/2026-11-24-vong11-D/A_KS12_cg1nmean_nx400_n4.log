@@ -150,3 +150,61 @@ model=AT2  ell=0.01 mm  nx=400  h=0.0025 mm  h/ell=0.25
 [0]PETSC ERROR: Caught signal number 15 Terminate: Some process (or the batch system) has told this process to end
 [0]PETSC ERROR: Try option -start_in_debugger or -on_error_attach_debugger
 [0]PETSC ERROR: === EXIT=124 2026-12-12T01:26:17Z
+=== CHANG 2 2026-12-12T03:59:53Z --resume (GitHub Actions)
+=== MAY: 4 nhan;  INTEL(R) XEON(R) PLATINUM 8573C
+  w_c = 2Gc/ft = 1.54286 mm ; elastic limit = 1.667e-05 mm (92571x smaller)
+  ramp: 40 fine steps to 6.667e-05 (step 1.67e-06), then 40 steps to 4.629e+00 (step 1.16e-01)
+model=AT2  ell=0.01 mm  nx=400  h=0.0025 mm  h/ell=0.25
+  KHIA: --notch geom  khe hinh hoc, 200 nut nhan doi tren y = 0.5, x < 0.5 (ban sao y + 1e-08); khong dat d = 1
+  PHAN HOACH: --phanhoach mac-dinh --xao 0  nhan = 4  o so huu/ghost = [40423, 40005, 39490, 40082]/[408, 208, 393, 208]  thieu = 0  crc = acdbb88e  cot qua y=0.5 khac nhan = 210/400
+  LUOI: --cell quad  (tu giac Q1)  so phan tu = 160000  so dinh = 161001
+  NHIEU LUOI: --jitter 0 --seed 0   (tat)
+  KHONG GIAN H: --hspace cg1nmean   (psi+ tai nut cua TUNG phan tu ke, trung binh qua phan tu, H = max tung nut)
+  PHEP TACH NANG LUONG: --split amor
+  TAI: --load surfing  K_ap = 8.372345e+02  (K^2/E' = 1.125000 Gc)  da = 2.500000e-03 mm/buoc  nr = 10  kappa = 1.8000  E' = 2.307692e+05
+  DIEU KIEN NGAM: --grip clamp  (u_x = 0 tren ca hai canh)
+  NOTCH DOFS (nhan 0, cuc bo) = 0   --notch geom
+  damage threshold H_crit = 1.3500e+02 ; ft^2/(2E) = 2.9167e-05
+  RESUME: chay tiep tu buoc 57 (diem kiem buoc 56)
+  SURF step  57  xc = 0.617500  xt = 0.597500  K/Kap = 1.0000  J = 3.056477e+00  J/Gc = 1.132029  J2/Gc = 1.114138  J/Gceff = 1.006248  Gs = 3.962056e-01
+  step  57  u = 6.175e-01  F =   3.0565  d_tip = 1.000  a = 0.1467  H/Hc =   861.83  stagg = 200
+  SURF step  58  xc = 0.620000  xt = 0.600000  K/Kap = 1.0000  J = 3.056706e+00  J/Gc = 1.132113  J2/Gc = 1.114149  J/Gceff = 1.006323  Gs = 4.055312e-01
+  step  58  u = 6.200e-01  F =   3.0567  d_tip = 1.000  a = 0.1502  H/Hc =   891.12  stagg = 200
+  SURF step  59  xc = 0.622500  xt = 0.602500  K/Kap = 1.0000  J = 3.056670e+00  J/Gc = 1.132100  J2/Gc = 1.114162  J/Gceff = 1.006311  Gs = 4.148666e-01
+  step  59  u = 6.225e-01  F =   3.0567  d_tip = 1.000  a = 0.1537  H/Hc =   920.40  stagg = 200
+  SURF step  60  xc = 0.625000  xt = 0.605000  K/Kap = 1.0000  J = 3.056634e+00  J/Gc = 1.132087  J2/Gc = 1.114176  J/Gceff = 1.006299  Gs = 4.242117e-01
+  step  60  u = 6.250e-01  F =   3.0566  d_tip = 1.000  a = 0.1571  H/Hc =   949.66  stagg = 200
+  SURF step  61  xc = 0.627500  xt = 0.607500  K/Kap = 1.0000  J = 3.056600e+00  J/Gc = 1.132074  J2/Gc = 1.114191  J/Gceff = 1.006288  Gs = 4.335664e-01
+  step  61  u = 6.275e-01  F =   3.0566  d_tip = 1.000  a = 0.1606  H/Hc =   978.89  stagg = 200
+  SURF step  62  xc = 0.630000  xt = 0.610000  K/Kap = 1.0000  J = 3.056568e+00  J/Gc = 1.132062  J2/Gc = 1.114206  J/Gceff = 1.006277  Gs = 4.429304e-01
+  step  62  u = 6.300e-01  F =   3.0566  d_tip = 1.000  a = 0.1640  H/Hc =  1008.12  stagg = 200
+  SURF step  63  xc = 0.632500  xt = 0.612500  K/Kap = 1.0000  J = 3.056538e+00  J/Gc = 1.132051  J2/Gc = 1.114220  J/Gceff = 1.006268  Gs = 4.523033e-01
+  step  63  u = 6.325e-01  F =   3.0565  d_tip = 1.000  a = 0.1675  H/Hc =  1037.32  stagg = 200
+  SURF step  64  xc = 0.635000  xt = 0.615000  K/Kap = 1.0000  J = 3.056511e+00  J/Gc = 1.132041  J2/Gc = 1.114234  J/Gceff = 1.006259  Gs = 4.616850e-01
+  step  64  u = 6.350e-01  F =   3.0565  d_tip = 1.000  a = 0.1710  H/Hc =  1066.52  stagg = 200
+  SURF step  65  xc = 0.637500  xt = 0.617500  K/Kap = 1.0000  J = 3.056486e+00  J/Gc = 1.132032  J2/Gc = 1.114247  J/Gceff = 1.006250  Gs = 4.710751e-01
+  step  65  u = 6.375e-01  F =   3.0565  d_tip = 1.000  a = 0.1745  H/Hc =  1095.69  stagg = 200
+  SURF step  66  xc = 0.640000  xt = 0.620000  K/Kap = 1.0000  J = 3.056464e+00  J/Gc = 1.132024  J2/Gc = 1.114258  J/Gceff = 1.006243  Gs = 4.804734e-01
+  step  66  u = 6.400e-01  F =   3.0565  d_tip = 1.000  a = 0.1780  H/Hc =  1124.86  stagg = 200
+  SURF step  67  xc = 0.642500  xt = 0.622500  K/Kap = 1.0000  J = 3.056444e+00  J/Gc = 1.132016  J2/Gc = 1.114268  J/Gceff = 1.006237  Gs = 4.898796e-01
+  step  67  u = 6.425e-01  F =   3.0564  d_tip = 1.000  a = 0.1814  H/Hc =  1154.00  stagg = 200
+  SURF step  68  xc = 0.645000  xt = 0.625000  K/Kap = 1.0000  J = 3.056426e+00  J/Gc = 1.132010  J2/Gc = 1.114277  J/Gceff = 1.006231  Gs = 4.992933e-01
+  step  68  u = 6.450e-01  F =   3.0564  d_tip = 1.000  a = 0.1849  H/Hc =  1183.13  stagg = 200
+  SURF step  69  xc = 0.647500  xt = 0.627500  K/Kap = 1.0000  J = 3.056410e+00  J/Gc = 1.132004  J2/Gc = 1.114284  J/Gceff = 1.006225  Gs = 5.087144e-01
+  step  69  u = 6.475e-01  F =   3.0564  d_tip = 1.000  a = 0.1884  H/Hc =  1212.25  stagg = 200
+  SURF step  70  xc = 0.650000  xt = 0.630000  K/Kap = 1.0000  J = 3.056395e+00  J/Gc = 1.131998  J2/Gc = 1.114290  J/Gceff = 1.006221  Gs = 5.181425e-01
+  step  70  u = 6.500e-01  F =   3.0564  d_tip = 1.000  a = 0.1919  H/Hc =  1241.36  stagg = 200
+  SURF step  71  xc = 0.652500  xt = 0.632500  K/Kap = 1.0000  J = 3.056382e+00  J/Gc = 1.131993  J2/Gc = 1.114295  J/Gceff = 1.006216  Gs = 5.275775e-01
+  step  71  u = 6.525e-01  F =   3.0564  d_tip = 1.000  a = 0.1954  H/Hc =  1270.44  stagg = 200
+  SURF step  72  xc = 0.655000  xt = 0.635000  K/Kap = 1.0000  J = 3.056369e+00  J/Gc = 1.131989  J2/Gc = 1.114298  J/Gceff = 1.006212  Gs = 5.370191e-01
+  step  72  u = 6.550e-01  F =   3.0564  d_tip = 1.000  a = 0.1989  H/Hc =  1299.52  stagg = 200
+  SURF step  73  xc = 0.657500  xt = 0.637500  K/Kap = 1.0000  J = 3.056357e+00  J/Gc = 1.131984  J2/Gc = 1.114300  J/Gceff = 1.006208  Gs = 5.464669e-01
+  step  73  u = 6.575e-01  F =   3.0564  d_tip = 1.000  a = 0.2024  H/Hc =  1328.58  stagg = 200
+[0]PETSC ERROR: ------------------------------------------------------------------------
+[0]PETSC ERROR: Caught signal number 15 Terminate: Some process (or the batch system) has told this process to end
+[0]PETSC ERROR: Try option -start_in_debugger or -on_error_attach_debugger
+[0]PETSC ERROR: or see https://petsc.org/release/faq/#valgrind and https://petsc.org/release/faq/
+[0]PETSC ERROR: configure using --with-debugging=yes, recompile, link, and run 
+[0]PETSC ERROR: to get more information on the crash.
+Abort(59) on node 0 (rank 0 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 59) - process 0
+=== EXIT=124 2026-12-12T09:19:53Z
