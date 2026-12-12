@@ -42,3 +42,4 @@ Ca không xong (không qua đỉnh): báo, không vào phán quyết. Không vi�
 - 10/12 22:30: hồi quy lần 1 (run 48601783652, gốc 0261b8b): 6/6 ca TRÙNG TỪNG BYTE, khói đúng (w_c 0,00018; H_crit = ft²/2E = 1,2742e-04) → `hoi-quy-1/`. Nhưng main đã nhận mã 12-G (--load surfing) trong lúc chờ → dựng lại nhánh `vong12-E-ft2` trên main mới, hồi quy lần 2 (4 ca, gốc = main 9ea07b0) → `hoi-quy-2/`.
 - 11/12 02:30: hồi quy lần 2 (run 48661449241, gốc main 9ea07b0): 4/4 TRÙNG TỪNG BYTE + khói đúng → gộp `--ft` vào main (chỉ 4 dòng thêm). Kích hoạt run 48697809368 (chay-noi-11D.yml, ds=.github/chay-noi-vong12-E.json), 8 ca.
 - 11/12 22:00: run 48697809368 chặng 1 hỏng cả 8 ca ngay khi khởi động (ảnh dolfinx:stable lên 0.12, mpirun -n 4 lỗi prte-rmaps alloc-error, EXIT=1, 0 bước) → huỷ run, xoá log hỏng, kích hoạt lại trên main đã ghim dolfinx v0.11.0 (cùng ds, cùng đối số).
+- 12/12 05:00: run chạy lại = 48884246775 (chay-noi-11D, dolfinx v0.11.0), đang xếp hàng.
