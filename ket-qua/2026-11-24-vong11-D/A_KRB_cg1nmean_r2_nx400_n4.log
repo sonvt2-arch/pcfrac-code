@@ -540,3 +540,52 @@ model=AT2  ell=0.01 mm  nx=400  h=0.0025 mm  h/ell=0.25
 [0]PETSC ERROR: to get more information on the crash.
 Abort(59) on node 0 (rank 0 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 59) - process 0
 === EXIT=124 2026-12-11T15:24:33Z
+=== CHANG 1 2026-12-12T07:33:26Z --resume (GitHub Actions)
+=== MAY: 4 nhan;  Intel(R) Xeon(R) 6975P-C
+  w_c = 2Gc/ft = 1.54286 mm ; elastic limit = 1.667e-05 mm (92571x smaller)
+  ramp: 100 fine steps to 1.000e-03 (step 1.00e-05), then 700 steps to 8.000e-03 (step 1.00e-05)
+model=AT2  ell=0.01 mm  nx=400  h=0.0025 mm  h/ell=0.25
+  KHIA: --notch round  rho = 0.02 mm (8 h), 3200 o bi bo, 417 nut bien khia, 156800 o; det goc nho nhat / h^2 = 0.9923; khong dat d = 1
+  PHAN HOACH: --phanhoach mac-dinh --xao 0  nhan = 4  o so huu/ghost = [38650, 39766, 38619, 39765]/[220, 380, 198, 398]  thieu = 3204  crc = 8e3b9e08  cot qua y=0.5 khac nhan = 9/400
+  LUOI: --cell quad  (tu giac Q1)  so phan tu = 156800  so dinh = 157801
+  NHIEU LUOI: --jitter 0 --seed 0   (tat)
+  KHONG GIAN H: --hspace cg1nmean   (psi+ tai nut cua TUNG phan tu ke, trung binh qua phan tu, H = max tung nut)
+  PHEP TACH NANG LUONG: --split amor
+  DIEU KIEN NGAM: --grip clamp  (u_x = 0 tren ca hai canh)
+  NOTCH DOFS (nhan 0, cuc bo) = 0   --notch round
+  damage threshold H_crit = 1.3500e+02 ; ft^2/(2E) = 2.9167e-05
+  RESUME: thu tu bac tu do khac, anh xa lai theo toa do
+  RESUME: chay tiep tu buoc 519 (diem kiem buoc 518)
+  step 519  u = 5.190e-03  F = 679.5933  d_tip = 0.143  a = 0.0245  H/Hc =     0.15  stagg = 32
+  step 520  u = 5.200e-03  F = 680.6297  d_tip = 0.144  a = 0.0248  H/Hc =     0.15  stagg = 33
+  step 521  u = 5.210e-03  F = 681.6584  d_tip = 0.146  a = 0.0250  H/Hc =     0.15  stagg = 35
+  step 522  u = 5.220e-03  F = 682.6788  d_tip = 0.147  a = 0.0253  H/Hc =     0.15  stagg = 36
+  step 523  u = 5.230e-03  F = 683.6895  d_tip = 0.149  a = 0.0256  H/Hc =     0.15  stagg = 38
+  step 524  u = 5.240e-03  F = 684.6893  d_tip = 0.151  a = 0.0259  H/Hc =     0.16  stagg = 40
+  step 525  u = 5.250e-03  F = 685.6765  d_tip = 0.152  a = 0.0262  H/Hc =     0.16  stagg = 43
+  step 526  u = 5.260e-03  F = 686.6488  d_tip = 0.154  a = 0.0265  H/Hc =     0.16  stagg = 46
+  step 527  u = 5.270e-03  F = 687.6026  d_tip = 0.156  a = 0.0269  H/Hc =     0.16  stagg = 50
+  step 528  u = 5.280e-03  F = 688.5330  d_tip = 0.158  a = 0.0272  H/Hc =     0.17  stagg = 55
+  step 529  u = 5.290e-03  F = 689.4326  d_tip = 0.161  a = 0.0276  H/Hc =     0.17  stagg = 62
+  step 530  u = 5.300e-03  F = 690.2888  d_tip = 0.164  a = 0.0281  H/Hc =     0.17  stagg = 73
+  step 531  u = 5.310e-03  F = 691.0761  d_tip = 0.167  a = 0.0286  H/Hc =     0.18  stagg = 90
+  step 532  u = 5.320e-03  F = 691.7198  d_tip = 0.171  a = 0.0292  H/Hc =     0.18  stagg = 131
+  step 533  u = 5.330e-03  F = 691.1094  d_tip = 0.185  a = 0.0312  H/Hc =     0.20  stagg = 200
+  step 534  u = 5.340e-03  F = 550.7441  d_tip = 1.000  a = 0.1799  H/Hc =  1059.17  stagg = 200  SNES=-5
+  step 535  u = 5.350e-03  F = 420.6809  d_tip = 1.000  a = 0.3230  H/Hc =  1740.93  stagg = 200
+  step 536  u = 5.360e-03  F = 319.1534  d_tip = 1.000  a = 0.4378  H/Hc =  2057.08  stagg = 200
+  step 537  u = 5.370e-03  F = 233.6905  d_tip = 1.000  a = 0.5363  H/Hc =  2229.59  stagg = 200
+  step 538  u = 5.380e-03  F =  32.2996  d_tip = 1.000  a = 0.7378  H/Hc =  2402.76  stagg = 200
+  load has fallen below 25 % of peak -- stopping
+
+============================================================
+  model AT2   ell = 0.01 mm
+  PEAK LOAD = 691.7198 N/mm   at step 532 of 538
+  nominal peak stress = 691.7198 MPa   (f_t = 3.5 MPa)
+  expected for a half-ligament notch: 1.750 MPa
+  final load = 4.7 % of peak ; final d ahead of the tip = 1.000 ; crack extension = 0.7378 mm (73.8 ell)
+  fracture peak confirmed: load fell past 60 % and a crack ran
+  *** 3 of 538 steps had a failed damage solve
+  wrote loaddisp_KRB_cg1nmean_r2_nx400_n4.txt
+============================================================
+=== EXIT=0 2026-12-12T10:39:04Z
