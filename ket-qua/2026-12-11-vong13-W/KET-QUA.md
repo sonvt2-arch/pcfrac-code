@@ -30,3 +30,26 @@ Ghi chú trung thực:
 (Docker Hub). Lượt 1 kéo ảnh lúc 10:28–10:48 UTC: log cả 3 job ghi `Digest: sha256:2ae4bfbc0d90…` = **v0.11.0**
 (không phải 0.12) — khớp việc 35 ca trùng từng byte với tham chiếu lưu (0.11). Từ ebf0d9c main ghim mọi workflow,
 gồm `hoi-quy-vong13W.yml`, về `dolfinx/dolfinx:v0.11.0`; lượt 2 chạy trên ảnh ghim này.
+
+## Lượt 2 — HEAD b05d2b0 (~12 giờ sau), run 48888964459, ảnh ghim `dolfinx/dolfinx:v0.11.0`
+
+So với lượt 1, benchmark_A.py có thêm 3 commit của phiên khác: 8cc2a25/04c964b (`--bo-giai monolithic`, 13-U) và
+076814a (`--duong-tai`, 13-S). Thêm 4 ca nhóm g: B_dg0_13S, B_cg1nmax_13S (so với tham chiếu của 13-S/13-U),
+K_duong_tai (13-S không lưu loaddisp khói → chỉ so với ref 076814a trên cùng máy), K_mono (so HU_mono_khoi).
+
+| Nhóm | Máy | Ca | ĐẠT | trùng tham chiếu lưu | trùng ref cùng máy |
+|---|---|---|---|---|---|
+| a b c | AMD EPYC 9V74 | 32 | 32 | 22 | 10 |
+| d | AMD EPYC 7763 | 8 | 8 | 7 | 1 (K_ft) |
+| e f g | Intel Xeon 6975P-C | 22 | 22 | 14 | 8 |
+| **Tổng** | | **62** | **62** | 43 | 19 |
+
+`py_compile` 31/31 tệp `code/*.py` OK. Không ca nào KHÔNG ĐẠT ở cả hai lượt → không cần bisect, không sửa mã.
+
+## Kết luận
+
+Cả hai lượt (HEAD 69522dc và b05d2b0): **mọi phép hồi quy của các workflow `hoi-quy-*.yml` + ca mặc định không cờ
+đều trùng từng byte** (58/58 và 62/62). Mọi cờ đã gộp (AT1, stagtol, refine-tip, khong-lich-su, maxstagg, amor3d,
+notch geom/round/hang-nut, surfing, cell tri, jitter, udeg, ft, xtip, dg1nut, dmaxit, phanhoach, duong-tai,
+bo-giai monolithic) cùng tồn tại trên main mà không đè nhau; đường mặc định không đổi. Giới hạn: ca K_ft chỉ so tất
+định cùng máy (xem ghi chú lượt 1); stag-omega (13-U) chưa có trên main nên không kiểm.
