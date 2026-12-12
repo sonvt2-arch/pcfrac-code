@@ -447,3 +447,150 @@ model=AT2  ell=0.01 mm  nx=100  h=0.0100 mm  h/ell=1.00  nz=2  t=0.0200 mm  --zb
 [0]PETSC ERROR: Caught signal number 15 Terminate: Some process (or the batch system) has told this process to end
 [0]PETSC ERROR: Try option -start_in_debugger or -on_error_attach_debugger
 === EXIT=124 2026-12-12T06:56:56Z thoi gian chang 20100 s
+=== CHANG 2 2026-12-12T10:23:58Z --resume benchmark_A3D.py 4 nhan (GitHub Actions)
+=== MAY: 4 nhan;  Intel(R) Xeon(R) 6975P-C
+=== DOLFINx 0.11.0.post0 PETSc (3, 25, 1)
+=== ARGS: --model AT2 --ell 0.01 --grip clamp --split amor3d --E 210000 --nu 0.3 --Gc 2.7 --n1 100 --u1 0.001 --load tension --steps 800 --umax 0.008 --notch geom --nx 100 --nz 2 --zbc free --hspace cg1nmax
+  BENCHMARK P3D (tam mong 3D, hex Q1)  dolfinx 0.11.0.post0
+model=AT2  ell=0.01 mm  nx=100  h=0.0100 mm  h/ell=1.00  nz=2  t=0.0200 mm  --zbc free
+  ramp: 100 fine steps to 1.000e-03, then 700 steps to 8.000e-03
+  KHIA: --notch geom  khe hinh hoc dun z, 50x3 nut nhan doi tren y = 0.5, x < 0.5 (ban sao y + 1e-08); khong dat d = 1
+  LUOI: hex Q1  so phan tu = 20000  so dinh = 30753
+  KHONG GIAN H: --hspace cg1nmax   (psi+ tai nut cua TUNG phan tu ke, max qua phan tu, H = max tung nut)
+  PHEP TACH NANG LUONG: --split amor (Amor 3D, K = lambda + 2mu/3)
+  DIEU KIEN NGAM: --grip clamp;  z: --zbc free  (mat z tu do -- chi chan doan)
+  NOTCH DOFS (toan cuc) = 0   (mong doi 0)
+  damage threshold H_crit = 1.3500e+02
+  RESUME: chay tiep tu buoc 432 (diem kiem buoc 431)
+  step 432  u = 4.320e-03  F = 523.5759  d_tip = 0.079  a = 0.0106  H/Hc =     0.07  stagg = 9  t = 82s
+  step 433  u = 4.330e-03  F = 524.6732  d_tip = 0.080  a = 0.0107  H/Hc =     0.07  stagg = 9  t = 169s
+  step 434  u = 4.340e-03  F = 525.7695  d_tip = 0.080  a = 0.0108  H/Hc =     0.07  stagg = 9  t = 254s
+  step 435  u = 4.350e-03  F = 526.8649  d_tip = 0.080  a = 0.0110  H/Hc =     0.07  stagg = 9  t = 336s
+  step 436  u = 4.360e-03  F = 527.9593  d_tip = 0.081  a = 0.0111  H/Hc =     0.07  stagg = 9  t = 411s
+  step 437  u = 4.370e-03  F = 529.0528  d_tip = 0.081  a = 0.0112  H/Hc =     0.08  stagg = 9  t = 484s
+  step 438  u = 4.380e-03  F = 530.1453  d_tip = 0.082  a = 0.0113  H/Hc =     0.08  stagg = 10  t = 566s
+  step 439  u = 4.390e-03  F = 531.2368  d_tip = 0.082  a = 0.0114  H/Hc =     0.08  stagg = 10  t = 645s
+  step 440  u = 4.400e-03  F = 532.3273  d_tip = 0.083  a = 0.0115  H/Hc =     0.08  stagg = 10  t = 735s
+  step 441  u = 4.410e-03  F = 533.4169  d_tip = 0.083  a = 0.0116  H/Hc =     0.08  stagg = 10  t = 831s
+  step 442  u = 4.420e-03  F = 534.5055  d_tip = 0.084  a = 0.0117  H/Hc =     0.08  stagg = 10  t = 926s
+  step 443  u = 4.430e-03  F = 535.5930  d_tip = 0.084  a = 0.0119  H/Hc =     0.08  stagg = 10  t = 1014s
+  step 444  u = 4.440e-03  F = 536.6796  d_tip = 0.085  a = 0.0120  H/Hc =     0.08  stagg = 10  t = 1103s
+  step 445  u = 4.450e-03  F = 537.7651  d_tip = 0.085  a = 0.0121  H/Hc =     0.08  stagg = 10  t = 1194s
+  step 446  u = 4.460e-03  F = 538.8497  d_tip = 0.086  a = 0.0122  H/Hc =     0.08  stagg = 10  t = 1287s
+  step 447  u = 4.470e-03  F = 539.9332  d_tip = 0.086  a = 0.0123  H/Hc =     0.08  stagg = 10  t = 1377s
+  step 448  u = 4.480e-03  F = 541.0157  d_tip = 0.087  a = 0.0125  H/Hc =     0.08  stagg = 10  t = 1469s
+  step 449  u = 4.490e-03  F = 542.0971  d_tip = 0.087  a = 0.0126  H/Hc =     0.08  stagg = 10  t = 1555s
+  step 450  u = 4.500e-03  F = 543.1775  d_tip = 0.088  a = 0.0127  H/Hc =     0.08  stagg = 10  t = 1639s
+  step 451  u = 4.510e-03  F = 544.2568  d_tip = 0.088  a = 0.0128  H/Hc =     0.08  stagg = 10  t = 1720s
+  step 452  u = 4.520e-03  F = 545.3351  d_tip = 0.089  a = 0.0130  H/Hc =     0.08  stagg = 10  t = 1804s
+  step 453  u = 4.530e-03  F = 546.4123  d_tip = 0.089  a = 0.0131  H/Hc =     0.08  stagg = 10  t = 1895s
+  step 454  u = 4.540e-03  F = 547.4885  d_tip = 0.090  a = 0.0132  H/Hc =     0.08  stagg = 10  t = 1989s
+  step 455  u = 4.550e-03  F = 548.5634  d_tip = 0.090  a = 0.0133  H/Hc =     0.08  stagg = 10  t = 2079s
+  step 456  u = 4.560e-03  F = 549.6373  d_tip = 0.091  a = 0.0135  H/Hc =     0.09  stagg = 10  t = 2170s
+  step 457  u = 4.570e-03  F = 550.7101  d_tip = 0.091  a = 0.0136  H/Hc =     0.09  stagg = 11  t = 2272s
+  step 458  u = 4.580e-03  F = 551.7818  d_tip = 0.092  a = 0.0137  H/Hc =     0.09  stagg = 11  t = 2374s
+  step 459  u = 4.590e-03  F = 552.8523  d_tip = 0.092  a = 0.0139  H/Hc =     0.09  stagg = 11  t = 2471s
+  step 460  u = 4.600e-03  F = 553.9218  d_tip = 0.093  a = 0.0140  H/Hc =     0.09  stagg = 11  t = 2572s
+  step 461  u = 4.610e-03  F = 554.9898  d_tip = 0.094  a = 0.0142  H/Hc =     0.09  stagg = 11  t = 2675s
+  step 462  u = 4.620e-03  F = 556.0558  d_tip = 0.094  a = 0.0143  H/Hc =     0.09  stagg = 11  t = 2782s
+  step 463  u = 4.630e-03  F = 557.1206  d_tip = 0.095  a = 0.0144  H/Hc =     0.09  stagg = 11  t = 2889s
+  step 464  u = 4.640e-03  F = 558.1841  d_tip = 0.095  a = 0.0146  H/Hc =     0.09  stagg = 11  t = 2992s
+  step 465  u = 4.650e-03  F = 559.2465  d_tip = 0.096  a = 0.0147  H/Hc =     0.09  stagg = 11  t = 3088s
+  step 466  u = 4.660e-03  F = 560.3076  d_tip = 0.096  a = 0.0149  H/Hc =     0.09  stagg = 11  t = 3181s
+  step 467  u = 4.670e-03  F = 561.3675  d_tip = 0.097  a = 0.0150  H/Hc =     0.09  stagg = 12  t = 3282s
+  step 468  u = 4.680e-03  F = 562.4261  d_tip = 0.097  a = 0.0152  H/Hc =     0.09  stagg = 12  t = 3378s
+  step 469  u = 4.690e-03  F = 563.4835  d_tip = 0.098  a = 0.0153  H/Hc =     0.09  stagg = 12  t = 3474s
+  step 470  u = 4.700e-03  F = 564.5396  d_tip = 0.099  a = 0.0155  H/Hc =     0.09  stagg = 12  t = 3571s
+  step 471  u = 4.710e-03  F = 565.5945  d_tip = 0.099  a = 0.0156  H/Hc =     0.09  stagg = 12  t = 3666s
+  step 472  u = 4.720e-03  F = 566.6481  d_tip = 0.100  a = 0.0158  H/Hc =     0.09  stagg = 12  t = 3759s
+  step 473  u = 4.730e-03  F = 567.7003  d_tip = 0.100  a = 0.0159  H/Hc =     0.10  stagg = 12  t = 3858s
+  step 474  u = 4.740e-03  F = 568.7513  d_tip = 0.101  a = 0.0161  H/Hc =     0.10  stagg = 12  t = 3957s
+  step 475  u = 4.750e-03  F = 569.8009  d_tip = 0.102  a = 0.0162  H/Hc =     0.10  stagg = 12  t = 4052s
+  step 476  u = 4.760e-03  F = 570.8491  d_tip = 0.102  a = 0.0164  H/Hc =     0.10  stagg = 12  t = 4145s
+  step 477  u = 4.770e-03  F = 571.8961  d_tip = 0.103  a = 0.0166  H/Hc =     0.10  stagg = 12  t = 4235s
+  step 478  u = 4.780e-03  F = 572.9416  d_tip = 0.103  a = 0.0167  H/Hc =     0.10  stagg = 12  t = 4323s
+  step 479  u = 4.790e-03  F = 573.9857  d_tip = 0.104  a = 0.0169  H/Hc =     0.10  stagg = 13  t = 4423s
+  step 480  u = 4.800e-03  F = 575.0284  d_tip = 0.105  a = 0.0170  H/Hc =     0.10  stagg = 13  t = 4522s
+  step 481  u = 4.810e-03  F = 576.0697  d_tip = 0.105  a = 0.0172  H/Hc =     0.10  stagg = 13  t = 4619s
+  step 482  u = 4.820e-03  F = 577.1096  d_tip = 0.106  a = 0.0174  H/Hc =     0.10  stagg = 13  t = 4716s
+  step 483  u = 4.830e-03  F = 578.1481  d_tip = 0.107  a = 0.0176  H/Hc =     0.10  stagg = 13  t = 4825s
+  step 484  u = 4.840e-03  F = 579.1844  d_tip = 0.107  a = 0.0177  H/Hc =     0.10  stagg = 13  t = 4935s
+  step 485  u = 4.850e-03  F = 580.2194  d_tip = 0.108  a = 0.0179  H/Hc =     0.10  stagg = 13  t = 5049s
+  step 486  u = 4.860e-03  F = 581.2527  d_tip = 0.109  a = 0.0181  H/Hc =     0.10  stagg = 13  t = 5162s
+  step 487  u = 4.870e-03  F = 582.2844  d_tip = 0.109  a = 0.0183  H/Hc =     0.11  stagg = 13  t = 5280s
+  step 488  u = 4.880e-03  F = 583.3146  d_tip = 0.110  a = 0.0184  H/Hc =     0.11  stagg = 14  t = 5409s
+  step 489  u = 4.890e-03  F = 584.3432  d_tip = 0.111  a = 0.0186  H/Hc =     0.11  stagg = 14  t = 5540s
+  step 490  u = 4.900e-03  F = 585.3703  d_tip = 0.111  a = 0.0188  H/Hc =     0.11  stagg = 14  t = 5672s
+  step 491  u = 4.910e-03  F = 586.3957  d_tip = 0.112  a = 0.0190  H/Hc =     0.11  stagg = 14  t = 5804s
+  step 492  u = 4.920e-03  F = 587.4194  d_tip = 0.113  a = 0.0192  H/Hc =     0.11  stagg = 14  t = 5930s
+  step 493  u = 4.930e-03  F = 588.4415  d_tip = 0.114  a = 0.0194  H/Hc =     0.11  stagg = 14  t = 6054s
+  step 494  u = 4.940e-03  F = 589.4620  d_tip = 0.114  a = 0.0196  H/Hc =     0.11  stagg = 14  t = 6180s
+  step 495  u = 4.950e-03  F = 590.4807  d_tip = 0.115  a = 0.0198  H/Hc =     0.11  stagg = 14  t = 6304s
+  step 496  u = 4.960e-03  F = 591.4977  d_tip = 0.116  a = 0.0200  H/Hc =     0.11  stagg = 14  t = 6430s
+  step 497  u = 4.970e-03  F = 592.5129  d_tip = 0.116  a = 0.0202  H/Hc =     0.11  stagg = 15  t = 6564s
+  step 498  u = 4.980e-03  F = 593.5263  d_tip = 0.117  a = 0.0204  H/Hc =     0.11  stagg = 15  t = 6696s
+  step 499  u = 4.990e-03  F = 594.5378  d_tip = 0.118  a = 0.0206  H/Hc =     0.11  stagg = 15  t = 6824s
+  step 500  u = 5.000e-03  F = 595.5474  d_tip = 0.119  a = 0.0208  H/Hc =     0.12  stagg = 15  t = 6952s
+  step 501  u = 5.010e-03  F = 596.5551  d_tip = 0.119  a = 0.0210  H/Hc =     0.12  stagg = 15  t = 7084s
+  step 502  u = 5.020e-03  F = 597.5609  d_tip = 0.120  a = 0.0212  H/Hc =     0.12  stagg = 15  t = 7220s
+  step 503  u = 5.030e-03  F = 598.5647  d_tip = 0.121  a = 0.0214  H/Hc =     0.12  stagg = 15  t = 7344s
+  step 504  u = 5.040e-03  F = 599.5665  d_tip = 0.122  a = 0.0216  H/Hc =     0.12  stagg = 16  t = 7484s
+  step 505  u = 5.050e-03  F = 600.5663  d_tip = 0.123  a = 0.0218  H/Hc =     0.12  stagg = 16  t = 7616s
+  step 506  u = 5.060e-03  F = 601.5641  d_tip = 0.123  a = 0.0221  H/Hc =     0.12  stagg = 16  t = 7747s
+  step 507  u = 5.070e-03  F = 602.5599  d_tip = 0.124  a = 0.0223  H/Hc =     0.12  stagg = 16  t = 7873s
+  step 508  u = 5.080e-03  F = 603.5535  d_tip = 0.125  a = 0.0225  H/Hc =     0.12  stagg = 16  t = 8003s
+  step 509  u = 5.090e-03  F = 604.5449  d_tip = 0.126  a = 0.0227  H/Hc =     0.12  stagg = 16  t = 8147s
+  step 510  u = 5.100e-03  F = 605.5321  d_tip = 0.127  a = 0.0230  H/Hc =     0.13  stagg = 17  t = 8299s
+  step 511  u = 5.110e-03  F = 606.5149  d_tip = 0.128  a = 0.0232  H/Hc =     0.13  stagg = 18  t = 8465s
+  step 512  u = 5.120e-03  F = 607.4953  d_tip = 0.129  a = 0.0235  H/Hc =     0.13  stagg = 18  t = 8624s
+  step 513  u = 5.130e-03  F = 608.4731  d_tip = 0.130  a = 0.0237  H/Hc =     0.13  stagg = 18  t = 8784s
+  step 514  u = 5.140e-03  F = 609.4483  d_tip = 0.131  a = 0.0240  H/Hc =     0.13  stagg = 18  t = 8944s
+  step 515  u = 5.150e-03  F = 610.4207  d_tip = 0.131  a = 0.0242  H/Hc =     0.13  stagg = 19  t = 9108s
+  step 516  u = 5.160e-03  F = 611.3890  d_tip = 0.132  a = 0.0245  H/Hc =     0.13  stagg = 19  t = 9280s
+  step 517  u = 5.170e-03  F = 612.3540  d_tip = 0.133  a = 0.0247  H/Hc =     0.13  stagg = 19  t = 9447s
+  step 518  u = 5.180e-03  F = 613.3160  d_tip = 0.134  a = 0.0250  H/Hc =     0.13  stagg = 20  t = 9618s
+  step 519  u = 5.190e-03  F = 614.2748  d_tip = 0.136  a = 0.0253  H/Hc =     0.13  stagg = 20  t = 9787s
+  step 520  u = 5.200e-03  F = 615.2305  d_tip = 0.137  a = 0.0256  H/Hc =     0.14  stagg = 20  t = 9973s
+  step 521  u = 5.210e-03  F = 616.1829  d_tip = 0.138  a = 0.0258  H/Hc =     0.14  stagg = 20  t = 10160s
+  step 522  u = 5.220e-03  F = 617.1318  d_tip = 0.139  a = 0.0261  H/Hc =     0.14  stagg = 21  t = 10344s
+  step 523  u = 5.230e-03  F = 618.0755  d_tip = 0.140  a = 0.0264  H/Hc =     0.14  stagg = 21  t = 10526s
+  step 524  u = 5.240e-03  F = 619.0154  d_tip = 0.141  a = 0.0267  H/Hc =     0.14  stagg = 22  t = 10730s
+  step 525  u = 5.250e-03  F = 619.9515  d_tip = 0.142  a = 0.0270  H/Hc =     0.14  stagg = 22  t = 10939s
+  step 526  u = 5.260e-03  F = 620.8836  d_tip = 0.143  a = 0.0273  H/Hc =     0.14  stagg = 22  t = 11135s
+  step 527  u = 5.270e-03  F = 621.8115  d_tip = 0.145  a = 0.0277  H/Hc =     0.15  stagg = 23  t = 11328s
+  step 528  u = 5.280e-03  F = 622.7351  d_tip = 0.146  a = 0.0280  H/Hc =     0.15  stagg = 23  t = 11533s
+  step 529  u = 5.290e-03  F = 623.6542  d_tip = 0.147  a = 0.0283  H/Hc =     0.15  stagg = 24  t = 11729s
+  step 530  u = 5.300e-03  F = 624.5686  d_tip = 0.148  a = 0.0286  H/Hc =     0.15  stagg = 24  t = 11924s
+  step 531  u = 5.310e-03  F = 625.4782  d_tip = 0.150  a = 0.0290  H/Hc =     0.15  stagg = 25  t = 12146s
+  step 532  u = 5.320e-03  F = 626.3826  d_tip = 0.151  a = 0.0293  H/Hc =     0.15  stagg = 25  t = 12367s
+  step 533  u = 5.330e-03  F = 627.2811  d_tip = 0.153  a = 0.0297  H/Hc =     0.15  stagg = 26  t = 12607s
+  step 534  u = 5.340e-03  F = 628.1742  d_tip = 0.154  a = 0.0301  H/Hc =     0.16  stagg = 26  t = 12839s
+  step 535  u = 5.350e-03  F = 629.0613  d_tip = 0.155  a = 0.0304  H/Hc =     0.16  stagg = 27  t = 13073s
+  step 536  u = 5.360e-03  F = 629.9414  d_tip = 0.157  a = 0.0308  H/Hc =     0.16  stagg = 28  t = 13318s
+  step 537  u = 5.370e-03  F = 630.8148  d_tip = 0.159  a = 0.0312  H/Hc =     0.16  stagg = 28  t = 13546s
+  step 538  u = 5.380e-03  F = 631.6813  d_tip = 0.160  a = 0.0316  H/Hc =     0.16  stagg = 29  t = 13793s
+  step 539  u = 5.390e-03  F = 632.5404  d_tip = 0.162  a = 0.0320  H/Hc =     0.16  stagg = 30  t = 14041s
+  step 540  u = 5.400e-03  F = 633.3918  d_tip = 0.164  a = 0.0325  H/Hc =     0.17  stagg = 31  t = 14297s
+  step 541  u = 5.410e-03  F = 634.2350  d_tip = 0.165  a = 0.0329  H/Hc =     0.17  stagg = 31  t = 14541s
+  step 542  u = 5.420e-03  F = 635.0684  d_tip = 0.167  a = 0.0334  H/Hc =     0.17  stagg = 32  t = 14812s
+  step 543  u = 5.430e-03  F = 635.8923  d_tip = 0.169  a = 0.0338  H/Hc =     0.17  stagg = 34  t = 15090s
+  step 544  u = 5.440e-03  F = 636.7057  d_tip = 0.171  a = 0.0343  H/Hc =     0.18  stagg = 35  t = 15394s
+  step 545  u = 5.450e-03  F = 637.5083  d_tip = 0.173  a = 0.0348  H/Hc =     0.18  stagg = 36  t = 15691s
+  step 546  u = 5.460e-03  F = 638.2991  d_tip = 0.175  a = 0.0354  H/Hc =     0.18  stagg = 37  t = 15986s
+  step 547  u = 5.470e-03  F = 639.0773  d_tip = 0.177  a = 0.0359  H/Hc =     0.18  stagg = 38  t = 16278s
+  step 548  u = 5.480e-03  F = 639.8413  d_tip = 0.180  a = 0.0365  H/Hc =     0.19  stagg = 40  t = 16590s
+  step 549  u = 5.490e-03  F = 640.5893  d_tip = 0.182  a = 0.0371  H/Hc =     0.19  stagg = 42  t = 16907s
+  step 550  u = 5.500e-03  F = 641.3136  d_tip = 0.185  a = 0.0377  H/Hc =     0.19  stagg = 45  t = 17262s
+  step 551  u = 5.510e-03  F = 642.0165  d_tip = 0.188  a = 0.0383  H/Hc =     0.20  stagg = 47  t = 17689s
+  step 552  u = 5.520e-03  F = 642.6974  d_tip = 0.190  a = 0.0390  H/Hc =     0.20  stagg = 49  t = 18130s
+  step 553  u = 5.530e-03  F = 643.3533  d_tip = 0.194  a = 0.0398  H/Hc =     0.20  stagg = 52  t = 18610s
+  step 554  u = 5.540e-03  F = 643.9788  d_tip = 0.197  a = 0.0406  H/Hc =     0.21  stagg = 55  t = 19119s
+  step 555  u = 5.550e-03  F = 644.5712  d_tip = 0.200  a = 0.0414  H/Hc =     0.21  stagg = 59  t = 19617s
+[0]PETSC ERROR: ------------------------------------------------------------------------
+[0]PETSC ERROR: Caught signal number 15 Terminate: Some process (or the batch system) has told this process to end
+[0]PETSC ERROR: Try option -start_in_debugger or -on_error_attach_debugger
+[0]PETSC ERROR: or see https://petsc.org/release/faq/#valgrind and https://petsc.org/release/faq/
+[0]PETSC ERROR: configure using --with-debugging=yes, recompile, link, and run 
+[0]PETSC ERROR: to get more information on the crash.
+Abort(59) on node 0 (rank 0 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 59) - process 0
+=== EXIT=124 2026-12-12T15:58:58Z thoi gian chang 20100 s
