@@ -618,3 +618,49 @@ model=AT2  ell=0.01 mm  nx=200  h=0.0050 mm  h/ell=0.50  nz=1  t=0.0050 mm  --zb
 [0]PETSC ERROR: to get more information on the crash.
 Abort(59) on node 0 (rank 0 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 59) - process 0
 === EXIT=124 2026-12-12T10:47:13Z thoi gian chang 20100 s
+=== CHANG 3 2026-12-12T13:32:38Z --resume benchmark_A3D.py 4 nhan (GitHub Actions)
+=== MAY: 4 nhan;  AMD EPYC 7763 64-Core Processor
+=== DOLFINx 0.11.0.post0 PETSc (3, 25, 1)
+=== ARGS: --model AT2 --ell 0.01 --grip clamp --split amor3d --E 210000 --nu 0.3 --Gc 2.7 --n1 100 --u1 0.001 --load tension --steps 800 --umax 0.008 --notch geom --nx 200 --nz 1 --zbc faces --hspace cg1
+  BENCHMARK P3D (tam mong 3D, hex Q1)  dolfinx 0.11.0.post0
+model=AT2  ell=0.01 mm  nx=200  h=0.0050 mm  h/ell=0.50  nz=1  t=0.0050 mm  --zbc faces
+  ramp: 100 fine steps to 1.000e-03, then 700 steps to 8.000e-03
+  KHIA: --notch geom  khe hinh hoc dun z, 100x2 nut nhan doi tren y = 0.5, x < 0.5 (ban sao y + 1e-08); khong dat d = 1
+  LUOI: hex Q1  so phan tu = 40000  so dinh = 81002
+  KHONG GIAN H: --hspace cg1   *** NOI SUY NUT GHI DE (8 phan tu ke) -- CHI DE DO TAT
+  PHEP TACH NANG LUONG: --split amor (Amor 3D, K = lambda + 2mu/3)
+  DIEU KIEN NGAM: --grip clamp;  z: --zbc faces  (u_z = 0 tren hai mat z = 0, z = t: bien dang phang)
+  NOTCH DOFS (toan cuc) = 0   (mong doi 0)
+  damage threshold H_crit = 1.3500e+02
+  RESUME: chay tiep tu buoc 569 (diem kiem buoc 568)
+  step 569  u = 5.690e-03  F = 677.8012  d_tip = 0.963  a = 0.1374  H/Hc =    48.59  stagg = 71  t = 511s
+  step 570  u = 5.700e-03  F = 678.5593  d_tip = 0.968  a = 0.1381  H/Hc =    51.83  stagg = 72  t = 1026s
+  step 571  u = 5.710e-03  F = 679.3359  d_tip = 0.971  a = 0.1387  H/Hc =    54.68  stagg = 75  t = 1567s
+  step 572  u = 5.720e-03  F = 680.0971  d_tip = 0.975  a = 0.1393  H/Hc =    57.49  stagg = 83  t = 2163s
+  step 573  u = 5.730e-03  F = 680.7948  d_tip = 0.979  a = 0.1401  H/Hc =    60.67  stagg = 104  t = 2911s
+  step 574  u = 5.740e-03  F = 681.3716  d_tip = 0.982  a = 0.1410  H/Hc =    64.41  stagg = 156  t = 4030s
+  step 575  u = 5.750e-03  F = 681.4591  d_tip = 0.986  a = 0.1429  H/Hc =    69.02  stagg = 200  t = 5505s
+  step 576  u = 5.760e-03  F = 667.8297  d_tip = 1.000  a = 0.1733  H/Hc =   248.97  stagg = 198  t = 7023s
+  step 577  u = 5.770e-03  F = 668.6992  d_tip = 1.000  a = 0.1737  H/Hc =   251.13  stagg = 58  t = 7438s
+  step 578  u = 5.780e-03  F = 669.5385  d_tip = 1.000  a = 0.1742  H/Hc =   253.45  stagg = 65  t = 7905s
+  step 579  u = 5.790e-03  F = 670.3413  d_tip = 1.000  a = 0.1748  H/Hc =   255.96  stagg = 78  t = 8465s
+  step 580  u = 5.800e-03  F = 671.0850  d_tip = 1.000  a = 0.1754  H/Hc =   258.84  stagg = 102  t = 9196s
+  step 581  u = 5.810e-03  F = 671.6698  d_tip = 1.000  a = 0.1763  H/Hc =   262.71  stagg = 200  t = 10623s
+  step 582  u = 5.820e-03  F = 668.5523  d_tip = 1.000  a = 0.1836  H/Hc =   289.88  stagg = 200  t = 12134s
+  step 583  u = 5.830e-03  F = 669.2955  d_tip = 1.000  a = 0.1842  H/Hc =   292.66  stagg = 74  t = 12671s
+  step 584  u = 5.840e-03  F = 670.0407  d_tip = 1.000  a = 0.1848  H/Hc =   295.34  stagg = 80  t = 13248s
+  step 585  u = 5.850e-03  F = 670.7467  d_tip = 1.000  a = 0.1855  H/Hc =   298.22  stagg = 95  t = 13928s
+  step 586  u = 5.860e-03  F = 671.3418  d_tip = 1.000  a = 0.1864  H/Hc =   301.72  stagg = 140  t = 14932s
+  step 587  u = 5.870e-03  F = 670.9945  d_tip = 1.000  a = 0.1888  H/Hc =   310.59  stagg = 200  t = 16423s
+  step 588  u = 5.880e-03  F = 657.6695  d_tip = 1.000  a = 0.2193  H/Hc =   368.27  stagg = 200  t = 17990s
+  step 589  u = 5.890e-03  F = 657.9943  d_tip = 1.000  a = 0.2206  H/Hc =   378.56  stagg = 71  t = 18507s
+  step 590  u = 5.900e-03  F = 658.8045  d_tip = 1.000  a = 0.2211  H/Hc =   382.95  stagg = 72  t = 19023s
+  step 591  u = 5.910e-03  F = 659.5452  d_tip = 1.000  a = 0.2217  H/Hc =   388.06  stagg = 96  t = 19709s
+[0]PETSC ERROR: ------------------------------------------------------------------------
+[0]PETSC ERROR: Caught signal number 15 Terminate: Some process (or the batch system) has told this process to end
+[0]PETSC ERROR: Try option -start_in_debugger or -on_error_attach_debugger
+[0]PETSC ERROR: or see https://petsc.org/release/faq/#valgrind and https://petsc.org/release/faq/
+[0]PETSC ERROR: configure using --with-debugging=yes, recompile, link, and run 
+[0]PETSC ERROR: to get more information on the crash.
+Abort(59) on node 0 (rank 0 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 59) - process 0
+=== EXIT=124 2026-12-12T19:07:38Z thoi gian chang 20100 s
