@@ -324,3 +324,102 @@ model=WU  ell=0.01 mm  nx=600  h=0.0017 mm  h/ell=0.17
 [0]PETSC ERROR: to get more information on the crash.
 Abort(59) on node 0 (rank 0 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 59) - process 0
 === EXIT=124 2026-12-12T11:20:41Z
+=== CHANG 2 2026-12-12T12:56:46Z --resume (GitHub Actions)
+=== MAY: 4 nhan;  AMD EPYC 9V45 96-Core Processor
+[warn] nx = 600 (nguoi dung dat, vuot tran cu 400); so nut = 361201 -- theo doi RAM
+  w_c = 2Gc/ft = 0.00018 mm ; elastic limit = 8.788e-05 mm (2x smaller)
+  ramp: 200 fine steps to 2.000e-04 (step 1.00e-06), then 400 steps to 1.400e-03 (step 3.00e-06)
+model=WU  ell=0.01 mm  nx=600  h=0.0017 mm  h/ell=0.17
+  KHIA: --notch geom  khe hinh hoc, 300 nut nhan doi tren y = 0.5, x < 0.5 (ban sao y + 1e-08); khong dat d = 1
+  PHAN HOACH: --phanhoach mac-dinh --xao 0  nhan = 4  o so huu/ghost = [89472, 90453, 90208, 89867]/[572, 328, 697, 314]  thieu = 0  crc = 060a069a  cot qua y=0.5 khac nhan = 303/600
+  LUOI: --cell quad  (tu giac Q1)  so phan tu = 360000  so dinh = 361501
+  NHIEU LUOI: --jitter 0 --seed 0   (tat)
+  KHONG GIAN H: --hspace cg1   *** BAN TRUOC KHI SUA -- CHI DE DO TAT
+  PHEP TACH NANG LUONG: --split amor
+  Wu cohesive: a1 = 127.40
+  DIEU KIEN NGAM: --grip clamp  (u_x = 0 tren ca hai canh)
+  NOTCH DOFS (nhan 0, cuc bo) = 0   --notch geom
+  damage threshold H_crit = 1.2742e-04 ; ft^2/(2E) = 1.2742e-04
+  RESUME: chay tiep tu buoc 149 (diem kiem buoc 148)
+  B NGUOI GHI (XUOI <- dung): nut tren n=600 f_gan(T)=0.942; nut duoi n=600 f_gan(B)=0.000; W=f_gan(B)-f_gan(T)=-0.942; nut tren mat n=25 ti le nguoi ghi o tren=0.080; ti le nguoi ghi phia x lon=0.991
+  B NGUOI GHI (NGUOC): nut tren n=600 f_gan(T)=0.018; nut duoi n=600 f_gan(B)=1.000; W=f_gan(B)-f_gan(T)=+0.982; nut tren mat n=25 ti le nguoi ghi o tren=0.920; ti le nguoi ghi phia x lon=0.011
+  step 149  u = 1.490e-04  F =   1.0651  d_tip = 0.515  a = 0.2847  H/Hc = 10480.57  stagg = 47
+  B buoc 149: A_H=+9.919e-01 A_psiS=+9.939e-01 A_psiU=+9.925e-01 a_tip=0.00 ell tip=(nan,nan)
+  step 150  u = 1.500e-04  F =   1.0499  d_tip = 0.524  a = 0.2909  H/Hc = 11100.96  stagg = 47
+  B buoc 150: A_H=+9.922e-01 A_psiS=+9.941e-01 A_psiU=+9.929e-01 a_tip=0.00 ell tip=(nan,nan)
+  step 151  u = 1.510e-04  F =   1.0340  d_tip = 0.533  a = 0.2973  H/Hc = 11774.09  stagg = 47
+  B buoc 151: A_H=+9.924e-01 A_psiS=+9.944e-01 A_psiU=+9.932e-01 a_tip=0.00 ell tip=(nan,nan)
+  step 152  u = 1.520e-04  F =   1.0176  d_tip = 0.542  a = 0.3038  H/Hc = 12507.58  stagg = 46
+  B buoc 152: A_H=+9.927e-01 A_psiS=+9.946e-01 A_psiU=+9.934e-01 a_tip=0.00 ell tip=(nan,nan)
+  step 153  u = 1.530e-04  F =   1.0006  d_tip = 0.551  a = 0.3105  H/Hc = 13293.96  stagg = 46
+  B buoc 153: A_H=+9.929e-01 A_psiS=+9.949e-01 A_psiU=+9.937e-01 a_tip=0.00 ell tip=(nan,nan)
+  step 154  u = 1.540e-04  F =   0.9831  d_tip = 0.560  a = 0.3173  H/Hc = 14137.25  stagg = 45
+  B buoc 154: A_H=+9.932e-01 A_psiS=+9.951e-01 A_psiU=+9.940e-01 a_tip=0.00 ell tip=(nan,nan)
+  step 155  u = 1.550e-04  F =   0.9651  d_tip = 0.570  a = 0.3243  H/Hc = 15042.34  stagg = 45
+  B buoc 155: A_H=+9.934e-01 A_psiS=+9.953e-01 A_psiU=+9.943e-01 a_tip=0.00 ell tip=(nan,nan)
+  step 156  u = 1.560e-04  F =   0.9466  d_tip = 0.580  a = 0.3314  H/Hc = 16013.89  stagg = 44
+  B buoc 156: A_H=+9.936e-01 A_psiS=+9.955e-01 A_psiU=+9.945e-01 a_tip=0.00 ell tip=(nan,nan)
+  step 157  u = 1.570e-04  F =   0.9277  d_tip = 0.590  a = 0.3386  H/Hc = 17057.53  stagg = 44
+  B buoc 157: A_H=+9.938e-01 A_psiS=+9.957e-01 A_psiU=+9.948e-01 a_tip=0.00 ell tip=(nan,nan)
+  step 158  u = 1.580e-04  F =   0.9083  d_tip = 0.600  a = 0.3459  H/Hc = 18179.00  stagg = 43
+  B buoc 158: A_H=+9.940e-01 A_psiS=+9.959e-01 A_psiU=+9.950e-01 a_tip=0.00 ell tip=(nan,nan)
+  step 159  u = 1.590e-04  F =   0.8884  d_tip = 0.610  a = 0.3534  H/Hc = 19384.70  stagg = 42
+  B buoc 159: A_H=+9.943e-01 A_psiS=+9.961e-01 A_psiU=+9.952e-01 a_tip=0.00 ell tip=(nan,nan)
+  step 160  u = 1.600e-04  F =   0.8681  d_tip = 0.620  a = 0.3609  H/Hc = 20681.86  stagg = 42
+  B buoc 160: A_H=+9.945e-01 A_psiS=+9.963e-01 A_psiU=+9.955e-01 a_tip=0.00 ell tip=(nan,nan)
+  step 161  u = 1.610e-04  F =   0.8475  d_tip = 0.631  a = 0.3686  H/Hc = 22077.41  stagg = 41
+  B buoc 161: A_H=+9.946e-01 A_psiS=+9.964e-01 A_psiU=+9.957e-01 a_tip=0.00 ell tip=(nan,nan)
+  step 162  u = 1.620e-04  F =   0.8264  d_tip = 0.641  a = 0.3764  H/Hc = 23580.00  stagg = 41
+  B buoc 162: A_H=+9.948e-01 A_psiS=+9.966e-01 A_psiU=+9.959e-01 a_tip=0.00 ell tip=(nan,nan)
+  step 163  u = 1.630e-04  F =   0.8049  d_tip = 0.652  a = 0.3843  H/Hc = 25198.98  stagg = 40
+  B buoc 163: A_H=+9.950e-01 A_psiS=+9.968e-01 A_psiU=+9.961e-01 a_tip=0.00 ell tip=(nan,nan)
+  step 164  u = 1.640e-04  F =   0.7831  d_tip = 0.663  a = 0.3923  H/Hc = 26946.26  stagg = 40
+  B buoc 164: A_H=+9.952e-01 A_psiS=+9.969e-01 A_psiU=+9.963e-01 a_tip=0.00 ell tip=(nan,nan)
+  step 165  u = 1.650e-04  F =   0.7609  d_tip = 0.675  a = 0.4005  H/Hc = 28831.99  stagg = 40
+  B buoc 165: A_H=+9.954e-01 A_psiS=+9.971e-01 A_psiU=+9.964e-01 a_tip=0.00 ell tip=(nan,nan)
+  step 166  u = 1.660e-04  F =   0.7384  d_tip = 0.687  a = 0.4087  H/Hc = 30867.82  stagg = 39
+  B buoc 166: A_H=+9.955e-01 A_psiS=+9.972e-01 A_psiU=+9.966e-01 a_tip=0.00 ell tip=(nan,nan)
+  step 167  u = 1.670e-04  F =   0.7155  d_tip = 0.698  a = 0.4170  H/Hc = 33068.60  stagg = 39
+  B buoc 167: A_H=+9.957e-01 A_psiS=+9.974e-01 A_psiU=+9.968e-01 a_tip=0.00 ell tip=(nan,nan)
+  step 168  u = 1.680e-04  F =   0.6923  d_tip = 0.710  a = 0.4255  H/Hc = 35449.59  stagg = 39
+  B buoc 168: A_H=+9.959e-01 A_psiS=+9.975e-01 A_psiU=+9.970e-01 a_tip=0.00 ell tip=(nan,nan)
+  step 169  u = 1.690e-04  F =   0.6687  d_tip = 0.722  a = 0.4340  H/Hc = 38028.01  stagg = 39
+  B buoc 169: A_H=+9.960e-01 A_psiS=+9.976e-01 A_psiU=+9.971e-01 a_tip=0.00 ell tip=(nan,nan)
+  step 170  u = 1.700e-04  F =   0.6449  d_tip = 0.734  a = 0.4427  H/Hc = 40818.57  stagg = 39
+  B buoc 170: A_H=+9.962e-01 A_psiS=+9.978e-01 A_psiU=+9.973e-01 a_tip=0.00 ell tip=(nan,nan)
+  step 171  u = 1.710e-04  F =   0.6208  d_tip = 0.745  a = 0.4514  H/Hc = 43842.46  stagg = 39
+  B buoc 171: A_H=+9.963e-01 A_psiS=+9.979e-01 A_psiU=+9.974e-01 a_tip=0.00 ell tip=(nan,nan)
+  step 172  u = 1.720e-04  F =   0.5965  d_tip = 0.757  a = 0.4603  H/Hc = 47119.95  stagg = 40
+  B buoc 172: A_H=+9.964e-01 A_psiS=+9.980e-01 A_psiU=+9.975e-01 a_tip=0.00 ell tip=(nan,nan)
+  step 173  u = 1.730e-04  F =   0.5719  d_tip = 0.769  a = 0.4692  H/Hc = 50673.76  stagg = 40
+  B buoc 173: A_H=+9.966e-01 A_psiS=+9.981e-01 A_psiU=+9.977e-01 a_tip=0.00 ell tip=(nan,nan)
+  step 174  u = 1.740e-04  F =   0.5472  d_tip = 0.780  a = 0.4782  H/Hc = 54554.30  stagg = 41
+  B buoc 174: A_H=+9.967e-01 A_psiS=+9.982e-01 A_psiU=+9.978e-01 a_tip=0.00 ell tip=(nan,nan)
+  step 175  u = 1.750e-04  F =   0.5222  d_tip = 0.792  a = 0.4873  H/Hc = 59450.12  stagg = 42
+  B buoc 175: A_H=+9.969e-01 A_psiS=+9.983e-01 A_psiU=+9.979e-01 a_tip=0.00 ell tip=(nan,nan)
+  step 176  u = 1.760e-04  F =   0.4970  d_tip = 0.804  a = 0.4965  H/Hc = 64919.55  stagg = 43
+  B buoc 176: A_H=+9.970e-01 A_psiS=+9.984e-01 A_psiU=+9.981e-01 a_tip=0.00 ell tip=(nan,nan)
+  step 177  u = 1.770e-04  F =   0.4717  d_tip = 0.815  a = 0.5058  H/Hc = 71046.81  stagg = 45
+  B buoc 177: A_H=+9.971e-01 A_psiS=+9.985e-01 A_psiU=+9.982e-01 a_tip=0.00 ell tip=(nan,nan)
+  step 178  u = 1.780e-04  F =   0.4462  d_tip = 0.827  a = 0.5152  H/Hc = 77932.93  stagg = 47
+  B buoc 178: A_H=+9.972e-01 A_psiS=+9.986e-01 A_psiU=+9.983e-01 a_tip=0.00 ell tip=(nan,nan)
+  step 179  u = 1.790e-04  F =   0.4204  d_tip = 0.839  a = 0.5248  H/Hc = 85735.21  stagg = 53
+  B buoc 179: A_H=+9.974e-01 A_psiS=+9.987e-01 A_psiU=+9.984e-01 a_tip=0.00 ell tip=(nan,nan)
+  step 180  u = 1.800e-04  F =   0.3941  d_tip = 0.853  a = 0.5346  H/Hc = 94662.50  stagg = 83
+  B buoc 180: A_H=+9.975e-01 A_psiS=+9.988e-01 A_psiU=+9.985e-01 a_tip=0.00 ell tip=(nan,nan)
+  step 181  u = 1.810e-04  F =   0.3655  d_tip = 0.869  a = 0.5458  H/Hc = 105292.42  stagg = 129
+  B buoc 181: A_H=+9.976e-01 A_psiS=+9.989e-01 A_psiU=+9.986e-01 a_tip=0.00 ell tip=(nan,nan)
+  step 182  u = 1.820e-04  F =   0.3399  d_tip = 0.883  a = 0.5556  H/Hc = 116597.53  stagg = 88
+  B buoc 182: A_H=+9.977e-01 A_psiS=+9.989e-01 A_psiU=+9.987e-01 a_tip=0.00 ell tip=(nan,nan)
+  load has fallen below 25 % of peak -- stopping
+
+============================================================
+  model WU   ell = 0.01 mm
+  PEAK LOAD = 1.4116 N/mm   at step 95 of 182
+  nominal peak stress = 1.4116 MPa   (f_t = 2.9 MPa)
+  expected for a half-ligament notch: 1.450 MPa
+  final load = 24.1 % of peak ; final d ahead of the tip = 0.883 ; crack extension = 0.5556 mm (55.6 ell)
+  fracture peak confirmed: load fell past 60 % and a crack ran
+  wrote loaddisp_LE_WUc_cg1_geo_nx600_n4.txt
+============================================================
+=== EXIT=0 2026-12-12T14:34:43Z
