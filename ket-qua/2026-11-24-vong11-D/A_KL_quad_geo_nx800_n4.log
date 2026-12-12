@@ -1034,3 +1034,95 @@ model=AT2  ell=0.01 mm  nx=800  h=0.0013 mm  h/ell=0.12
 [0]PETSC ERROR: Try option -start_in_debugger or -on_error_attach_debugger
 [0]PETSC ERROR: or see https://petsc.org/release/faq/#valgrind and https://petsc.org/release/faq/
 === EXIT=124 2026-12-12T15:19:25Z
+=== CHANG 2 2026-12-12T15:35:50Z --resume (GitHub Actions)
+=== MAY: 4 nhan;  INTEL(R) XEON(R) PLATINUM 8573C
+[warn] nx = 800 (nguoi dung dat, vuot tran cu 400); so nut = 641601 -- theo doi RAM
+  w_c = 2Gc/ft = 1.54286 mm ; elastic limit = 1.667e-05 mm (92571x smaller)
+  ramp: 100 fine steps to 1.000e-03 (step 1.00e-05), then 700 steps to 8.000e-03 (step 1.00e-05)
+model=AT2  ell=0.01 mm  nx=800  h=0.0013 mm  h/ell=0.12
+  KHIA: --notch geom  khe hinh hoc, 400 nut nhan doi tren y = 0.5, x < 0.5 (ban sao y + 1e-08); khong dat d = 1
+  PHAN HOACH: --phanhoach mac-dinh --xao 0  nhan = 4  o so huu/ghost = [160554, 160022, 159537, 159887]/[854, 419, 512, 817]  thieu = 0  crc = 3e4ef347  cot qua y=0.5 khac nhan = 402/800
+  LUOI: --cell quad  (tu giac Q1)  so phan tu = 640000  so dinh = 642001
+  NHIEU LUOI: --jitter 0 --seed 0   (tat)
+  KHONG GIAN H: --hspace quad   (H tai diem cau phuong, bac 2)
+  PHEP TACH NANG LUONG: --split amor
+  DIEU KIEN NGAM: --grip clamp  (u_x = 0 tren ca hai canh)
+  NOTCH DOFS (nhan 0, cuc bo) = 0   --notch geom
+  damage threshold H_crit = 1.3500e+02 ; ft^2/(2E) = 2.9167e-05
+  RESUME: chay tiep tu buoc 472 (diem kiem buoc 471)
+  B NGUOI GHI (XUOI <- dung): nut tren n=1056 f_gan(T)=0.014; nut duoi n=1056 f_gan(B)=1.000; W=f_gan(B)-f_gan(T)=+0.986; nut tren mat n=33 ti le nguoi ghi o tren=1.000; ti le nguoi ghi phia x lon=0.765
+  B NGUOI GHI (NGUOC): nut tren n=1056 f_gan(T)=0.988; nut duoi n=1056 f_gan(B)=0.000; W=f_gan(B)-f_gan(T)=-0.988; nut tren mat n=33 ti le nguoi ghi o tren=0.030; ti le nguoi ghi phia x lon=0.239
+  step 472  u = 4.720e-03  F = 633.7700  d_tip = 0.087  a = 0.0153  H/Hc =     0.09  stagg = 12  SNES=-5
+  B buoc 472: A_H=+1.209e-07 A_psiS=+1.209e-07 A_psiU=+1.209e-07 a_tip=0.00 ell tip=(nan,nan)
+  step 473  u = 4.730e-03  F = 634.9530  d_tip = 0.087  a = 0.0154  H/Hc =     0.09  stagg = 13  SNES=-5
+  B buoc 473: A_H=+1.218e-07 A_psiS=+1.218e-07 A_psiU=+1.218e-07 a_tip=0.00 ell tip=(nan,nan)
+  step 474  u = 4.740e-03  F = 636.1346  d_tip = 0.088  a = 0.0155  H/Hc =     0.09  stagg = 13  SNES=-5
+  B buoc 474: A_H=+1.225e-07 A_psiS=+1.224e-07 A_psiU=+1.224e-07 a_tip=0.00 ell tip=(nan,nan)
+  step 475  u = 4.750e-03  F = 637.3149  d_tip = 0.088  a = 0.0157  H/Hc =     0.09  stagg = 13  SNES=-5
+  B buoc 475: A_H=+1.233e-07 A_psiS=+1.234e-07 A_psiU=+1.234e-07 a_tip=0.00 ell tip=(nan,nan)
+  step 476  u = 4.760e-03  F = 638.4939  d_tip = 0.089  a = 0.0158  H/Hc =     0.09  stagg = 13  SNES=-5
+  B buoc 476: A_H=+1.240e-07 A_psiS=+1.240e-07 A_psiU=+1.240e-07 a_tip=0.00 ell tip=(nan,nan)
+  step 477  u = 4.770e-03  F = 639.6714  d_tip = 0.089  a = 0.0160  H/Hc =     0.09  stagg = 13  SNES=-5
+  B buoc 477: A_H=+1.248e-07 A_psiS=+1.248e-07 A_psiU=+1.248e-07 a_tip=0.00 ell tip=(nan,nan)
+  step 478  u = 4.780e-03  F = 640.8476  d_tip = 0.090  a = 0.0161  H/Hc =     0.09  stagg = 13  SNES=-5
+  B buoc 478: A_H=+1.251e-07 A_psiS=+1.251e-07 A_psiU=+1.251e-07 a_tip=0.00 ell tip=(nan,nan)
+  step 479  u = 4.790e-03  F = 642.0224  d_tip = 0.090  a = 0.0163  H/Hc =     0.09  stagg = 13  SNES=-5
+  B buoc 479: A_H=+1.259e-07 A_psiS=+1.259e-07 A_psiU=+1.259e-07 a_tip=0.00 ell tip=(nan,nan)
+  step 480  u = 4.800e-03  F = 643.1958  d_tip = 0.091  a = 0.0164  H/Hc =     0.09  stagg = 13  SNES=-5
+  B buoc 480: A_H=+1.267e-07 A_psiS=+1.268e-07 A_psiU=+1.268e-07 a_tip=0.00 ell tip=(nan,nan)
+  step 481  u = 4.810e-03  F = 644.3677  d_tip = 0.091  a = 0.0166  H/Hc =     0.09  stagg = 13  SNES=-5
+  B buoc 481: A_H=+1.274e-07 A_psiS=+1.271e-07 A_psiU=+1.271e-07 a_tip=0.00 ell tip=(nan,nan)
+  step 482  u = 4.820e-03  F = 645.5382  d_tip = 0.092  a = 0.0167  H/Hc =     0.09  stagg = 14  SNES=-5
+  B buoc 482: A_H=+1.286e-07 A_psiS=+1.287e-07 A_psiU=+1.287e-07 a_tip=0.00 ell tip=(nan,nan)
+  step 483  u = 4.830e-03  F = 646.7072  d_tip = 0.092  a = 0.0169  H/Hc =     0.09  stagg = 14  SNES=-5
+  B buoc 483: A_H=+1.295e-07 A_psiS=+1.295e-07 A_psiU=+1.295e-07 a_tip=0.00 ell tip=(nan,nan)
+  step 484  u = 4.840e-03  F = 647.8747  d_tip = 0.093  a = 0.0170  H/Hc =     0.09  stagg = 14  SNES=-5
+  B buoc 484: A_H=+1.304e-07 A_psiS=+1.304e-07 A_psiU=+1.304e-07 a_tip=0.00 ell tip=(nan,nan)
+  step 485  u = 4.850e-03  F = 649.0407  d_tip = 0.094  a = 0.0172  H/Hc =     0.09  stagg = 14  SNES=-5
+  B buoc 485: A_H=+1.313e-07 A_psiS=+1.313e-07 A_psiU=+1.313e-07 a_tip=0.00 ell tip=(nan,nan)
+  step 486  u = 4.860e-03  F = 650.2052  d_tip = 0.094  a = 0.0173  H/Hc =     0.09  stagg = 14  SNES=-5
+  B buoc 486: A_H=+1.322e-07 A_psiS=+1.323e-07 A_psiU=+1.323e-07 a_tip=0.00 ell tip=(nan,nan)
+  step 487  u = 4.870e-03  F = 651.3682  d_tip = 0.095  a = 0.0175  H/Hc =     0.09  stagg = 14  SNES=-5
+  B buoc 487: A_H=+1.332e-07 A_psiS=+1.332e-07 A_psiU=+1.332e-07 a_tip=0.00 ell tip=(nan,nan)
+  step 488  u = 4.880e-03  F = 652.5295  d_tip = 0.095  a = 0.0176  H/Hc =     0.09  stagg = 14  SNES=-5
+  B buoc 488: A_H=+1.341e-07 A_psiS=+1.342e-07 A_psiU=+1.342e-07 a_tip=0.00 ell tip=(nan,nan)
+  step 489  u = 4.890e-03  F = 653.6893  d_tip = 0.096  a = 0.0178  H/Hc =     0.10  stagg = 15  SNES=-5
+  B buoc 489: A_H=+1.351e-07 A_psiS=+1.352e-07 A_psiU=+1.352e-07 a_tip=0.00 ell tip=(nan,nan)
+  step 490  u = 4.900e-03  F = 654.8475  d_tip = 0.096  a = 0.0180  H/Hc =     0.10  stagg = 15  SNES=-5
+  B buoc 490: A_H=+1.362e-07 A_psiS=+1.362e-07 A_psiU=+1.362e-07 a_tip=0.00 ell tip=(nan,nan)
+  step 491  u = 4.910e-03  F = 656.0040  d_tip = 0.097  a = 0.0181  H/Hc =     0.10  stagg = 15  SNES=-5
+  B buoc 491: A_H=+1.372e-07 A_psiS=+1.373e-07 A_psiU=+1.373e-07 a_tip=0.00 ell tip=(nan,nan)
+  step 492  u = 4.920e-03  F = 657.1589  d_tip = 0.098  a = 0.0183  H/Hc =     0.10  stagg = 15  SNES=-5
+  B buoc 492: A_H=+1.383e-07 A_psiS=+1.383e-07 A_psiU=+1.383e-07 a_tip=0.00 ell tip=(nan,nan)
+  step 493  u = 4.930e-03  F = 658.3121  d_tip = 0.098  a = 0.0185  H/Hc =     0.10  stagg = 15  SNES=-5
+  B buoc 493: A_H=+1.394e-07 A_psiS=+1.394e-07 A_psiU=+1.394e-07 a_tip=0.00 ell tip=(nan,nan)
+  step 494  u = 4.940e-03  F = 659.4635  d_tip = 0.099  a = 0.0186  H/Hc =     0.10  stagg = 16  SNES=-5
+  B buoc 494: A_H=+1.405e-07 A_psiS=+1.404e-07 A_psiU=+1.404e-07 a_tip=0.00 ell tip=(nan,nan)
+  step 495  u = 4.950e-03  F = 660.6132  d_tip = 0.100  a = 0.0188  H/Hc =     0.10  stagg = 16  SNES=-5
+  B buoc 495: A_H=+1.416e-07 A_psiS=+1.417e-07 A_psiU=+1.417e-07 a_tip=0.00 ell tip=(nan,nan)
+  step 496  u = 4.960e-03  F = 661.7611  d_tip = 0.100  a = 0.0190  H/Hc =     0.10  stagg = 16  SNES=-5
+  B buoc 496: A_H=+1.428e-07 A_psiS=+1.428e-07 A_psiU=+1.428e-07 a_tip=0.00 ell tip=(nan,nan)
+  step 497  u = 4.970e-03  F = 662.9072  d_tip = 0.101  a = 0.0191  H/Hc =     0.10  stagg = 16  SNES=-5
+  B buoc 497: A_H=+1.438e-07 A_psiS=+1.438e-07 A_psiU=+1.438e-07 a_tip=0.00 ell tip=(nan,nan)
+  step 498  u = 4.980e-03  F = 664.0515  d_tip = 0.101  a = 0.0193  H/Hc =     0.10  stagg = 16  SNES=-5
+  B buoc 498: A_H=+1.450e-07 A_psiS=+1.450e-07 A_psiU=+1.450e-07 a_tip=0.00 ell tip=(nan,nan)
+  step 499  u = 4.990e-03  F = 665.1938  d_tip = 0.102  a = 0.0195  H/Hc =     0.10  stagg = 17  SNES=-5
+  B buoc 499: A_H=+1.464e-07 A_psiS=+1.466e-07 A_psiU=+1.466e-07 a_tip=0.00 ell tip=(nan,nan)
+  step 500  u = 5.000e-03  F = 666.3342  d_tip = 0.103  a = 0.0197  H/Hc =     0.10  stagg = 17  SNES=-5
+  B buoc 500: A_H=+1.480e-07 A_psiS=+1.480e-07 A_psiU=+1.480e-07 a_tip=0.00 ell tip=(nan,nan)
+  step 501  u = 5.010e-03  F = 667.4727  d_tip = 0.103  a = 0.0199  H/Hc =     0.10  stagg = 17  SNES=-5
+  B buoc 501: A_H=+1.491e-07 A_psiS=+1.490e-07 A_psiU=+1.490e-07 a_tip=0.00 ell tip=(nan,nan)
+  step 502  u = 5.020e-03  F = 668.6092  d_tip = 0.104  a = 0.0200  H/Hc =     0.10  stagg = 17  SNES=-5
+  B buoc 502: A_H=+1.503e-07 A_psiS=+1.504e-07 A_psiU=+1.504e-07 a_tip=0.00 ell tip=(nan,nan)
+  step 503  u = 5.030e-03  F = 669.7436  d_tip = 0.105  a = 0.0202  H/Hc =     0.10  stagg = 18  SNES=-5
+  B buoc 503: A_H=+1.517e-07 A_psiS=+1.517e-07 A_psiU=+1.517e-07 a_tip=0.00 ell tip=(nan,nan)
+  step 504  u = 5.040e-03  F = 670.8758  d_tip = 0.105  a = 0.0204  H/Hc =     0.11  stagg = 18  SNES=-5
+  B buoc 504: A_H=+1.532e-07 A_psiS=+1.533e-07 A_psiU=+1.533e-07 a_tip=0.00 ell tip=(nan,nan)
+  step 505  u = 5.050e-03  F = 672.0060  d_tip = 0.106  a = 0.0206  H/Hc =     0.11  stagg = 18  SNES=-5
+  B buoc 505: A_H=+1.546e-07 A_psiS=+1.547e-07 A_psiU=+1.547e-07 a_tip=0.00 ell tip=(nan,nan)
+  step 506  u = 5.060e-03  F = 673.1339  d_tip = 0.107  a = 0.0208  H/Hc =     0.11  stagg = 18  SNES=-5
+  B buoc 506: A_H=+1.562e-07 A_psiS=+1.562e-07 A_psiU=+1.562e-07 a_tip=0.00 ell tip=(nan,nan)
+  step 507  u = 5.070e-03  F = 674.2595  d_tip = 0.108  a = 0.0210  H/Hc =     0.11  stagg = 19  SNES=-5
+  B buoc 507: A_H=+1.577e-07 A_psiS=+1.578e-07 A_psiU=+1.578e-07 a_tip=0.00 ell tip=(nan,nan)
+[0]PETSC ERROR: ------------------------------------------------------------------------
+=== EXIT=124 2026-12-12T20:55:50Z
