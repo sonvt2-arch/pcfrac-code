@@ -599,3 +599,35 @@ model=AT2  ell=0.01 mm  nx=400  h=0.0025 mm  h/ell=0.25
 [0]PETSC ERROR: to get more information on the crash.
 Abort(59) on node 0 (rank 0 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 59) - process 0
 === EXIT=124 2026-12-12T14:48:41Z
+=== CHANG 2 2026-12-12T15:18:25Z --resume (GitHub Actions)
+=== MAY: 4 nhan;  INTEL(R) XEON(R) PLATINUM 8573C
+  w_c = 2Gc/ft = 1.54286 mm ; elastic limit = 1.667e-05 mm (92571x smaller)
+  ramp: 100 fine steps to 1.000e-03 (step 1.00e-05), then 700 steps to 8.000e-03 (step 1.00e-05)
+model=AT2  ell=0.01 mm  nx=400  h=0.0025 mm  h/ell=0.25
+  KHIA: --notch round  rho = 0.05 mm (20 h), 8000 o bi bo, 441 nut bien khia, 152000 o; det goc nho nhat / h^2 = 0.9988; khong dat d = 1
+  PHAN HOACH: --phanhoach mac-dinh --xao 0  nhan = 4  o so huu/ghost = [37893, 37894, 37896, 38317]/[369, 190, 182, 383]  thieu = 8012  crc = 9c67e71b  cot qua y=0.5 khac nhan = 1/400
+  LUOI: --cell quad  (tu giac Q1)  so phan tu = 152000  so dinh = 153001
+  NHIEU LUOI: --jitter 0 --seed 0   (tat)
+  KHONG GIAN H: --hspace cg1nmax   (psi+ tai nut cua TUNG phan tu ke, max qua phan tu, H = max tung nut)
+  PHEP TACH NANG LUONG: --split amor
+  DIEU KIEN NGAM: --grip clamp  (u_x = 0 tren ca hai canh)
+  NOTCH DOFS (nhan 0, cuc bo) = 0   --notch round
+  damage threshold H_crit = 1.3500e+02 ; ft^2/(2E) = 2.9167e-05
+  RESUME: chay tiep tu buoc 578 (diem kiem buoc 577)
+  step 578  u = 5.780e-03  F = 737.3838  d_tip = 0.182  a = 0.0379  H/Hc =     0.20  stagg = 89
+  step 579  u = 5.790e-03  F = 738.0080  d_tip = 0.186  a = 0.0387  H/Hc =     0.21  stagg = 140
+  step 580  u = 5.800e-03  F = 528.3135  d_tip = 1.000  a = 0.2757  H/Hc =  1468.19  stagg = 200  SNES=-5
+  step 581  u = 5.810e-03  F =   0.0431  d_tip = 1.000  a = 0.8287  H/Hc =  5298.58  stagg = 200
+  load has fallen below 25 % of peak -- stopping
+
+============================================================
+  model AT2   ell = 0.01 mm
+  PEAK LOAD = 738.0080 N/mm   at step 579 of 581
+  nominal peak stress = 738.0080 MPa   (f_t = 3.5 MPa)
+  expected for a half-ligament notch: 1.750 MPa
+  final load = 0.0 % of peak ; final d ahead of the tip = 1.000 ; crack extension = 0.8287 mm (82.9 ell)
+  fracture peak confirmed: load fell past 60 % and a crack ran
+  *** 116 of 581 steps had a failed damage solve
+  wrote loaddisp_KRB_cg1nmax_r5_nx400_n4_mb.txt
+============================================================
+=== EXIT=0 2026-12-12T16:50:08Z
