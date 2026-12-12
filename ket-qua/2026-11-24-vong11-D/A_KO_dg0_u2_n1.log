@@ -1275,3 +1275,49 @@ Traceback (most recent call last):
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AttributeError: module 'dolfinx.mesh' has no attribute 'create_cell_partitioner'. Did you mean: 'create_hybrid_cell_partitioner'?
 === EXIT=1 2026-12-11T15:32:24Z
+=== CHANG 1 2026-12-12T00:54:29Z --resume (GitHub Actions)
+=== MAY: 4 nhan;  AMD EPYC 7763 64-Core Processor
+  w_c = 2Gc/ft = 1.54286 mm ; elastic limit = 1.667e-05 mm (92571x smaller)
+  ramp: 100 fine steps to 1.000e-03 (step 1.00e-05), then 700 steps to 8.000e-03 (step 1.00e-05)
+model=AT2  ell=0.01 mm  nx=200  h=0.0050 mm  h/ell=0.50
+  KHIA: --notch geom  khe hinh hoc, 100 nut nhan doi tren y = 0.5, x < 0.5 (ban sao y + 1e-08); khong dat d = 1
+  PHAN HOACH: --phanhoach mac-dinh --xao 0  nhan = 1  o so huu/ghost = [40000]/[0]  thieu = 0  crc = 27f1082d  cot qua y=0.5 khac nhan = 0/200
+  LUOI: --cell quad  (tu giac Q1)  so phan tu = 40000  so dinh = 40501
+  NHIEU LUOI: --jitter 0 --seed 0   (tat)
+  CHUYEN VI: --udeg 2  (Lagrange bac 2, d bac 1)
+  UDEG2: so nut V_u = 161001  (khe hinh hoc ky vong (2nx+1)^2 + nx = 161001)
+  KHONG GIAN H: --hspace dg0
+  PHEP TACH NANG LUONG: --split amor
+  DIEU KIEN NGAM: --grip clamp  (u_x = 0 tren ca hai canh)
+  NOTCH DOFS (nhan 0, cuc bo) = 0   --notch geom
+  damage threshold H_crit = 1.3500e+02 ; ft^2/(2E) = 2.9167e-05
+  RESUME: thu tu bac tu do khac, anh xa lai theo toa do
+  RESUME: chay tiep tu buoc 619 (diem kiem buoc 618)
+  B NGUOI GHI (XUOI <- dung): nut tren n=72 f_gan(T)=0.000; nut duoi n=72 f_gan(B)=1.000; W=f_gan(B)-f_gan(T)=+1.000; nut tren mat n=9 ti le nguoi ghi o tren=1.000; ti le nguoi ghi phia x lon=0.941
+  B NGUOI GHI (NGUOC): nut tren n=72 f_gan(T)=1.000; nut duoi n=72 f_gan(B)=0.000; W=f_gan(B)-f_gan(T)=-1.000; nut tren mat n=9 ti le nguoi ghi o tren=0.000; ti le nguoi ghi phia x lon=0.052
+  step 619  u = 6.190e-03  F = 797.0368  d_tip = 0.170  a = 0.0461  H/Hc =     0.21  stagg = 57
+  B buoc 619: A_H=+1.262e-07 A_psiS=+1.268e-07 A_psiU=+1.328e-07 a_tip=0.00 ell tip=(nan,nan)
+  step 620  u = 6.200e-03  F = 797.7783  d_tip = 0.173  a = 0.0467  H/Hc =     0.21  stagg = 65
+  B buoc 620: A_H=+1.307e-07 A_psiS=+1.315e-07 A_psiU=+1.374e-07 a_tip=0.00 ell tip=(nan,nan)
+  step 621  u = 6.210e-03  F = 798.4476  d_tip = 0.176  a = 0.0473  H/Hc =     0.22  stagg = 79
+  B buoc 621: A_H=+1.363e-07 A_psiS=+1.372e-07 A_psiU=+1.430e-07 a_tip=0.00 ell tip=(nan,nan)
+  step 622  u = 6.220e-03  F = 798.9849  d_tip = 0.179  a = 0.0481  H/Hc =     0.22  stagg = 106
+  B buoc 622: A_H=+1.434e-07 A_psiS=+1.447e-07 A_psiU=+1.503e-07 a_tip=0.00 ell tip=(nan,nan)
+  step 623  u = 6.230e-03  F = 799.0646  d_tip = 0.186  a = 0.0493  H/Hc =     0.24  stagg = 200
+  B buoc 623: A_H=+1.560e-07 A_psiS=+1.582e-07 A_psiU=+1.633e-07 a_tip=0.00 ell tip=(nan,nan)
+  step 624  u = 6.240e-03  F = 422.0547  d_tip = 1.000  a = 0.4300  H/Hc =  1281.57  stagg = 200
+  B buoc 624: A_H=+8.756e-01 A_psiS=+9.994e-01 A_psiU=+9.948e-01 a_tip=24.00 ell tip=(0.7400,0.5000)
+  step 625  u = 6.250e-03  F =   1.8233  d_tip = 1.000  a = 0.7946  H/Hc =  1757.07  stagg = 137
+  B buoc 625: A_H=+8.977e-01 A_psiS=+9.996e-01 A_psiU=+9.960e-01 a_tip=50.41 ell tip=(1.0000,0.5100)
+  load has fallen below 25 % of peak -- stopping
+
+============================================================
+  model AT2   ell = 0.01 mm
+  PEAK LOAD = 799.0646 N/mm   at step 623 of 625
+  nominal peak stress = 799.0646 MPa   (f_t = 3.5 MPa)
+  expected for a half-ligament notch: 1.750 MPa
+  final load = 0.2 % of peak ; final d ahead of the tip = 1.000 ; crack extension = 0.7946 mm (79.5 ell)
+  fracture peak confirmed: load fell past 60 % and a crack ran
+  wrote loaddisp_KO_dg0_u2_n1.txt
+============================================================
+=== EXIT=0 2026-12-12T02:14:05Z
