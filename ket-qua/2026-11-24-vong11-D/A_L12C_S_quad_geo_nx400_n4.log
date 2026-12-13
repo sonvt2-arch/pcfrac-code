@@ -2022,3 +2022,74 @@ model=AT2  ell=0.01 mm  nx=400  h=0.0025 mm  h/ell=0.25
   B buoc 949: A_H=-9.701e-01 A_psiS=-9.756e-01 A_psiU=-9.756e-01 a_tip=1.77 ell tip=(0.5125,0.4875)
 [0]PETSC ERROR: ------------------------------------------------------------------------
 === EXIT=124 2026-12-13T01:34:48Z
+=== CHANG 5 2026-12-13T01:37:56Z --resume (GitHub Actions)
+=== MAY: 4 nhan;  AMD EPYC 9V45 96-Core Processor
+  w_c = 2Gc/ft = 1.54286 mm ; elastic limit = 1.667e-05 mm (92571x smaller)
+  ramp: 100 fine steps to 1.000e-03 (step 1.00e-05), then 1900 steps to 2.000e-02 (step 1.00e-05)
+model=AT2  ell=0.01 mm  nx=400  h=0.0025 mm  h/ell=0.25
+  KHIA: --notch geom  khe hinh hoc, 200 nut nhan doi tren y = 0.5, x < 0.5 (ban sao y + 1e-08); khong dat d = 1
+  PHAN HOACH: --phanhoach mac-dinh --xao 0  nhan = 4  o so huu/ghost = [40423, 40005, 39490, 40082]/[408, 208, 393, 208]  thieu = 0  crc = acdbb88e  cot qua y=0.5 khac nhan = 210/400
+  LUOI: --cell quad  (tu giac Q1)  so phan tu = 160000  so dinh = 161001
+  NHIEU LUOI: --jitter 0 --seed 0   (tat)
+  KHONG GIAN H: --hspace quad   (H tai diem cau phuong, bac 2)
+  PHEP TACH NANG LUONG: --split amor
+  TAI: --load shear (SENS)
+  NOTCH DOFS (nhan 0, cuc bo) = 0   --notch geom
+  damage threshold H_crit = 1.3500e+02 ; ft^2/(2E) = 2.9167e-05
+  RESUME: chay tiep tu buoc 950 (diem kiem buoc 949)
+  B NGUOI GHI (XUOI <- dung): nut tren n=272 f_gan(T)=0.471; nut duoi n=272 f_gan(B)=0.401; W=f_gan(B)-f_gan(T)=-0.070; nut tren mat n=17 ti le nguoi ghi o tren=0.294; ti le nguoi ghi phia x lon=0.713
+  B NGUOI GHI (NGUOC): nut tren n=272 f_gan(T)=0.507; nut duoi n=272 f_gan(B)=0.614; W=f_gan(B)-f_gan(T)=+0.107; nut tren mat n=17 ti le nguoi ghi o tren=0.765; ti le nguoi ghi phia x lon=0.291
+  step 950  u = 9.500e-03  F = 381.6707  d_tip = 0.409  a = 0.0621  H/Hc =     0.69  stagg = 182
+  B buoc 950: A_H=-9.710e-01 A_psiS=-9.764e-01 A_psiU=-9.764e-01 a_tip=1.77 ell tip=(0.5125,0.4875)
+  step 951  u = 9.510e-03  F = 381.8180  d_tip = 0.411  a = 0.0626  H/Hc =     0.69  stagg = 162
+  B buoc 951: A_H=-9.717e-01 A_psiS=-9.770e-01 A_psiU=-9.770e-01 a_tip=2.02 ell tip=(0.5125,0.4850)
+  step 952  u = 9.520e-03  F = 381.9771  d_tip = 0.413  a = 0.0630  H/Hc =     0.70  stagg = 157
+  B buoc 952: A_H=-9.723e-01 A_psiS=-9.776e-01 A_psiU=-9.776e-01 a_tip=2.02 ell tip=(0.5125,0.4850)
+  step 953  u = 9.530e-03  F = 382.1331  d_tip = 0.416  a = 0.0634  H/Hc =     0.70  stagg = 165
+  B buoc 953: A_H=-9.730e-01 A_psiS=-9.782e-01 A_psiU=-9.782e-01 a_tip=2.02 ell tip=(0.5125,0.4850)
+  step 954  u = 9.540e-03  F = 382.2703  d_tip = 0.418  a = 0.0639  H/Hc =     0.70  stagg = 187
+  B buoc 954: A_H=-9.736e-01 A_psiS=-9.787e-01 A_psiU=-9.787e-01 a_tip=2.02 ell tip=(0.5125,0.4850)
+  step 955  u = 9.550e-03  F = 382.3497  d_tip = 0.421  a = 0.0645  H/Hc =     0.71  stagg = 200
+  B buoc 955: A_H=-9.744e-01 A_psiS=-9.794e-01 A_psiU=-9.794e-01 a_tip=2.02 ell tip=(0.5125,0.4850)
+  step 956  u = 9.560e-03  F = 382.1424  d_tip = 0.426  a = 0.0656  H/Hc =     0.71  stagg = 200
+  B buoc 956: A_H=-9.758e-01 A_psiS=-9.808e-01 A_psiU=-9.808e-01 a_tip=2.02 ell tip=(0.5125,0.4850)
+  step 957  u = 9.570e-03  F = 380.8188  d_tip = 0.444  a = 0.0688  H/Hc =     0.74  stagg = 200
+  B buoc 957: A_H=-9.794e-01 A_psiS=-9.841e-01 A_psiU=-9.841e-01 a_tip=2.37 ell tip=(0.5150,0.4825)
+  step 958  u = 9.580e-03  F = 380.9474  d_tip = 0.446  a = 0.0693  H/Hc =     0.74  stagg = 169
+  B buoc 958: A_H=-9.799e-01 A_psiS=-9.845e-01 A_psiU=-9.845e-01 a_tip=2.37 ell tip=(0.5150,0.4825)
+  step 959  u = 9.590e-03  F = 381.1086  d_tip = 0.450  a = 0.0697  H/Hc =     0.75  stagg = 169
+  B buoc 959: A_H=-9.803e-01 A_psiS=-9.849e-01 A_psiU=-9.849e-01 a_tip=2.37 ell tip=(0.5150,0.4825)
+  step 960  u = 9.600e-03  F = 381.2300  d_tip = 0.453  a = 0.0702  H/Hc =     0.76  stagg = 200
+  B buoc 960: A_H=-9.807e-01 A_psiS=-9.853e-01 A_psiU=-9.853e-01 a_tip=2.62 ell tip=(0.5150,0.4800)
+  step 961  u = 9.610e-03  F = 381.1531  d_tip = 0.459  a = 0.0711  H/Hc =     0.78  stagg = 200
+  B buoc 961: A_H=-9.815e-01 A_psiS=-9.859e-01 A_psiU=-9.859e-01 a_tip=2.62 ell tip=(0.5150,0.4800)
+  step 962  u = 9.620e-03  F = 380.4259  d_tip = 0.474  a = 0.0732  H/Hc =     0.82  stagg = 200
+  B buoc 962: A_H=-9.831e-01 A_psiS=-9.873e-01 A_psiU=-9.873e-01 a_tip=2.72 ell tip=(0.5175,0.4800)
+  step 963  u = 9.630e-03  F = 380.4478  d_tip = 0.479  a = 0.0738  H/Hc =     0.84  stagg = 200
+  B buoc 963: A_H=-9.836e-01 A_psiS=-9.878e-01 A_psiU=-9.878e-01 a_tip=2.72 ell tip=(0.5175,0.4800)
+  step 964  u = 9.640e-03  F = 380.5951  d_tip = 0.482  a = 0.0743  H/Hc =     0.85  stagg = 173
+  B buoc 964: A_H=-9.839e-01 A_psiS=-9.880e-01 A_psiU=-9.880e-01 a_tip=2.97 ell tip=(0.5175,0.4775)
+  step 965  u = 9.650e-03  F = 380.7516  d_tip = 0.485  a = 0.0747  H/Hc =     0.86  stagg = 170
+  B buoc 965: A_H=-9.842e-01 A_psiS=-9.882e-01 A_psiU=-9.882e-01 a_tip=2.97 ell tip=(0.5175,0.4775)
+  step 966  u = 9.660e-03  F = 380.8997  d_tip = 0.488  a = 0.0752  H/Hc =     0.87  stagg = 183
+  B buoc 966: A_H=-9.845e-01 A_psiS=-9.885e-01 A_psiU=-9.885e-01 a_tip=2.97 ell tip=(0.5175,0.4775)
+  step 967  u = 9.670e-03  F = 381.0177  d_tip = 0.492  a = 0.0757  H/Hc =     0.88  stagg = 200
+  B buoc 967: A_H=-9.848e-01 A_psiS=-9.887e-01 A_psiU=-9.887e-01 a_tip=2.97 ell tip=(0.5175,0.4775)
+  step 968  u = 9.680e-03  F = 381.0542  d_tip = 0.497  a = 0.0764  H/Hc =     0.91  stagg = 200
+  B buoc 968: A_H=-9.852e-01 A_psiS=-9.890e-01 A_psiU=-9.890e-01 a_tip=2.97 ell tip=(0.5175,0.4775)
+  step 969  u = 9.690e-03  F = 380.1553  d_tip = 0.518  a = 0.0788  H/Hc =     0.99  stagg = 200
+  B buoc 969: A_H=-9.865e-01 A_psiS=-9.902e-01 A_psiU=-9.902e-01 a_tip=3.22 ell tip=(0.5175,0.4750)
+  step 970  u = 9.700e-03  F = 379.0227  d_tip = 0.540  a = 0.0816  H/Hc =     1.15  stagg = 200
+  B buoc 970: A_H=-9.879e-01 A_psiS=-9.913e-01 A_psiU=-9.913e-01 a_tip=3.58 ell tip=(0.5200,0.4725)
+
+===================================================================================
+=   BAD TERMINATION OF ONE OF YOUR APPLICATION PROCESSES
+=   PID 193 RUNNING AT f42551f10135
+=   EXIT CODE: 15
+=   CLEANING UP REMAINING PROCESSES
+=   YOU CAN IGNORE THE BELOW CLEANUP MESSAGES
+===================================================================================
+YOUR APPLICATION TERMINATED WITH THE EXIT STRING: Terminated (signal 15)
+This typically refers to a problem with your application.
+Please see the FAQ page for debugging suggestions
+=== EXIT=124 2026-12-13T06:57:56Z
