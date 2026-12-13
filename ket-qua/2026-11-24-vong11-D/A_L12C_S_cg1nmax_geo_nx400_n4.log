@@ -1754,3 +1754,64 @@ model=AT2  ell=0.01 mm  nx=400  h=0.0025 mm  h/ell=0.25
 [0]PETSC ERROR: to get more information on the crash.
 Abort(59) on node 0 (rank 0 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 59) - process 0
 === EXIT=124 2026-12-13T01:34:51Z
+=== CHANG 5 2026-12-13T01:38:01Z --resume (GitHub Actions)
+=== MAY: 4 nhan;  INTEL(R) XEON(R) PLATINUM 8573C
+  w_c = 2Gc/ft = 1.54286 mm ; elastic limit = 1.667e-05 mm (92571x smaller)
+  ramp: 100 fine steps to 1.000e-03 (step 1.00e-05), then 1900 steps to 2.000e-02 (step 1.00e-05)
+model=AT2  ell=0.01 mm  nx=400  h=0.0025 mm  h/ell=0.25
+  KHIA: --notch geom  khe hinh hoc, 200 nut nhan doi tren y = 0.5, x < 0.5 (ban sao y + 1e-08); khong dat d = 1
+  PHAN HOACH: --phanhoach mac-dinh --xao 0  nhan = 4  o so huu/ghost = [40423, 40005, 39490, 40082]/[408, 208, 393, 208]  thieu = 0  crc = acdbb88e  cot qua y=0.5 khac nhan = 210/400
+  LUOI: --cell quad  (tu giac Q1)  so phan tu = 160000  so dinh = 161001
+  NHIEU LUOI: --jitter 0 --seed 0   (tat)
+  KHONG GIAN H: --hspace cg1nmax   (psi+ tai nut cua TUNG phan tu ke, max qua phan tu, H = max tung nut)
+  PHEP TACH NANG LUONG: --split amor
+  TAI: --load shear (SENS)
+  NOTCH DOFS (nhan 0, cuc bo) = 0   --notch geom
+  damage threshold H_crit = 1.3500e+02 ; ft^2/(2E) = 2.9167e-05
+  RESUME: chay tiep tu buoc 813 (diem kiem buoc 812)
+  B NGUOI GHI (XUOI <- dung): nut tren n=272 f_gan(T)=0.471; nut duoi n=272 f_gan(B)=0.401; W=f_gan(B)-f_gan(T)=-0.070; nut tren mat n=17 ti le nguoi ghi o tren=0.294; ti le nguoi ghi phia x lon=0.713
+  B NGUOI GHI (NGUOC): nut tren n=272 f_gan(T)=0.507; nut duoi n=272 f_gan(B)=0.614; W=f_gan(B)-f_gan(T)=+0.107; nut tren mat n=17 ti le nguoi ghi o tren=0.765; ti le nguoi ghi phia x lon=0.291
+  step 813  u = 8.130e-03  F = 265.7327  d_tip = 1.000  a = 0.2208  H/Hc =  2991.75  stagg = 200
+  B buoc 813: A_H=-9.745e-01 A_psiS=-9.750e-01 A_psiU=-9.985e-01 a_tip=14.52 ell tip=(0.5850,0.3900)
+  step 814  u = 8.140e-03  F = 261.5269  d_tip = 1.000  a = 0.2328  H/Hc =  3218.62  stagg = 200
+  B buoc 814: A_H=-9.749e-01 A_psiS=-9.753e-01 A_psiU=-9.986e-01 a_tip=15.48 ell tip=(0.5900,0.3825)
+  step 815  u = 8.150e-03  F = 261.6580  d_tip = 1.000  a = 0.2333  H/Hc =  3236.01  stagg = 200
+  B buoc 815: A_H=-9.749e-01 A_psiS=-9.753e-01 A_psiU=-9.986e-01 a_tip=15.48 ell tip=(0.5900,0.3825)
+  step 816  u = 8.160e-03  F = 260.4141  d_tip = 1.000  a = 0.2375  H/Hc =  3324.46  stagg = 200
+  B buoc 816: A_H=-9.750e-01 A_psiS=-9.754e-01 A_psiU=-9.987e-01 a_tip=15.83 ell tip=(0.5925,0.3800)
+  step 817  u = 8.170e-03  F = 260.5274  d_tip = 1.000  a = 0.2381  H/Hc =  3342.95  stagg = 200
+  B buoc 817: A_H=-9.750e-01 A_psiS=-9.754e-01 A_psiU=-9.987e-01 a_tip=15.83 ell tip=(0.5925,0.3800)
+  step 818  u = 8.180e-03  F = 256.3849  d_tip = 1.000  a = 0.2500  H/Hc =  3582.04  stagg = 200
+  B buoc 818: A_H=-9.753e-01 A_psiS=-9.757e-01 A_psiU=-9.987e-01 a_tip=16.79 ell tip=(0.5975,0.3725)
+  step 819  u = 8.190e-03  F = 256.4995  d_tip = 1.000  a = 0.2505  H/Hc =  3600.67  stagg = 195
+  B buoc 819: A_H=-9.753e-01 A_psiS=-9.757e-01 A_psiU=-9.988e-01 a_tip=16.79 ell tip=(0.5975,0.3725)
+  step 820  u = 8.200e-03  F = 255.2744  d_tip = 1.000  a = 0.2547  H/Hc =  3688.18  stagg = 200
+  B buoc 820: A_H=-9.754e-01 A_psiS=-9.758e-01 A_psiU=-9.988e-01 a_tip=17.14 ell tip=(0.6000,0.3700)
+  step 821  u = 8.210e-03  F = 255.4305  d_tip = 1.000  a = 0.2551  H/Hc =  3704.85  stagg = 200
+  B buoc 821: A_H=-9.754e-01 A_psiS=-9.758e-01 A_psiU=-9.988e-01 a_tip=17.14 ell tip=(0.6000,0.3700)
+  step 822  u = 8.220e-03  F = 255.2238  d_tip = 1.000  a = 0.2565  H/Hc =  3740.39  stagg = 200
+  B buoc 822: A_H=-9.755e-01 A_psiS=-9.759e-01 A_psiU=-9.988e-01 a_tip=17.14 ell tip=(0.6000,0.3700)
+  step 823  u = 8.230e-03  F = 251.4095  d_tip = 1.000  a = 0.2676  H/Hc =  3962.07  stagg = 200
+  B buoc 823: A_H=-9.757e-01 A_psiS=-9.761e-01 A_psiU=-9.989e-01 a_tip=18.10 ell tip=(0.6050,0.3625)
+  step 824  u = 8.240e-03  F = 250.1915  d_tip = 1.000  a = 0.2719  H/Hc =  4049.26  stagg = 200
+  B buoc 824: A_H=-9.758e-01 A_psiS=-9.762e-01 A_psiU=-9.989e-01 a_tip=18.45 ell tip=(0.6075,0.3600)
+  step 825  u = 8.250e-03  F = 250.3717  d_tip = 1.000  a = 0.2722  H/Hc =  4065.10  stagg = 164
+  B buoc 825: A_H=-9.758e-01 A_psiS=-9.762e-01 A_psiU=-9.989e-01 a_tip=18.45 ell tip=(0.6075,0.3600)
+  step 826  u = 8.260e-03  F = 250.5249  d_tip = 1.000  a = 0.2726  H/Hc =  4082.33  stagg = 200
+  B buoc 826: A_H=-9.758e-01 A_psiS=-9.762e-01 A_psiU=-9.989e-01 a_tip=18.45 ell tip=(0.6075,0.3600)
+  step 827  u = 8.270e-03  F = 250.6481  d_tip = 1.000  a = 0.2731  H/Hc =  4101.11  stagg = 200
+  B buoc 827: A_H=-9.758e-01 A_psiS=-9.762e-01 A_psiU=-9.989e-01 a_tip=18.45 ell tip=(0.6075,0.3600)
+  step 828  u = 8.280e-03  F = 250.7298  d_tip = 1.000  a = 0.2737  H/Hc =  4121.97  stagg = 200
+  B buoc 828: A_H=-9.758e-01 A_psiS=-9.762e-01 A_psiU=-9.989e-01 a_tip=18.56 ell tip=(0.6100,0.3600)
+
+===================================================================================
+=   BAD TERMINATION OF ONE OF YOUR APPLICATION PROCESSES
+=   PID 194 RUNNING AT 27862ad674c8
+=   EXIT CODE: 15
+=   CLEANING UP REMAINING PROCESSES
+=   YOU CAN IGNORE THE BELOW CLEANUP MESSAGES
+===================================================================================
+YOUR APPLICATION TERMINATED WITH THE EXIT STRING: Terminated (signal 15)
+This typically refers to a problem with your application.
+Please see the FAQ page for debugging suggestions
+=== EXIT=124 2026-12-13T06:58:01Z
