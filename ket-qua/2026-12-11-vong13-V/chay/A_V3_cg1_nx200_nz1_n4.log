@@ -703,3 +703,53 @@ model=AT2  ell=0.01 mm  nx=200  h=0.0050 mm  h/ell=0.50  nz=1  t=0.0050 mm  --zb
 [0]PETSC ERROR: Try option -start_in_debugger or -on_error_attach_debugger
 [0]PETSC ERROR: or see https://petsc.org/release/faq/#valgrind and https://petsc.org/release/faq/
 === EXIT=124 2026-12-13T00:48:34Z thoi gian chang 20100 s
+=== CHANG 5 2026-12-13T00:51:25Z --resume benchmark_A3D.py 4 nhan (GitHub Actions)
+=== MAY: 4 nhan;  AMD EPYC 9V45 96-Core Processor
+=== DOLFINx 0.11.0.post0 PETSc (3, 25, 1)
+=== ARGS: --model AT2 --ell 0.01 --grip clamp --split amor3d --E 210000 --nu 0.3 --Gc 2.7 --n1 100 --u1 0.001 --load tension --steps 800 --umax 0.008 --notch geom --nx 200 --nz 1 --zbc faces --hspace cg1
+  BENCHMARK P3D (tam mong 3D, hex Q1)  dolfinx 0.11.0.post0
+model=AT2  ell=0.01 mm  nx=200  h=0.0050 mm  h/ell=0.50  nz=1  t=0.0050 mm  --zbc faces
+  ramp: 100 fine steps to 1.000e-03, then 700 steps to 8.000e-03
+  KHIA: --notch geom  khe hinh hoc dun z, 100x2 nut nhan doi tren y = 0.5, x < 0.5 (ban sao y + 1e-08); khong dat d = 1
+  LUOI: hex Q1  so phan tu = 40000  so dinh = 81002
+  KHONG GIAN H: --hspace cg1   *** NOI SUY NUT GHI DE (8 phan tu ke) -- CHI DE DO TAT
+  PHEP TACH NANG LUONG: --split amor (Amor 3D, K = lambda + 2mu/3)
+  DIEU KIEN NGAM: --grip clamp;  z: --zbc faces  (u_z = 0 tren hai mat z = 0, z = t: bien dang phang)
+  NOTCH DOFS (toan cuc) = 0   (mong doi 0)
+  damage threshold H_crit = 1.3500e+02
+  RESUME: chay tiep tu buoc 611 (diem kiem buoc 610)
+  step 611  u = 6.110e-03  F = 621.8769  d_tip = 1.000  a = 0.3412  H/Hc =   869.61  stagg = 200  t = 948s
+  step 612  u = 6.120e-03  F = 621.6716  d_tip = 1.000  a = 0.3441  H/Hc =   878.50  stagg = 137  t = 1550s
+  step 613  u = 6.130e-03  F = 617.7468  d_tip = 1.000  a = 0.3533  H/Hc =   905.44  stagg = 198  t = 2444s
+  step 614  u = 6.140e-03  F = 618.4176  d_tip = 1.000  a = 0.3538  H/Hc =   909.62  stagg = 79  t = 2786s
+  step 615  u = 6.150e-03  F = 619.0010  d_tip = 1.000  a = 0.3546  H/Hc =   914.20  stagg = 117  t = 3288s
+  step 616  u = 6.160e-03  F = 619.3754  d_tip = 1.000  a = 0.3557  H/Hc =   919.79  stagg = 200  t = 4136s
+  step 617  u = 6.170e-03  F = 615.2435  d_tip = 1.000  a = 0.3650  H/Hc =   946.96  stagg = 187  t = 4967s
+  step 618  u = 6.180e-03  F = 615.6531  d_tip = 1.000  a = 0.3660  H/Hc =   952.39  stagg = 200  t = 5823s
+  step 619  u = 6.190e-03  F = 611.3176  d_tip = 1.000  a = 0.3764  H/Hc =   980.04  stagg = 200  t = 6721s
+  step 620  u = 6.200e-03  F = 611.8145  d_tip = 1.000  a = 0.3772  H/Hc =   985.04  stagg = 124  t = 7234s
+  step 621  u = 6.210e-03  F = 611.1646  d_tip = 1.000  a = 0.3802  H/Hc =   995.21  stagg = 200  t = 8101s
+  step 622  u = 6.220e-03  F = 595.0002  d_tip = 1.000  a = 0.4186  H/Hc =  1072.88  stagg = 200  t = 9010s
+  step 623  u = 6.230e-03  F = 590.9607  d_tip = 1.000  a = 0.4281  H/Hc =  1096.49  stagg = 135  t = 9601s
+  step 624  u = 6.240e-03  F = 591.5988  d_tip = 1.000  a = 0.4286  H/Hc =  1100.93  stagg = 77  t = 9917s
+  step 625  u = 6.250e-03  F = 592.1399  d_tip = 1.000  a = 0.4293  H/Hc =  1105.75  stagg = 126  t = 10420s
+  step 626  u = 6.260e-03  F = 587.6404  d_tip = 1.000  a = 0.4394  H/Hc =  1130.61  stagg = 200  t = 11277s
+  step 627  u = 6.270e-03  F = 588.1276  d_tip = 1.000  a = 0.4402  H/Hc =  1135.66  stagg = 143  t = 11850s
+  step 628  u = 6.280e-03  F = 583.5751  d_tip = 1.000  a = 0.4503  H/Hc =  1160.09  stagg = 200  t = 12717s
+  step 629  u = 6.290e-03  F = 583.9799  d_tip = 1.000  a = 0.4512  H/Hc =  1165.44  stagg = 136  t = 13284s
+  step 630  u = 6.300e-03  F = 579.2398  d_tip = 1.000  a = 0.4616  H/Hc =  1189.93  stagg = 200  t = 14166s
+  step 631  u = 6.310e-03  F = 579.6365  d_tip = 1.000  a = 0.4625  H/Hc =  1195.30  stagg = 137  t = 14721s
+  step 632  u = 6.320e-03  F = 567.2051  d_tip = 1.000  a = 0.4956  H/Hc =  1245.97  stagg = 200  t = 15602s
+  step 633  u = 6.330e-03  F = 562.0685  d_tip = 1.000  a = 0.5112  H/Hc =  1267.85  stagg = 200  t = 16459s
+  step 634  u = 6.340e-03  F = 557.5926  d_tip = 1.000  a = 0.5216  H/Hc =  1289.04  stagg = 148  t = 17088s
+  step 635  u = 6.350e-03  F = 558.0778  d_tip = 1.000  a = 0.5223  H/Hc =  1294.08  stagg = 117  t = 17562s
+  step 636  u = 6.360e-03  F = 553.2368  d_tip = 1.000  a = 0.5331  H/Hc =  1315.96  stagg = 200  t = 18413s
+  step 637  u = 6.370e-03  F = 553.6738  d_tip = 1.000  a = 0.5339  H/Hc =  1321.15  stagg = 143  t = 19006s
+  step 638  u = 6.380e-03  F = 548.5937  d_tip = 1.000  a = 0.5451  H/Hc =  1343.25  stagg = 200  t = 19851s
+[0]PETSC ERROR: ------------------------------------------------------------------------
+[0]PETSC ERROR: Caught signal number 15 Terminate: Some process (or the batch system) has told this process to end
+[0]PETSC ERROR: Try option -start_in_debugger or -on_error_attach_debugger
+[0]PETSC ERROR: or see https://petsc.org/release/faq/#valgrind and https://petsc.org/release/faq/
+[0]PETSC ERROR: configure using --with-debugging=yes, recompile, link, and run 
+[0]PETSC ERROR: to get more information on the crash.
+=== EXIT=124 2026-12-13T06:26:25Z thoi gian chang 20100 s
