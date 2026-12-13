@@ -2145,3 +2145,51 @@ model=AT2  ell=0.01 mm  nx=400  h=0.0025 mm  h/ell=0.25
 [0]PETSC ERROR: ------------------------------------------------------------------------
 [0]PETSC ERROR: Caught signal number 15 Terminate: Some process (or the batch system) has told this process to end
 === EXIT=124 2026-12-13T12:21:41Z
+=== CHANG 7 2026-12-13T12:25:05Z --resume (GitHub Actions)
+=== MAY: 4 nhan;  AMD EPYC 7763 64-Core Processor
+  w_c = 2Gc/ft = 1.54286 mm ; elastic limit = 1.667e-05 mm (92571x smaller)
+  ramp: 100 fine steps to 1.000e-03 (step 1.00e-05), then 1900 steps to 2.000e-02 (step 1.00e-05)
+model=AT2  ell=0.01 mm  nx=400  h=0.0025 mm  h/ell=0.25
+  KHIA: --notch geom  khe hinh hoc, 200 nut nhan doi tren y = 0.5, x < 0.5 (ban sao y + 1e-08); khong dat d = 1
+  PHAN HOACH: --phanhoach mac-dinh --xao 0  nhan = 4  o so huu/ghost = [40423, 40005, 39490, 40082]/[408, 208, 393, 208]  thieu = 0  crc = acdbb88e  cot qua y=0.5 khac nhan = 210/400
+  LUOI: --cell quad  (tu giac Q1)  so phan tu = 160000  so dinh = 161001
+  NHIEU LUOI: --jitter 0 --seed 0   (tat)
+  KHONG GIAN H: --hspace quad   (H tai diem cau phuong, bac 2)
+  PHEP TACH NANG LUONG: --split amor
+  TAI: --load shear (SENS)
+  NOTCH DOFS (nhan 0, cuc bo) = 0   --notch geom
+  damage threshold H_crit = 1.3500e+02 ; ft^2/(2E) = 2.9167e-05
+  RESUME: thu tu bac tu do khac, anh xa lai theo toa do
+  RESUME: chay tiep tu buoc 987 (diem kiem buoc 986)
+  B NGUOI GHI (XUOI <- dung): nut tren n=272 f_gan(T)=0.471; nut duoi n=272 f_gan(B)=0.401; W=f_gan(B)-f_gan(T)=-0.070; nut tren mat n=17 ti le nguoi ghi o tren=0.294; ti le nguoi ghi phia x lon=0.713
+  B NGUOI GHI (NGUOC): nut tren n=272 f_gan(T)=0.507; nut duoi n=272 f_gan(B)=0.614; W=f_gan(B)-f_gan(T)=+0.107; nut tren mat n=17 ti le nguoi ghi o tren=0.765; ti le nguoi ghi phia x lon=0.291
+  step 987  u = 9.870e-03  F = 373.1450  d_tip = 0.808  a = 0.1052  H/Hc =    26.21  stagg = 200
+  B buoc 987: A_H=-9.939e-01 A_psiS=-9.959e-01 A_psiU=-9.959e-01 a_tip=5.14 ell tip=(0.5275,0.4600)
+  step 988  u = 9.880e-03  F = 371.3156  d_tip = 0.906  a = 0.1094  H/Hc =   114.74  stagg = 200
+  B buoc 988: A_H=-9.944e-01 A_psiS=-9.963e-01 A_psiU=-9.963e-01 a_tip=5.74 ell tip=(0.5300,0.4550)
+  step 989  u = 9.890e-03  F = 369.4035  d_tip = 0.974  a = 0.1138  H/Hc =   334.92  stagg = 200
+  B buoc 989: A_H=-9.948e-01 A_psiS=-9.966e-01 A_psiU=-9.966e-01 a_tip=6.10 ell tip=(0.5325,0.4525)
+  step 990  u = 9.900e-03  F = 368.7456  d_tip = 0.990  a = 0.1158  H/Hc =   388.82  stagg = 200
+  B buoc 990: A_H=-9.950e-01 A_psiS=-9.967e-01 A_psiU=-9.967e-01 a_tip=6.35 ell tip=(0.5325,0.4500)
+  step 991  u = 9.910e-03  F = 366.9760  d_tip = 0.999  a = 0.1199  H/Hc =   494.07  stagg = 200
+  B buoc 991: A_H=-9.953e-01 A_psiS=-9.970e-01 A_psiU=-9.970e-01 a_tip=6.70 ell tip=(0.5350,0.4475)
+  step 992  u = 9.920e-03  F = 366.9861  d_tip = 0.999  a = 0.1206  H/Hc =   511.22  stagg = 200
+  B buoc 992: A_H=-9.953e-01 A_psiS=-9.970e-01 A_psiU=-9.970e-01 a_tip=6.70 ell tip=(0.5350,0.4475)
+  step 993  u = 9.930e-03  F = 366.8817  d_tip = 0.999  a = 0.1215  H/Hc =   533.61  stagg = 200
+  B buoc 993: A_H=-9.954e-01 A_psiS=-9.970e-01 A_psiU=-9.970e-01 a_tip=6.70 ell tip=(0.5350,0.4475)
+  step 994  u = 9.940e-03  F = 364.8690  d_tip = 1.000  a = 0.1262  H/Hc =   641.97  stagg = 200
+  B buoc 994: A_H=-9.957e-01 A_psiS=-9.973e-01 A_psiU=-9.973e-01 a_tip=7.05 ell tip=(0.5375,0.4450)
+  step 995  u = 9.950e-03  F = 364.5710  d_tip = 1.000  a = 0.1274  H/Hc =   671.18  stagg = 200
+  B buoc 995: A_H=-9.958e-01 A_psiS=-9.973e-01 A_psiU=-9.973e-01 a_tip=7.30 ell tip=(0.5375,0.4425)
+  step 996  u = 9.960e-03  F = 364.6833  d_tip = 1.000  a = 0.1279  H/Hc =   682.80  stagg = 200
+  B buoc 996: A_H=-9.958e-01 A_psiS=-9.973e-01 A_psiU=-9.973e-01 a_tip=7.30 ell tip=(0.5375,0.4425)
+  step 997  u = 9.970e-03  F = 364.7006  d_tip = 1.000  a = 0.1286  H/Hc =   698.38  stagg = 200
+  B buoc 997: A_H=-9.959e-01 A_psiS=-9.974e-01 A_psiU=-9.974e-01 a_tip=7.30 ell tip=(0.5375,0.4425)
+[0]PETSC ERROR: ------------------------------------------------------------------------
+[0]PETSC ERROR: Caught signal number 15 Terminate: Some process (or the batch system) has told this process to end
+[0]PETSC ERROR: Try option -start_in_debugger or -on_error_attach_debugger
+[0]PETSC ERROR: or see https://petsc.org/release/faq/#valgrind and https://petsc.org/release/faq/
+[0]PETSC ERROR: configure using --with-debugging=yes, recompile, link, and run 
+[0]PETSC ERROR: to get more information on the crash.
+Abort(59) on node 0 (rank 0 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 59) - process 0
+=== EXIT=124 2026-12-13T17:45:05Z
