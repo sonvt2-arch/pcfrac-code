@@ -1081,3 +1081,90 @@ model=AT2  ell=0.01 mm  nx=400  h=0.0025 mm  h/ell=0.25
 [0]PETSC ERROR: Caught signal number 15 Terminate: Some process (or the batch system) has told this process to end
 [0]PETSC ERROR: Try option -start_in_debugger or -on_error_attach_debugger
 [0]PETSC ERROR: === EXIT=124 2026-12-15T15:09:05Z
+=== CHANG 3 2026-12-15T15:12:08Z --resume (GitHub Actions)
+=== MAY: 4 nhan;  INTEL(R) XEON(R) PLATINUM 8573C
+  w_c = 2Gc/ft = 1.54286 mm ; elastic limit = 1.667e-05 mm (92571x smaller)
+  ramp: 100 fine steps to 1.000e-03 (step 1.00e-05), then 700 steps to 8.000e-03 (step 1.00e-05)
+model=AT2  ell=0.01 mm  nx=400  h=0.0025 mm  h/ell=0.25
+  KHIA: --notch geom --cell tri  khe hinh hoc, 200 nut nhan doi tren y = 0.5, x < 0.5 (ban sao y + 1e-08); tam giac crossed; khong dat d = 1
+  PHAN HOACH: --phanhoach mac-dinh --xao 0  nhan = 4  o so huu/ghost = [160864, 162224, 158400, 158512]/[245, 507, 264, 520]  thieu = 0  crc = c00046ec  cot qua y=0.5 khac nhan = 231/400
+  LUOI: --cell tri  (tam giac P1, crossed)  so phan tu = 640000  so dinh = 321001
+  NHIEU LUOI: --jitter 0 --seed 0   (tat)
+  KHONG GIAN H: --hspace dg0
+  PHEP TACH NANG LUONG: --split amor
+  DIEU KIEN NGAM: --grip clamp  (u_x = 0 tren ca hai canh)
+  NOTCH DOFS (nhan 0, cuc bo) = 0   --notch geom
+  damage threshold H_crit = 1.3500e+02 ; ft^2/(2E) = 2.9167e-05
+  RESUME: chay tiep tu buoc 519 (diem kiem buoc 518)
+  B NGUOI GHI (XUOI <- dung): nut tren n=528 f_gan(T)=0.407; nut duoi n=528 f_gan(B)=0.657; W=f_gan(B)-f_gan(T)=+0.250; nut tren mat n=17 ti le nguoi ghi o tren=0.353; ti le nguoi ghi phia x lon=0.601
+  B NGUOI GHI (NGUOC): nut tren n=528 f_gan(T)=0.108; nut duoi n=528 f_gan(B)=0.587; W=f_gan(B)-f_gan(T)=+0.479; nut tren mat n=17 ti le nguoi ghi o tren=0.765; ti le nguoi ghi phia x lon=0.405
+  step 519  u = 5.190e-03  F = 688.3745  d_tip = 0.119  a = 0.0232  H/Hc =     0.11  stagg = 20  SNES=-5
+  B buoc 519: A_H=+1.517e-07 A_psiS=+1.517e-07 A_psiU=+1.517e-07 a_tip=0.00 ell tip=(nan,nan)
+  step 520  u = 5.200e-03  F = 689.4774  d_tip = 0.120  a = 0.0234  H/Hc =     0.12  stagg = 21  SNES=-5
+  B buoc 520: A_H=+1.537e-07 A_psiS=+1.537e-07 A_psiU=+1.537e-07 a_tip=0.00 ell tip=(nan,nan)
+  step 521  u = 5.210e-03  F = 690.5773  d_tip = 0.121  a = 0.0236  H/Hc =     0.12  stagg = 21  SNES=-5
+  B buoc 521: A_H=+1.559e-07 A_psiS=+1.560e-07 A_psiU=+1.560e-07 a_tip=0.00 ell tip=(nan,nan)
+  step 522  u = 5.220e-03  F = 691.6742  d_tip = 0.122  a = 0.0238  H/Hc =     0.12  stagg = 22  SNES=-5
+  B buoc 522: A_H=+1.582e-07 A_psiS=+1.583e-07 A_psiU=+1.583e-07 a_tip=0.00 ell tip=(nan,nan)
+  step 523  u = 5.230e-03  F = 692.7680  d_tip = 0.123  a = 0.0240  H/Hc =     0.12  stagg = 22  SNES=-5
+  B buoc 523: A_H=+1.607e-07 A_psiS=+1.608e-07 A_psiU=+1.608e-07 a_tip=0.00 ell tip=(nan,nan)
+  step 524  u = 5.240e-03  F = 693.8584  d_tip = 0.124  a = 0.0243  H/Hc =     0.12  stagg = 23  SNES=-5
+  B buoc 524: A_H=+1.632e-07 A_psiS=+1.633e-07 A_psiU=+1.633e-07 a_tip=0.00 ell tip=(nan,nan)
+  step 525  u = 5.250e-03  F = 694.9454  d_tip = 0.125  a = 0.0245  H/Hc =     0.12  stagg = 23  SNES=-5
+  B buoc 525: A_H=+1.658e-07 A_psiS=+1.659e-07 A_psiU=+1.659e-07 a_tip=0.00 ell tip=(nan,nan)
+  step 526  u = 5.260e-03  F = 696.0287  d_tip = 0.126  a = 0.0247  H/Hc =     0.12  stagg = 24  SNES=-5
+  B buoc 526: A_H=+1.685e-07 A_psiS=+1.686e-07 A_psiU=+1.686e-07 a_tip=0.00 ell tip=(nan,nan)
+  step 527  u = 5.270e-03  F = 697.1082  d_tip = 0.127  a = 0.0250  H/Hc =     0.12  stagg = 24  SNES=-5
+  B buoc 527: A_H=+1.713e-07 A_psiS=+1.714e-07 A_psiU=+1.714e-07 a_tip=0.00 ell tip=(nan,nan)
+  step 528  u = 5.280e-03  F = 698.1836  d_tip = 0.128  a = 0.0252  H/Hc =     0.12  stagg = 25  SNES=-5
+  B buoc 528: A_H=+1.743e-07 A_psiS=+1.744e-07 A_psiU=+1.744e-07 a_tip=0.00 ell tip=(nan,nan)
+  step 529  u = 5.290e-03  F = 699.2547  d_tip = 0.129  a = 0.0255  H/Hc =     0.12  stagg = 26  SNES=-5
+  B buoc 529: A_H=+1.776e-07 A_psiS=+1.778e-07 A_psiU=+1.778e-07 a_tip=0.00 ell tip=(nan,nan)
+  step 530  u = 5.300e-03  F = 700.3212  d_tip = 0.130  a = 0.0257  H/Hc =     0.13  stagg = 27  SNES=-5
+  B buoc 530: A_H=+1.810e-07 A_psiS=+1.811e-07 A_psiU=+1.811e-07 a_tip=0.00 ell tip=(nan,nan)
+  step 531  u = 5.310e-03  F = 701.3828  d_tip = 0.131  a = 0.0260  H/Hc =     0.13  stagg = 27  SNES=-5
+  B buoc 531: A_H=+1.846e-07 A_psiS=+1.848e-07 A_psiU=+1.848e-07 a_tip=0.00 ell tip=(nan,nan)
+  step 532  u = 5.320e-03  F = 702.4391  d_tip = 0.132  a = 0.0262  H/Hc =     0.13  stagg = 28  SNES=-5
+  B buoc 532: A_H=+1.887e-07 A_psiS=+1.889e-07 A_psiU=+1.889e-07 a_tip=0.00 ell tip=(nan,nan)
+  step 533  u = 5.330e-03  F = 703.4896  d_tip = 0.133  a = 0.0265  H/Hc =     0.13  stagg = 29  SNES=-5
+  B buoc 533: A_H=+1.928e-07 A_psiS=+1.930e-07 A_psiU=+1.930e-07 a_tip=0.00 ell tip=(nan,nan)
+  step 534  u = 5.340e-03  F = 704.5338  d_tip = 0.134  a = 0.0268  H/Hc =     0.13  stagg = 30  SNES=-5
+  B buoc 534: A_H=+1.972e-07 A_psiS=+1.974e-07 A_psiU=+1.974e-07 a_tip=0.00 ell tip=(nan,nan)
+  step 535  u = 5.350e-03  F = 705.5712  d_tip = 0.135  a = 0.0270  H/Hc =     0.13  stagg = 32  SNES=-5
+  B buoc 535: A_H=+2.015e-07 A_psiS=+2.017e-07 A_psiU=+2.017e-07 a_tip=0.00 ell tip=(nan,nan)
+  step 536  u = 5.360e-03  F = 706.6009  d_tip = 0.136  a = 0.0273  H/Hc =     0.13  stagg = 33  SNES=-5
+  B buoc 536: A_H=+2.064e-07 A_psiS=+2.066e-07 A_psiU=+2.066e-07 a_tip=0.00 ell tip=(nan,nan)
+  step 537  u = 5.370e-03  F = 707.6221  d_tip = 0.138  a = 0.0276  H/Hc =     0.14  stagg = 35  SNES=-5
+  B buoc 537: A_H=+2.118e-07 A_psiS=+2.120e-07 A_psiU=+2.120e-07 a_tip=0.00 ell tip=(nan,nan)
+  step 538  u = 5.380e-03  F = 708.6337  d_tip = 0.139  a = 0.0279  H/Hc =     0.14  stagg = 37  SNES=-5
+  B buoc 538: A_H=+2.177e-07 A_psiS=+2.180e-07 A_psiU=+2.180e-07 a_tip=0.00 ell tip=(nan,nan)
+  step 539  u = 5.390e-03  F = 709.6341  d_tip = 0.140  a = 0.0282  H/Hc =     0.14  stagg = 39  SNES=-5
+  B buoc 539: A_H=+2.243e-07 A_psiS=+2.246e-07 A_psiU=+2.246e-07 a_tip=0.00 ell tip=(nan,nan)
+  step 540  u = 5.400e-03  F = 710.6216  d_tip = 0.142  a = 0.0286  H/Hc =     0.14  stagg = 41  SNES=-5
+  B buoc 540: A_H=+2.316e-07 A_psiS=+2.319e-07 A_psiU=+2.319e-07 a_tip=0.00 ell tip=(nan,nan)
+  step 541  u = 5.410e-03  F = 711.5935  d_tip = 0.144  a = 0.0289  H/Hc =     0.14  stagg = 45  SNES=-5
+  B buoc 541: A_H=+2.397e-07 A_psiS=+2.402e-07 A_psiU=+2.402e-07 a_tip=0.00 ell tip=(nan,nan)
+  step 542  u = 5.420e-03  F = 712.5463  d_tip = 0.145  a = 0.0293  H/Hc =     0.14  stagg = 49  SNES=-5
+  B buoc 542: A_H=+2.490e-07 A_psiS=+2.495e-07 A_psiU=+2.495e-07 a_tip=0.00 ell tip=(nan,nan)
+  step 543  u = 5.430e-03  F = 713.4745  d_tip = 0.147  a = 0.0297  H/Hc =     0.15  stagg = 54  SNES=-5
+  B buoc 543: A_H=+2.596e-07 A_psiS=+2.602e-07 A_psiU=+2.602e-07 a_tip=0.00 ell tip=(nan,nan)
+  step 544  u = 5.440e-03  F = 714.3696  d_tip = 0.149  a = 0.0301  H/Hc =     0.15  stagg = 61  SNES=-5
+  B buoc 544: A_H=+2.720e-07 A_psiS=+2.729e-07 A_psiU=+2.729e-07 a_tip=0.00 ell tip=(nan,nan)
+  step 545  u = 5.450e-03  F = 715.2154  d_tip = 0.151  a = 0.0306  H/Hc =     0.15  stagg = 73  SNES=-5
+  B buoc 545: A_H=+2.875e-07 A_psiS=+2.888e-07 A_psiU=+2.888e-07 a_tip=0.00 ell tip=(nan,nan)
+  step 546  u = 5.460e-03  F = 715.9762  d_tip = 0.154  a = 0.0311  H/Hc =     0.16  stagg = 94  SNES=-5
+  B buoc 546: A_H=+3.083e-07 A_psiS=+3.103e-07 A_psiU=+3.103e-07 a_tip=0.00 ell tip=(nan,nan)
+  step 547  u = 5.470e-03  F = 716.5222  d_tip = 0.158  a = 0.0319  H/Hc =     0.16  stagg = 164  SNES=-5
+  B buoc 547: A_H=+3.444e-07 A_psiS=+3.476e-07 A_psiU=+3.476e-07 a_tip=0.00 ell tip=(nan,nan)
+
+===================================================================================
+=   BAD TERMINATION OF ONE OF YOUR APPLICATION PROCESSES
+=   PID 194 RUNNING AT 19a30f00d71d
+=   EXIT CODE: 15
+=   CLEANING UP REMAINING PROCESSES
+=   YOU CAN IGNORE THE BELOW CLEANUP MESSAGES
+===================================================================================
+YOUR APPLICATION TERMINATED WITH THE EXIT STRING: Terminated (signal 15)
+This typically refers to a problem with your application.
+Please see the FAQ page for debugging suggestions
+=== EXIT=124 2026-12-15T20:32:08Z
