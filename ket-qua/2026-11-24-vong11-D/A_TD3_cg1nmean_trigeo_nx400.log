@@ -1137,3 +1137,51 @@ model=AT2  ell=0.01 mm  nx=400  h=0.0025 mm  h/ell=0.25
 [0]PETSC ERROR: to get more information on the crash.
 Abort(59) on node 0 (rank 0 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 59) - process 0
 === EXIT=124 2026-12-15T15:08:55Z
+=== CHANG 3 2026-12-15T15:12:02Z --resume (GitHub Actions)
+=== MAY: 4 nhan;  AMD EPYC 9V45 96-Core Processor
+  w_c = 2Gc/ft = 1.54286 mm ; elastic limit = 1.667e-05 mm (92571x smaller)
+  ramp: 100 fine steps to 1.000e-03 (step 1.00e-05), then 700 steps to 8.000e-03 (step 1.00e-05)
+model=AT2  ell=0.01 mm  nx=400  h=0.0025 mm  h/ell=0.25
+  KHIA: --notch geom --cell tri  khe hinh hoc, 200 nut nhan doi tren y = 0.5, x < 0.5 (ban sao y + 1e-08); tam giac crossed; khong dat d = 1
+  PHAN HOACH: --phanhoach mac-dinh --xao 0  nhan = 4  o so huu/ghost = [160864, 162224, 158400, 158512]/[245, 507, 264, 520]  thieu = 0  crc = c00046ec  cot qua y=0.5 khac nhan = 231/400
+  LUOI: --cell tri  (tam giac P1, crossed)  so phan tu = 640000  so dinh = 321001
+  NHIEU LUOI: --jitter 0 --seed 0   (tat)
+  KHONG GIAN H: --hspace cg1nmean   (psi+ tai nut cua TUNG phan tu ke, trung binh qua phan tu, H = max tung nut)
+  PHEP TACH NANG LUONG: --split amor
+  DIEU KIEN NGAM: --grip clamp  (u_x = 0 tren ca hai canh)
+  NOTCH DOFS (nhan 0, cuc bo) = 0   --notch geom
+  damage threshold H_crit = 1.3500e+02 ; ft^2/(2E) = 2.9167e-05
+  RESUME: chay tiep tu buoc 545 (diem kiem buoc 544)
+  B NGUOI GHI (XUOI <- dung): nut tren n=528 f_gan(T)=0.407; nut duoi n=528 f_gan(B)=0.657; W=f_gan(B)-f_gan(T)=+0.250; nut tren mat n=17 ti le nguoi ghi o tren=0.353; ti le nguoi ghi phia x lon=0.601
+  B NGUOI GHI (NGUOC): nut tren n=528 f_gan(T)=0.108; nut duoi n=528 f_gan(B)=0.587; W=f_gan(B)-f_gan(T)=+0.479; nut tren mat n=17 ti le nguoi ghi o tren=0.765; ti le nguoi ghi phia x lon=0.405
+  step 545  u = 5.450e-03  F = 715.8521  d_tip = 0.148  a = 0.0299  H/Hc =     0.15  stagg = 49  SNES=-5
+  B buoc 545: A_H=+2.075e-07 A_psiS=+2.080e-07 A_psiU=+2.239e-07 a_tip=0.00 ell tip=(nan,nan)
+  step 546  u = 5.460e-03  F = 716.7670  d_tip = 0.150  a = 0.0303  H/Hc =     0.15  stagg = 54  SNES=-5
+  B buoc 546: A_H=+2.154e-07 A_psiS=+2.160e-07 A_psiU=+2.330e-07 a_tip=0.00 ell tip=(nan,nan)
+  step 547  u = 5.470e-03  F = 717.6456  d_tip = 0.152  a = 0.0308  H/Hc =     0.16  stagg = 62  SNES=-5
+  B buoc 547: A_H=+2.244e-07 A_psiS=+2.253e-07 A_psiU=+2.436e-07 a_tip=0.00 ell tip=(nan,nan)
+  step 548  u = 5.480e-03  F = 718.4693  d_tip = 0.155  a = 0.0313  H/Hc =     0.16  stagg = 75  SNES=-5
+  B buoc 548: A_H=+2.356e-07 A_psiS=+2.367e-07 A_psiU=+2.569e-07 a_tip=0.00 ell tip=(nan,nan)
+  step 549  u = 5.490e-03  F = 719.1959  d_tip = 0.158  a = 0.0319  H/Hc =     0.16  stagg = 98  SNES=-5
+  B buoc 549: A_H=+2.512e-07 A_psiS=+2.527e-07 A_psiU=+2.755e-07 a_tip=0.00 ell tip=(nan,nan)
+  step 550  u = 5.500e-03  F = 719.6465  d_tip = 0.162  a = 0.0327  H/Hc =     0.17  stagg = 192  SNES=-5
+  B buoc 550: A_H=+2.791e-07 A_psiS=+2.816e-07 A_psiU=+3.095e-07 a_tip=0.00 ell tip=(nan,nan)
+  step 551  u = 5.510e-03  F = 538.4996  d_tip = 1.000  a = 0.2166  H/Hc =  2615.23  stagg = 200  SNES=-5
+  B buoc 551: A_H=+6.087e-01 A_psiS=+6.648e-01 A_psiU=+9.999e-01 a_tip=12.25 ell tip=(0.6225,0.5000)
+  step 552  u = 5.520e-03  F = 313.2765  d_tip = 1.000  a = 0.4534  H/Hc =  4434.02  stagg = 200  SNES=-5
+  B buoc 552: A_H=+6.320e-01 A_psiS=+6.650e-01 A_psiU=+1.000e+00 a_tip=29.50 ell tip=(0.7950,0.5000)
+  step 553  u = 5.530e-03  F =   0.0417  d_tip = 1.000  a = 0.7353  H/Hc =  5108.52  stagg = 200
+  B buoc 553: A_H=+6.359e-01 A_psiS=+6.650e-01 A_psiU=+1.000e+00 a_tip=50.21 ell tip=(1.0000,0.4950)
+  load has fallen below 25 % of peak -- stopping
+
+============================================================
+  model AT2   ell = 0.01 mm
+  PEAK LOAD = 719.6465 N/mm   at step 550 of 553
+  nominal peak stress = 719.6465 MPa   (f_t = 3.5 MPa)
+  expected for a half-ligament notch: 1.750 MPa
+  final load = 0.0 % of peak ; final d ahead of the tip = 1.000 ; crack extension = 0.7353 mm (73.5 ell)
+  fracture peak confirmed: load fell past 60 % and a crack ran
+  *** 408 of 553 steps had a failed damage solve
+  wrote loaddisp_TD3_cg1nmean_trigeo_nx400.txt
+============================================================
+=== EXIT=0 2026-12-15T18:35:43Z
