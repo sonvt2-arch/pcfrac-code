@@ -25,3 +25,8 @@ Không sửa mã (mọi --hspace đã có trên main) → không cần hồi quy
 - 11/12: run 48601694734 (chay-noi-11D.yml) chặng 1 xong (bước 657–955); chặng 2 hỏng ngay khi khởi động vì thẻ
   `dolfinx:stable` chuyển sang v0.12 (mpirun prte alloc-error / thiếu create_cell_partitioner) → hủy run;
   chạy tiếp từ artifact ck11d-L12C_* bằng `chay-noi-12A.yml` (ghim dolfinx v0.11.0, tu_run=48601694734), run 48835136218.
+- 13/12: run 48835136218 cạn 8 chặng. L12C_S_cg1nmean_geo_nx200_n1 XONG (bước 1193): F_max 381,95 (−5,71 % so DG0 405,09);
+  θ 6ℓ −44,80 (|Δθ| 6,44°, Hausdorff 9,9ℓ) → do_S_cg1nmean_nx200.txt.
+  nx400 chưa xong (bước 870–1182). F tạm (đọc từ log): DG0 384,00 (sụt 7,9 %), cg1 421,87 (sụt 4,7 %), cg1nmax 319,97 (sụt 32 %, qua đỉnh),
+  cg1nmean 370,95 (sụt 19 %, qua đỉnh), quad 382,35 (sụt 7,8 %). 15/12: nối chuỗi 5 ca nx400 (.github/chay-noi-vong12-C2.json,
+  chay-noi-12A tu_run=48835136218), run 49456870896.
