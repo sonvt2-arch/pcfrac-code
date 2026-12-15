@@ -954,3 +954,40 @@ model=AT2  ell=0.01 mm  nx=400  h=0.0025 mm  h/ell=0.25
 [0]PETSC ERROR: configure using --with-debugging=yes, recompile, link, and run 
 [0]PETSC ERROR: to get more information on the crash.
 === EXIT=124 2026-12-15T15:08:47Z
+=== CHANG 3 2026-12-15T15:11:53Z --resume (GitHub Actions)
+=== MAY: 4 nhan;  AMD EPYC 7763 64-Core Processor
+  w_c = 2Gc/ft = 1.54286 mm ; elastic limit = 1.667e-05 mm (92571x smaller)
+  ramp: 100 fine steps to 1.000e-03 (step 1.00e-05), then 700 steps to 8.000e-03 (step 1.00e-05)
+model=AT2  ell=0.01 mm  nx=400  h=0.0025 mm  h/ell=0.25
+  KHIA: --notch geom --cell tri  khe hinh hoc, 200 nut nhan doi tren y = 0.5, x < 0.5 (ban sao y + 1e-08); tam giac crossed; khong dat d = 1
+  PHAN HOACH: --phanhoach mac-dinh --xao 0  nhan = 4  o so huu/ghost = [160864, 162224, 158400, 158512]/[245, 507, 264, 520]  thieu = 0  crc = c00046ec  cot qua y=0.5 khac nhan = 231/400
+  LUOI: --cell tri  (tam giac P1, crossed)  so phan tu = 640000  so dinh = 321001
+  NHIEU LUOI: --jitter 0 --seed 0   (tat)
+  KHONG GIAN H: --hspace cg1nmax   (psi+ tai nut cua TUNG phan tu ke, max qua phan tu, H = max tung nut)
+  PHEP TACH NANG LUONG: --split amor
+  DIEU KIEN NGAM: --grip clamp  (u_x = 0 tren ca hai canh)
+  NOTCH DOFS (nhan 0, cuc bo) = 0   --notch geom
+  damage threshold H_crit = 1.3500e+02 ; ft^2/(2E) = 2.9167e-05
+  RESUME: thu tu bac tu do khac, anh xa lai theo toa do
+  RESUME: chay tiep tu buoc 454 (diem kiem buoc 453)
+  B NGUOI GHI (XUOI <- dung): nut tren n=528 f_gan(T)=0.407; nut duoi n=528 f_gan(B)=0.657; W=f_gan(B)-f_gan(T)=+0.250; nut tren mat n=17 ti le nguoi ghi o tren=0.353; ti le nguoi ghi phia x lon=0.601
+  B NGUOI GHI (NGUOC): nut tren n=528 f_gan(T)=0.108; nut duoi n=528 f_gan(B)=0.587; W=f_gan(B)-f_gan(T)=+0.479; nut tren mat n=17 ti le nguoi ghi o tren=0.765; ti le nguoi ghi phia x lon=0.405
+  step 454  u = 4.540e-03  F = 358.3185  d_tip = 1.000  a = 0.3226  H/Hc =  2525.18  stagg = 200  SNES=-5
+  B buoc 454: A_H=+5.565e-01 A_psiS=+6.043e-01 A_psiU=+9.870e-01 a_tip=21.00 ell tip=(0.7100,0.5000)
+  step 455  u = 4.550e-03  F = 170.9445  d_tip = 1.000  a = 0.5623  H/Hc =  3263.29  stagg = 200  SNES=-5
+  B buoc 455: A_H=+5.640e-01 A_psiS=+5.986e-01 A_psiU=+9.830e-01 a_tip=38.50 ell tip=(0.8850,0.5000)
+  step 456  u = 4.560e-03  F =   0.0372  d_tip = 1.000  a = 0.7191  H/Hc =  5193.35  stagg = 79  SNES=-5
+  B buoc 456: A_H=+5.651e-01 A_psiS=+5.970e-01 A_psiU=+9.813e-01 a_tip=50.21 ell tip=(1.0000,0.4950)
+  load has fallen below 25 % of peak -- stopping
+
+============================================================
+  model AT2   ell = 0.01 mm
+  PEAK LOAD = 604.3279 N/mm   at step 452 of 456
+  nominal peak stress = 604.3279 MPa   (f_t = 3.5 MPa)
+  expected for a half-ligament notch: 1.750 MPa
+  final load = 0.0 % of peak ; final d ahead of the tip = 1.000 ; crack extension = 0.7191 mm (71.9 ell)
+  fracture peak confirmed: load fell past 60 % and a crack ran
+  *** 338 of 456 steps had a failed damage solve
+  wrote loaddisp_TD3_cg1nmax_trigeo_nx400.txt
+============================================================
+=== EXIT=0 2026-12-15T17:26:47Z
