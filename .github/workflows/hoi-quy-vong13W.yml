@@ -2,7 +2,7 @@ name: Hoi quy gop vong 13-W
 
 # Vong 13-W (11/12/2026): chay lai MOI phep hoi quy cua .github/workflows/hoi-quy-*.yml (gop vao 1 run, 3 job)
 # tren HEAD main, so tung byte voi dau ra tham chieu da luu. Danh sach ca: ket-qua/2026-12-11-vong13-W/ca.txt
-# Tieu chi: ket-qua/2026-12-11-vong13-W/GHI-TRUOC.md. Khong ghi de thu muc ket qua cu.
+# Tieu chi: ket-qua/2026-12-11-vong13-W/GHI-TRUOC.md. Vong 13-W2 (15/12): input thu_muc=ket-qua/2026-12-15-vong13-W2. Khong ghi de thu muc ket qua cu.
 
 on:
   workflow_dispatch:
@@ -10,6 +10,9 @@ on:
       lan:
         description: "luot (1|2)"
         default: "1"
+      thu_muc:
+        description: "thu muc vong (chua ca.txt); 13-W2: ket-qua/2026-12-15-vong13-W2"
+        default: "ket-qua/2026-12-11-vong13-W"
 
 permissions:
   contents: write
@@ -36,17 +39,17 @@ jobs:
         run: |
           set +e
           git config --global --add safe.directory "$GITHUB_WORKSPACE"
-          N="${{ matrix.nhom }}"; D=ket-qua/2026-12-11-vong13-W/lan-${{ inputs.lan }}/nhom-${N// /}; mkdir -p $D
+          N="${{ matrix.nhom }}"; D=${{ inputs.thu_muc }}/lan-${{ inputs.lan }}/nhom-${N// /}; mkdir -p $D
           echo "=== HEAD $(git rev-parse HEAD); MAY: $(nproc) nhan; $(grep -m1 'model name' /proc/cpuinfo | cut -d: -f2); run ${{ github.run_id }}" | tee $D/may.txt
           if [ "$N" = "a b c" ]; then
             ( for f in code/*.py; do python3 -m py_compile $f && echo "py_compile OK $f" || echo "py_compile LOI $f"; done ) > $D/py_compile.txt 2>&1
           fi
-          bash code/hoi_quy_vong13W.sh ket-qua/2026-12-11-vong13-W/ca.txt "$N" $D
+          bash code/hoi_quy_vong13W.sh ${{ inputs.thu_muc }}/ca.txt "$N" $D
       - name: Commit
         if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add ket-qua/2026-12-11-vong13-W || exit 0
-          git commit -qm "Actions: hoi quy gop vong 13-W lan ${{ inputs.lan }} nhom ${{ matrix.nhom }} (run ${{ github.run_id }})" || exit 0
+          git add ${{ inputs.thu_muc }} || exit 0
+          git commit -qm "Actions: hoi quy gop ${{ inputs.thu_muc }} lan ${{ inputs.lan }} nhom ${{ matrix.nhom }} (run ${{ github.run_id }})" || exit 0
           for i in 1 2 3 4 5 6; do (git pull -q --rebase -X theirs || git rebase --abort) && git push -q && break; sleep $((5*i)); done
