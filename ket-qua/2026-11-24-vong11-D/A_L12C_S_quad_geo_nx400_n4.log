@@ -2461,3 +2461,60 @@ model=AT2  ell=0.01 mm  nx=400  h=0.0025 mm  h/ell=0.25
 [0]PETSC ERROR: to get more information on the crash.
 Abort(59) on node 0 (rank 0 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 59) - process 0
 === EXIT=124 2026-12-16T02:18:21Z
+=== CHANG 5 2026-12-16T02:21:49Z --resume (GitHub Actions)
+=== MAY: 4 nhan;  Intel(R) Xeon(R) 6973P-C
+  w_c = 2Gc/ft = 1.54286 mm ; elastic limit = 1.667e-05 mm (92571x smaller)
+  ramp: 100 fine steps to 1.000e-03 (step 1.00e-05), then 1900 steps to 2.000e-02 (step 1.00e-05)
+model=AT2  ell=0.01 mm  nx=400  h=0.0025 mm  h/ell=0.25
+  KHIA: --notch geom  khe hinh hoc, 200 nut nhan doi tren y = 0.5, x < 0.5 (ban sao y + 1e-08); khong dat d = 1
+  PHAN HOACH: --phanhoach mac-dinh --xao 0  nhan = 4  o so huu/ghost = [40423, 40005, 39490, 40082]/[408, 208, 393, 208]  thieu = 0  crc = acdbb88e  cot qua y=0.5 khac nhan = 210/400
+  LUOI: --cell quad  (tu giac Q1)  so phan tu = 160000  so dinh = 161001
+  NHIEU LUOI: --jitter 0 --seed 0   (tat)
+  KHONG GIAN H: --hspace quad   (H tai diem cau phuong, bac 2)
+  PHEP TACH NANG LUONG: --split amor
+  TAI: --load shear (SENS)
+  NOTCH DOFS (nhan 0, cuc bo) = 0   --notch geom
+  damage threshold H_crit = 1.3500e+02 ; ft^2/(2E) = 2.9167e-05
+  RESUME: chay tiep tu buoc 1069 (diem kiem buoc 1068)
+  B NGUOI GHI (XUOI <- dung): nut tren n=272 f_gan(T)=0.471; nut duoi n=272 f_gan(B)=0.401; W=f_gan(B)-f_gan(T)=-0.070; nut tren mat n=17 ti le nguoi ghi o tren=0.294; ti le nguoi ghi phia x lon=0.713
+  B NGUOI GHI (NGUOC): nut tren n=272 f_gan(T)=0.507; nut duoi n=272 f_gan(B)=0.614; W=f_gan(B)-f_gan(T)=+0.107; nut tren mat n=17 ti le nguoi ghi o tren=0.765; ti le nguoi ghi phia x lon=0.291
+  step 1069  u = 1.069e-02  F = 312.6870  d_tip = 1.000  a = 0.2803  H/Hc =  4280.08  stagg = 200
+  B buoc 1069: A_H=-9.987e-01 A_psiS=-9.992e-01 A_psiU=-9.992e-01 a_tip=19.94 ell tip=(0.5950,0.3400)
+  step 1070  u = 1.070e-02  F = 312.6601  d_tip = 1.000  a = 0.2810  H/Hc =  4301.84  stagg = 200
+  B buoc 1070: A_H=-9.987e-01 A_psiS=-9.992e-01 A_psiU=-9.992e-01 a_tip=19.94 ell tip=(0.5950,0.3400)
+  step 1071  u = 1.071e-02  F = 311.8386  d_tip = 1.000  a = 0.2833  H/Hc =  4358.20  stagg = 200
+  B buoc 1071: A_H=-9.987e-01 A_psiS=-9.993e-01 A_psiU=-9.993e-01 a_tip=19.94 ell tip=(0.5950,0.3400)
+  step 1072  u = 1.072e-02  F = 309.3894  d_tip = 1.000  a = 0.2890  H/Hc =  4485.11  stagg = 200
+  B buoc 1072: A_H=-9.987e-01 A_psiS=-9.993e-01 A_psiU=-9.993e-01 a_tip=20.54 ell tip=(0.5975,0.3350)
+  step 1073  u = 1.073e-02  F = 308.8248  d_tip = 1.000  a = 0.2908  H/Hc =  4530.50  stagg = 200
+  B buoc 1073: A_H=-9.987e-01 A_psiS=-9.993e-01 A_psiU=-9.993e-01 a_tip=20.89 ell tip=(0.6000,0.3325)
+  step 1074  u = 1.074e-02  F = 308.7973  d_tip = 1.000  a = 0.2915  H/Hc =  4552.65  stagg = 200
+  B buoc 1074: A_H=-9.987e-01 A_psiS=-9.993e-01 A_psiU=-9.993e-01 a_tip=20.89 ell tip=(0.6000,0.3325)
+  step 1075  u = 1.075e-02  F = 308.6110  d_tip = 1.000  a = 0.2925  H/Hc =  4581.72  stagg = 200
+  B buoc 1075: A_H=-9.987e-01 A_psiS=-9.993e-01 A_psiU=-9.993e-01 a_tip=20.89 ell tip=(0.6000,0.3325)
+  step 1076  u = 1.076e-02  F = 306.6711  d_tip = 1.000  a = 0.2972  H/Hc =  4686.92  stagg = 200
+  B buoc 1076: A_H=-9.988e-01 A_psiS=-9.993e-01 A_psiU=-9.993e-01 a_tip=21.25 ell tip=(0.6025,0.3300)
+  step 1077  u = 1.077e-02  F = 306.6216  d_tip = 1.000  a = 0.2979  H/Hc =  4710.15  stagg = 168
+  B buoc 1077: A_H=-9.988e-01 A_psiS=-9.993e-01 A_psiU=-9.993e-01 a_tip=21.50 ell tip=(0.6025,0.3275)
+  step 1078  u = 1.078e-02  F = 306.7406  d_tip = 1.000  a = 0.2982  H/Hc =  4726.08  stagg = 153
+  B buoc 1078: A_H=-9.988e-01 A_psiS=-9.993e-01 A_psiU=-9.993e-01 a_tip=21.50 ell tip=(0.6025,0.3275)
+  step 1079  u = 1.079e-02  F = 306.8494  d_tip = 1.000  a = 0.2986  H/Hc =  4742.47  stagg = 166
+  B buoc 1079: A_H=-9.988e-01 A_psiS=-9.993e-01 A_psiU=-9.993e-01 a_tip=21.50 ell tip=(0.6025,0.3275)
+  step 1080  u = 1.080e-02  F = 306.9362  d_tip = 1.000  a = 0.2990  H/Hc =  4759.82  stagg = 198
+  B buoc 1080: A_H=-9.988e-01 A_psiS=-9.993e-01 A_psiU=-9.993e-01 a_tip=21.50 ell tip=(0.6025,0.3275)
+  step 1081  u = 1.081e-02  F = 306.9683  d_tip = 1.000  a = 0.2995  H/Hc =  4779.57  stagg = 200
+  B buoc 1081: A_H=-9.988e-01 A_psiS=-9.993e-01 A_psiU=-9.993e-01 a_tip=21.50 ell tip=(0.6025,0.3275)
+  step 1082  u = 1.082e-02  F = 306.7955  d_tip = 1.000  a = 0.3005  H/Hc =  4808.28  stagg = 200
+  B buoc 1082: A_H=-9.988e-01 A_psiS=-9.993e-01 A_psiU=-9.993e-01 a_tip=21.50 ell tip=(0.6025,0.3275)
+  step 1083  u = 1.083e-02  F = 304.5162  d_tip = 1.000  a = 0.3059  H/Hc =  4928.92  stagg = 200
+  B buoc 1083: A_H=-9.988e-01 A_psiS=-9.993e-01 A_psiU=-9.993e-01 a_tip=22.10 ell tip=(0.6050,0.3225)
+  step 1084  u = 1.084e-02  F = 303.2133  d_tip = 1.000  a = 0.3093  H/Hc =  5006.89  stagg = 200
+  B buoc 1084: A_H=-9.988e-01 A_psiS=-9.993e-01 A_psiU=-9.993e-01 a_tip=22.20 ell tip=(0.6075,0.3225)
+  step 1085  u = 1.085e-02  F = 303.2179  d_tip = 1.000  a = 0.3099  H/Hc =  5028.16  stagg = 200
+  B buoc 1085: A_H=-9.988e-01 A_psiS=-9.993e-01 A_psiU=-9.993e-01 a_tip=22.45 ell tip=(0.6075,0.3200)
+[0]PETSC ERROR: ------------------------------------------------------------------------
+[0]PETSC ERROR: Caught signal number 15 Terminate: Some process (or the batch system) has told this process to end
+[0]PETSC ERROR: Try option -start_in_debugger or -on_error_attach_debugger
+[0]PETSC ERROR: or see https://petsc.org/release/faq/#valgrind and https://petsc.org/release/faq/
+[0]PETSC ERROR: configure using --with-debugging=yes, recompile, link, and run 
+[0]PETSC ERROR: === EXIT=124 2026-12-16T07:41:49Z
