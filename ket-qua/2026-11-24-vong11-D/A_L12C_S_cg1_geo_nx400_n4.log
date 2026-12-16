@@ -2923,3 +2923,56 @@ model=AT2  ell=0.01 mm  nx=400  h=0.0025 mm  h/ell=0.25
 [0]PETSC ERROR: Caught signal number 15 Terminate: Some process (or the batch system) has told this process to end
 [0]PETSC ERROR: Try option -start_in_debugger or -on_error_attach_debugger
 [0]PETSC ERROR: === EXIT=124 2026-12-16T13:04:38Z
+=== CHANG 7 2026-12-16T13:08:13Z --resume (GitHub Actions)
+=== MAY: 4 nhan;  AMD EPYC 7763 64-Core Processor
+  w_c = 2Gc/ft = 1.54286 mm ; elastic limit = 1.667e-05 mm (92571x smaller)
+  ramp: 100 fine steps to 1.000e-03 (step 1.00e-05), then 1900 steps to 2.000e-02 (step 1.00e-05)
+model=AT2  ell=0.01 mm  nx=400  h=0.0025 mm  h/ell=0.25
+  KHIA: --notch geom  khe hinh hoc, 200 nut nhan doi tren y = 0.5, x < 0.5 (ban sao y + 1e-08); khong dat d = 1
+  PHAN HOACH: --phanhoach mac-dinh --xao 0  nhan = 4  o so huu/ghost = [40423, 40005, 39490, 40082]/[408, 208, 393, 208]  thieu = 0  crc = acdbb88e  cot qua y=0.5 khac nhan = 210/400
+  LUOI: --cell quad  (tu giac Q1)  so phan tu = 160000  so dinh = 161001
+  NHIEU LUOI: --jitter 0 --seed 0   (tat)
+  KHONG GIAN H: --hspace cg1   *** BAN TRUOC KHI SUA -- CHI DE DO TAT
+  PHEP TACH NANG LUONG: --split amor
+  TAI: --load shear (SENS)
+  NOTCH DOFS (nhan 0, cuc bo) = 0   --notch geom
+  damage threshold H_crit = 1.3500e+02 ; ft^2/(2E) = 2.9167e-05
+  RESUME: chay tiep tu buoc 1271 (diem kiem buoc 1270)
+  B NGUOI GHI (XUOI <- dung): nut tren n=272 f_gan(T)=0.471; nut duoi n=272 f_gan(B)=0.401; W=f_gan(B)-f_gan(T)=-0.070; nut tren mat n=17 ti le nguoi ghi o tren=0.294; ti le nguoi ghi phia x lon=0.713
+  B NGUOI GHI (NGUOC): nut tren n=272 f_gan(T)=0.507; nut duoi n=272 f_gan(B)=0.614; W=f_gan(B)-f_gan(T)=+0.107; nut tren mat n=17 ti le nguoi ghi o tren=0.765; ti le nguoi ghi phia x lon=0.291
+  step 1271  u = 1.271e-02  F = 364.3680  d_tip = 1.000  a = 0.3250  H/Hc =  2158.27  stagg = 200
+  B buoc 1271: A_H=+4.136e-01 A_psiS=+4.133e-01 A_psiU=-6.064e-02 a_tip=16.37 ell tip=(0.6275,0.5825)
+  step 1272  u = 1.272e-02  F = 362.6180  d_tip = 1.000  a = 0.3289  H/Hc =  2191.36  stagg = 200
+  B buoc 1272: A_H=+4.141e-01 A_psiS=+4.139e-01 A_psiU=-6.040e-02 a_tip=16.62 ell tip=(0.6300,0.5825)
+  step 1273  u = 1.273e-02  F = 356.4519  d_tip = 1.000  a = 0.3410  H/Hc =  2289.03  stagg = 200
+  B buoc 1273: A_H=+4.154e-01 A_psiS=+4.154e-01 A_psiU=-5.963e-02 a_tip=17.44 ell tip=(0.6350,0.5900)
+  step 1274  u = 1.274e-02  F = 355.4430  d_tip = 1.000  a = 0.3434  H/Hc =  2311.37  stagg = 200
+  B buoc 1274: A_H=+4.156e-01 A_psiS=+4.156e-01 A_psiU=-5.969e-02 a_tip=17.69 ell tip=(0.6375,0.5900)
+  step 1275  u = 1.275e-02  F = 355.2431  d_tip = 1.000  a = 0.3444  H/Hc =  2321.87  stagg = 200
+  B buoc 1275: A_H=+4.157e-01 A_psiS=+4.157e-01 A_psiU=-5.984e-02 a_tip=17.69 ell tip=(0.6375,0.5900)
+  step 1276  u = 1.276e-02  F = 354.9579  d_tip = 1.000  a = 0.3455  H/Hc =  2333.62  stagg = 200
+  B buoc 1276: A_H=+4.157e-01 A_psiS=+4.157e-01 A_psiU=-5.998e-02 a_tip=17.69 ell tip=(0.6375,0.5900)
+  step 1277  u = 1.277e-02  F = 354.5024  d_tip = 1.000  a = 0.3469  H/Hc =  2347.90  stagg = 200
+  B buoc 1277: A_H=+4.157e-01 A_psiS=+4.158e-01 A_psiU=-6.012e-02 a_tip=17.79 ell tip=(0.6375,0.5925)
+  step 1278  u = 1.278e-02  F = 354.1121  d_tip = 1.000  a = 0.3483  H/Hc =  2361.24  stagg = 200
+  B buoc 1278: A_H=+4.158e-01 A_psiS=+4.158e-01 A_psiU=-6.027e-02 a_tip=18.04 ell tip=(0.6400,0.5925)
+  step 1279  u = 1.279e-02  F = 353.8614  d_tip = 1.000  a = 0.3493  H/Hc =  2372.53  stagg = 200
+  B buoc 1279: A_H=+4.158e-01 A_psiS=+4.159e-01 A_psiU=-6.044e-02 a_tip=18.04 ell tip=(0.6400,0.5925)
+  step 1280  u = 1.280e-02  F = 353.6548  d_tip = 1.000  a = 0.3503  H/Hc =  2383.18  stagg = 200
+  B buoc 1280: A_H=+4.158e-01 A_psiS=+4.159e-01 A_psiU=-6.062e-02 a_tip=18.04 ell tip=(0.6400,0.5925)
+  step 1281  u = 1.281e-02  F = 353.3899  d_tip = 1.000  a = 0.3513  H/Hc =  2394.68  stagg = 200
+  B buoc 1281: A_H=+4.158e-01 A_psiS=+4.159e-01 A_psiU=-6.081e-02 a_tip=18.04 ell tip=(0.6400,0.5925)
+  step 1282  u = 1.282e-02  F = 352.9414  d_tip = 1.000  a = 0.3527  H/Hc =  2408.90  stagg = 200
+  B buoc 1282: A_H=+4.158e-01 A_psiS=+4.159e-01 A_psiU=-6.100e-02 a_tip=18.04 ell tip=(0.6400,0.5925)
+
+===================================================================================
+=   BAD TERMINATION OF ONE OF YOUR APPLICATION PROCESSES
+=   PID 191 RUNNING AT 8f2bbc2b4d96
+=   EXIT CODE: 15
+=   CLEANING UP REMAINING PROCESSES
+=   YOU CAN IGNORE THE BELOW CLEANUP MESSAGES
+===================================================================================
+YOUR APPLICATION TERMINATED WITH THE EXIT STRING: Terminated (signal 15)
+This typically refers to a problem with your application.
+Please see the FAQ page for debugging suggestions
+=== EXIT=124 2026-12-16T18:28:13Z
