@@ -1,22 +1,21 @@
 """Vong 14-B (22/12/2026): can bang nang luong roi rac va so hang D (co --do-D).
 
-Chi DOC trang thai cua benchmark_A.py, khong sua u, d, H.  Moi buoc tai n -> n+1:
+Chi DOC trang thai cua benchmark_A.py, khong sua u, d, H.  Cong don TRONG TUNG VONG so le j -> j+1
+(doc/LY-THUYET-4-CAN-BANG-NANG-LUONG.md, muc 2; Pervious-Concrete):
 
-  E_el = int g(d) psi0(u),  psi0 = sigma0:eps/2  (nang luong toan phan, dang lai)
-  E_s  = Gc Gamma(d)
-  dW   = cong ngoai hinh thang tu phan luc: [a_n(u_n, vb) + a_{n+1}(u_{n+1}, vb)]/2,
-         vb = (u_{n+1} - u_n) tren bac tu do Dirichlet, 0 noi khac
-  D_luu  = int 2(1-d) (H - psi0+) dd      (d, H, u cuoi buoc; dd = d_{n+1} - d_n)
-  D_tach = -int 2(1-d) psi0- dd,          psi0- = psi0 - psi0+
-  r      = dE_el + dE_s - dW - (D_luu + D_tach)       (phan du cua P = dE/dt - D)
+  D     = sum_j int (g(d^j) - g(d^{j+1})) (H^{j+1} - psi0(u^{j+1}))
+  D_luu = sum_j int (g(d^j) - g(d^{j+1})) (H^{j+1} - psi0+(u^{j+1}))
+  D_tach= -sum_j int (g(d^j) - g(d^{j+1})) psi0-(u^{j+1}),   D = D_luu + D_tach
+  A_u   = sum_j int g(d^j) psi0(u^{j+1} - u^j)                >= 0
+  A_d   = sum_j [J_H(d^j) - J_H(d^{j+1})],  H = H^{j+1},  J_H = int g(d) H + E_s(d)
+  W1    = F^1.du = sum_j a_j(u^{j+1}, vb),  vb = (u^{j+1} - u^j) tren bac tu do Dirichlet
+          (chi khac 0 o vong dau)
+  rho   = sum_j a_j(u^{j+1}, du - vb)                          (sai so CG)
+  dE    = Delta(E_el + E_s) cua buoc,  E_el = int g(d) psi0(u),  E_s = Gc Gamma(d)
+  r     = dE - (W1 - A_u - A_d + D)    (= rho + lam tron),     rc = r - rho
 
-Dang thuc roi rac CHINH XAC (dung de kiem so sach, rc = 0 toi sai so lam tron):
-  dE_el + dE_s - (dW + rho) = D_H - D_psi* - R + kappa,
-  D_H    = int 2(1-d) H dd (cung cau phuong voi so hang g(d)H cua dang hu hong)
-  D_psi* = int 2(1-d) psi* dd,  psi* = sigma0(u_n):eps(u_{n+1})/2
-  R      = int psi* dd^2 + Q_s(dd) >= 0 khi psi* >= 0   (sai so buoc tai, Euler lui)
-  kappa  = <F_d(d_{n+1}, H_{n+1}), dd>                  (lech dung cua bai hu hong)
-  rho    = [a_n(u_n, du - vb) + a_{n+1}(u_{n+1}, du - vb)]/2   (lech can bang)
+Cot phu (cach cu, chi dau va cuoi buoc): Dbuoc = int (g(d_n) - g(d_{n+1}))(H_{n+1} - psi0(u_{n+1})),
+Wt = cong hinh thang [a(u_n) + a(u_{n+1})].vb / 2.
 """
 import numpy as np
 import ufl
@@ -24,43 +23,45 @@ from mpi4py import MPI
 from dolfinx import fem, la
 from dolfinx.fem import Function
 
-_DEG = 8                       # cau phuong du bac cho psi0 (da thuc) va psi0+ (co abs)
-_KHOA = ("W", "Dluu", "Dtach", "R", "rho", "kappa", "r")
+_DEG = 6          # Gauss 4x4: du cho psi0 (can 3x3); psi0+ (co abs) cung quy tac
+_KHOA = ("W1", "rho", "Au", "Ad", "D", "Dluu", "Dtach", "dE", "r", "Dbuoc", "Wt")
 
 
 class DoD:
-    def __init__(self, comm, domain, V_u, V_d, u, d, H, F_d, bc_u, g, sigma0, eps,
+    def __init__(self, comm, domain, V_u, V_d, u, d, H, bc_u, g, sigma0, eps,
                  psi_pos, Gc, ell, c_w, model, qdeg_H):
         if model not in ("AT2", "AT1"):
             raise SystemExit("--do-D chi ho tro AT2 / AT1")
         self.comm, self.u, self.d, self.bc_u = comm, u, d, bc_u
-        self.up, self.dp, self.dd = Function(V_u), Function(V_d), Function(V_d)
+        self.uj, self.dj = Function(V_u), Function(V_d)       # trang thai dau vong
+        self.un, self.dn = Function(V_u), Function(V_d)       # trang thai dau buoc
         self.du, self.vb, self.vi = Function(V_u), Function(V_u), Function(V_u)
-        up, dp, dd = self.up, self.dp, self.dd
-        dx8 = ufl.dx(metadata={"quadrature_degree": _DEG})
+        dx6 = ufl.dx(metadata={"quadrature_degree": _DEG})
         dxH = ufl.dx if qdeg_H is None else ufl.dx(metadata={"quadrature_degree": qdeg_H})
 
         def psi0(v):
             return 0.5 * ufl.inner(sigma0(v), eps(v))
 
-        ps = 0.5 * ufl.inner(sigma0(up), eps(u))
-        k = 2.0 * (1.0 - d) * dd
+        f = fem.form
         Gcw = fem.Constant(domain, float(Gc / c_w))
-        qw = 1.0 if model == "AT2" else 0.0
-        f = lambda e: fem.form(e)
-        self.f_el = f(g(d) * psi0(u) * ufl.dx)
+        self.f_el = f(g(d) * psi0(u) * dx6)
         self.f_es = f(Gcw * ((d ** 2 if model == "AT2" else d) / ell
                              + ell * ufl.inner(ufl.grad(d), ufl.grad(d))) * ufl.dx)
-        self.f = {"DH": f(k * H * dxH), "Dpp": f(k * psi_pos(u) * dx8),
-                  "Dp0": f(k * psi0(u) * dx8), "Dps": f(k * ps * dx8),
-                  "R": f(ps * dd ** 2 * dx8
-                         + Gcw * (qw * dd ** 2 / ell
-                                  + ell * ufl.inner(ufl.grad(dd), ufl.grad(dd))) * ufl.dx)}
+
+        def bo(dcu):
+            k = g(dcu) - g(d)
+            return {"DH": f(k * H * dxH), "Dpp": f(k * psi_pos(u) * dx6),
+                    "Dp0": f(k * psi0(u) * dx6)}
+        self.f_vong, self.f_buoc = bo(self.dj), bo(self.dn)
+        self.f_Au = f(g(self.dj) * psi0(self.du) * dx6)
         w = ufl.TestFunction(V_u)
-        self.f_an = f(ufl.inner(g(dp) * sigma0(up), eps(w)) * ufl.dx)
-        self.f_a1 = f(ufl.inner(g(d) * sigma0(u), eps(w)) * ufl.dx)
-        self.f_Fd = f(F_d)
-        self.cum = {k_: 0.0 for k_ in _KHOA}
+
+        def luc(dd, uu):
+            return f(ufl.inner(g(dd) * sigma0(uu), eps(w)) * ufl.dx)
+        self.f_aj = luc(self.dj, u)        # a_j(u^{j+1}, .)
+        self.f_an = luc(self.dn, self.un)
+        self.f_a1 = luc(d, u)
+        self.cum = {k: 0.0 for k in _KHOA}
 
     def _s(self, form):
         return self.comm.allreduce(fem.assemble_scalar(form), op=MPI.SUM)
@@ -70,48 +71,71 @@ class DoD:
         b.scatter_reverse(la.InsertMode.add)
         return b.array
 
-    def _dot(self, a, x, V):
+    def _dot(self, a, x):
+        V = self.u.function_space
         n = V.dofmap.index_map.size_local * V.dofmap.index_map_bs
         return self.comm.allreduce(float(np.dot(a[:n], x.x.array[:n])), op=MPI.SUM)
 
-    def truoc(self):
-        """Goi TRUOC vong so le: u, d la trang thai buoc truoc."""
-        self.up.x.array[:] = self.u.x.array
-        self.dp.x.array[:] = self.d.x.array
-        self.Eel0, self.Es0 = self._s(self.f_el), self._s(self.f_es)
-
-    def sau(self, step):
-        u, d = self.u, self.d
-        self.dd.x.array[:] = d.x.array - self.dp.x.array
-        self.du.x.array[:] = u.x.array - self.up.x.array
+    def _tach_bien(self, u0):
+        """du = u - u0; vb = du tren bac tu do Dirichlet; vi = du - vb."""
+        self.du.x.array[:] = self.u.x.array - u0.x.array
         self.vb.x.array[:] = 0.0
         for bc in self.bc_u:
             idx = bc._cpp_object.dof_indices()[0]
             self.vb.x.array[idx] = self.du.x.array[idx]
         self.vb.x.scatter_forward()
         self.vi.x.array[:] = self.du.x.array - self.vb.x.array
-        a = 0.5 * (self._vec(self.f_an) + self._vec(self.f_a1))
-        V_u = u.function_space
-        dW = self._dot(a, self.vb, V_u)
-        rho = self._dot(a, self.vi, V_u)
-        kappa = self._dot(self._vec(self.f_Fd), self.dd, d.function_space)
-        t = {k: self._s(fm) for k, fm in self.f.items()}
-        Eel, Es = self._s(self.f_el), self._s(self.f_es)
-        dEel, dEs = Eel - self.Eel0, Es - self.Es0
+
+    def truoc(self):
+        """Goi TRUOC vong so le dau: u, d la trang thai buoc truoc."""
+        self.un.x.array[:] = self.u.x.array
+        self.dn.x.array[:] = self.d.x.array
+        self.Eel0, self.Es0 = self._s(self.f_el), self._s(self.f_es)
+        self.Es_j = self.Es0
+        self.b = {k: 0.0 for k in ("W1", "rho", "Au", "Ad", "D", "Dluu", "Dtach")}
+        self.minDluu, self.minAd = np.inf, np.inf
+
+    def vong_truoc(self):
+        self.uj.x.array[:] = self.u.x.array
+        self.dj.x.array[:] = self.d.x.array
+
+    def vong_sau(self):
+        """Sau khi giai u, cap nhat H, giai d va cat: mot vong j -> j+1."""
+        self._tach_bien(self.uj)
+        a = self._vec(self.f_aj)
+        t = {k: self._s(fm) for k, fm in self.f_vong.items()}
+        Es = self._s(self.f_es)
+        Ad = t["DH"] + self.Es_j - Es
         Dluu = t["DH"] - t["Dpp"]
-        Dtach = -(t["Dp0"] - t["Dpp"])
-        r = dEel + dEs - dW - Dluu - Dtach
-        rc = dEel + dEs - (dW + rho) - (t["DH"] - t["Dps"] - t["R"]) - kappa
-        for k, v in zip(_KHOA, (dW, Dluu, Dtach, t["R"], rho, kappa, r)):
-            self.cum[k] += v
+        b = self.b
+        b["W1"] += self._dot(a, self.vb)
+        b["rho"] += self._dot(a, self.vi)
+        b["Au"] += self._s(self.f_Au)
+        b["Ad"] += Ad
+        b["D"] += t["DH"] - t["Dp0"]
+        b["Dluu"] += Dluu
+        b["Dtach"] += t["Dpp"] - t["Dp0"]
+        self.minDluu, self.minAd = min(self.minDluu, Dluu), min(self.minAd, Ad)
+        self.Es_j = Es
+
+    def sau(self, step):
+        self._tach_bien(self.un)
+        a = 0.5 * (self._vec(self.f_an) + self._vec(self.f_a1))
+        t = {k: self._s(fm) for k, fm in self.f_buoc.items()}
+        Eel, Es = self._s(self.f_el), self._s(self.f_es)
+        b = self.b
+        b["dE"] = (Eel - self.Eel0) + (Es - self.Es0)
+        b["r"] = b["dE"] - (b["W1"] - b["Au"] - b["Ad"] + b["D"])
+        b["Dbuoc"] = t["DH"] - t["Dp0"]
+        b["Wt"] = self._dot(a, self.vb)
+        for k in _KHOA:
+            self.cum[k] += b[k]
         if self.comm.rank == 0:
-            c = self.cum
-            print(f"  DOD step {step:3d}  Eel = {Eel:.10e}  Es = {Es:.10e}  dW = {dW:.10e}  "
-                  f"Dluu = {Dluu:.10e}  Dtach = {Dtach:.10e}  R = {t['R']:.10e}  "
-                  f"rho = {rho:.10e}  kappa = {kappa:.10e}  r = {r:.10e}  rc = {rc:.3e}  "
-                  f"cW = {c['W']:.10e}  cDluu = {c['Dluu']:.10e}  cDtach = {c['Dtach']:.10e}  "
-                  f"cR = {c['R']:.10e}  crho = {c['rho']:.10e}  ckappa = {c['kappa']:.10e}  "
-                  f"cr = {c['r']:.10e}", flush=True)
+            s = "  ".join(f"{k} = {b[k]:.10e}" for k in _KHOA)
+            c = "  ".join(f"c{k} = {self.cum[k]:.10e}" for k in _KHOA)
+            print(f"  DOD step {step:3d}  Eel = {Eel:.10e}  Es = {Es:.10e}  {s}  "
+                  f"rc = {b['r'] - b['rho']:.3e}  minDluu = {self.minDluu:.3e}  "
+                  f"minAd = {self.minAd:.3e}  {c}", flush=True)
 
     def luu(self):
         return {"doD_cum": np.array([self.cum[k] for k in _KHOA])}

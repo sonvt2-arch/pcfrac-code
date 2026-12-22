@@ -97,22 +97,25 @@ jobs:
               if not L:
                   continue
               last = L[max(L)]
-              W = max(abs(v["cW"]) for v in L.values())
+              W = max(abs(v["cW1"]) for v in L.values())
               rc = max(abs(v["rc"]) for v in L.values()) / W
+              rho = abs(last["crho"]) / W
               tag = os.path.basename(f)[2:-4]
-              msg = (f"{tag}: buoc {max(L)}  |rc|/W = {rc:.2e}  {'DAT' if rc < 1e-8 else 'KHONG DAT'}  "
-                     f"W = {last['cW']:.5e}  Dluu = {last['cDluu']:.5e}  Dtach = {last['cDtach']:.5e}  "
-                     f"R = {last['cR']:.5e}  r = {last['cr']:.5e}  rho = {last['crho']:.2e}  kappa = {last['ckappa']:.2e}")
+              msg = (f"{tag}: buoc {max(L)}  max|rc|/W = {rc:.2e}  {'DAT' if rc < 1e-8 else 'KHONG DAT'}  "
+                     f"|crho|/W = {rho:.2e}  W1 = {last['cW1']:.5e}  Au = {last['cAu']:.3e}  Ad = {last['cAd']:.3e}  "
+                     f"D = {last['cD']:.5e}  Dluu = {last['cDluu']:.5e}  Dtach = {last['cDtach']:.5e}  "
+                     f"Dbuoc = {last['cDbuoc']:.5e}  minDluu = {min(v['minDluu'] for v in L.values()):.2e}  "
+                     f"minAd = {min(v['minAd'] for v in L.values()):.2e}")
               if "surfing" not in open(f).read(4000):
                   h = [l.split() for l in open(f"{D}/loaddisp_{tag}.txt") if l[0] != "#"]
                   u0 = F0 = T = 0.0
                   for row in h:
                       u1, F1 = float(row[0]), float(row[1]); T += 0.5 * (F0 + F1) * (u1 - u0); u0, F0 = u1, F1
-                  msg += f"  W_loaddisp/W = {T / last['cW']:.6f}"
+                  msg += f"  W_loaddisp/Wt = {T / last['cWt']:.6f}"
               print(msg)
           a, b = dod(D + "/A_S_D.log"), dod(D + "/A_S_D4.log")
-          W = max(abs(v["cW"]) for v in a.values())
-          e = max(abs(a[n][k] - b[n][k]) for n in a for k in ("cW", "cDluu", "cDtach", "cR", "cr")) / W
+          W = max(abs(v["cW1"]) for v in a.values())
+          e = max(abs(a[n][k] - b[n][k]) for n in a for k in ("cW1", "cAu", "cAd", "cD", "cDluu")) / W
           print(f"1 nhan vs 4 nhan: lech toi da / W = {e:.2e}  {'DAT' if e < 1e-4 else 'KHONG DAT'}")
           PY
           for t in S_D H_dg0 H_cg1nmax; do echo "$t: $(grep 'SURF step   1 ' $D/A_$t.log)" | tee -a $K; done

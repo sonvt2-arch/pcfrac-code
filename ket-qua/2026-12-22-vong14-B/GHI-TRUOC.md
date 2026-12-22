@@ -41,3 +41,37 @@ AT2, ℓ = 0,01, amor, E = 210000, ν = 0,3, Gc = 2,7, khe hình học.
    và độ hụt 1 − F_max/F_max(dg0): ≥ 0,75 ở cả hai lưới → D XẾP HẠNG ĐƯỢC; ≤ 0,4 → KHÔNG; còn lại → MỘT PHẦN.
    Báo kèm ρ cho ΣD_luu và cho ΣD tại đỉnh của từng sơ đồ.
 6. Ca không chạy xong: báo, không phán quyết.
+
+## Bổ sung trước khi có số (22/12, sau kết quả việc A; thay các chỗ tương ứng ở trên)
+Nguồn: `doc/LY-THUYET-4-CAN-BANG-NANG-LUONG.md` (Pervious-Concrete, 6d7f7c6). Chưa có số nào của việc B; run
+hồi quy 51028878388 (mã cũ) đã huỷ trước khi ghi kết quả.
+
+**Mã.** Cộng theo bước tải (D đầu–cuối bước) lệch cỡ bằng chính D khi nứt lan. `do_D.py` nay cộng TRONG TỪNG VÒNG
+so le, dùng hiệu g: D = Σ∫(g(d^j) − g(d^{j+1}))(H^{j+1} − ψ0(u^{j+1})) (D_luu với ψ0+, D_tach phần ψ0−),
+A_u = Σ∫g(d^j)ψ0(u^{j+1} − u^j), A_d = Σ[J_H(d^j) − J_H(d^{j+1})], W1 = F¹·Δū; Gauss 4×4.
+Đẳng thức: Δ(E_el + E_s) = W1 − A_u − A_d + D. Phần dư r = ρ (sai số CG) + làm tròn; rc = r − ρ. Sai số SNES
+không vào phần dư, chỉ có thể làm A_d âm (in minAd). Cách cũ giữ làm cột phụ (Dbuoc, Wt).
+
+**Phán quyết 1 (khép), thay:** max|rc|/W < 1e-8 và |Σρ|/W ≤ 1 % → KHÉP; |Σρ|/W > 5 % → KHÔNG KHÉP; còn lại
+MỘT PHẦN. Hồi quy đòi rc < 1e-8.
+
+**Phán quyết 3 (lan dừng), thay:** G = Δ(W1 − E_el)/(Δx_t·Gc_eff) trong cửa sổ 61–80; theo đẳng thức
+G = e_s − δ + α (α = Σ(A_u + A_d)/(Δx_t Gc_eff)). Dự đoán |J/G − 1| ≤ 6 %. Chia cho độ tiến của ĐỈNH nứt.
+Ca không đạt điều kiện dừng của 12-G (trôi J ≤ 2 %), nhất là dg0, thì chạy thêm bước (x_c đi xa hơn).
+
+**Dự đoán số** (mục 6 tệp lý thuyết, mã nhỏ độc lập, x_c đi 8ℓ; đơn vị Gc, chưa chia Gc_eff):
+
+| Cách lưu | D' ở h/ℓ = 1/2; 1/4; 1/8 | J/Gc_eff ở 1/2; 1/4; 1/8 |
+|---|---|---|
+| cg1nmax | 0,831; 0,539; 0,361 | 0,748; 0,769; 0,822 |
+| cg1nmean | 0,385; 0,233; 0,148 | 1,019; 1,004; 1,009 |
+| quad | 0,051; 0,059; 0,062 | 1,019; 1,017; 1,021 |
+| dg0 | 0,082; 0,074; 0,068 | 0,988; 0,996; 1,010 |
+
+(D' − A') ở 1/8: cg1nmax 0,345, cg1nmean 0,129. Ngoại suy của việc B cho 1/16 (chưa ai tính): cg1nmax
+D' ≈ 0,23 (0,19–0,27), J/Gc_eff ≈ 0,87 (0,84–0,91); dg0 D' ≈ 0,065, J/Gc_eff 0,98–1,02.
+Vì vậy phán quyết 4: cg1nmax nay dự đoán GIẢM CHẬM (p ≈ 0,6), trái dự đoán "KHÔNG GIẢM" ghi ở trên; giữ cả
+hai để đối chiếu. D_luu ≥ 0 từng vòng cho cg1nmax và quad (quad: có thể âm cỡ 1e-8 do tính bằng 4×4);
+dg0, cg1avg có thể có vòng D_luu < 0.
+**SENT:** dự đoán D − A tại đỉnh (A = A_u + A_d) lớn nhất ở cg1nmax, dg0 ≤ 0, Spearman với độ hụt ≥ 0,89.
+Báo Spearman cho cả ΣD (tiêu chí 5, ngưỡng giữ nguyên) và Σ(D − A).

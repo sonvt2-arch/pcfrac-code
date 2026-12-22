@@ -1718,7 +1718,9 @@ if args.bo_giai == "monolithic":
 _DD = None
 if args.do_D:
     from do_D import DoD
-    _DD = DoD(comm, domain, V_u, V_d, u, d, H, F_d, bc_u, g, sigma0, eps, psi_pos, Gc, ell, c_w,
+    if args.bo_giai != "staggered":
+        raise SystemExit("--do-D chi ho tro --bo-giai staggered")
+    _DD = DoD(comm, domain, V_u, V_d, u, d, H, bc_u, g, sigma0, eps, psi_pos, Gc, ell, c_w,
               args.model, _QDEG if args.hspace == "quad" else None)
     if args.resume:
         _DD.khoi_phuc(_dd_ck)
@@ -1743,6 +1745,8 @@ for step in range(start_step, args.steps + 1):
         if args.bo_giai == "stag-omega" and k == 0:        # vong 13-U
             _d_dau.x.array[:] = d.x.array
             _H_dau_s.x.array[:] = H.x.array
+        if _DD is not None:
+            _DD.vong_truoc()
         prob_u.solve()
         _psi_update()
         psi_fn.x.scatter_forward()
@@ -1774,6 +1778,8 @@ for step in range(start_step, args.steps + 1):
         # could change.  Every number printed after that point was noise.
         d.x.array[:] = np.clip(np.maximum(d.x.array, d_old.x.array), 0.0, 1.0)
         d.x.scatter_forward()
+        if _DD is not None:
+            _DD.vong_sau()
         # Converge on the DEGRADATION, not on d.  With a1 ~ 2000 the Wu model
         # loses 86 % of its stiffness by d = 0.007, so a tolerance of 1e-4 on
         # |dd| lets the staggered loop exit while the mechanics is still
