@@ -1120,3 +1120,37 @@ model=AT2  ell=0.01 mm  nx=400  h=0.0025 mm  h/ell=0.25
 [0]PETSC ERROR: to get more information on the crash.
 Abort(59) on node 0 (rank 0 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 59) - process 0
 === EXIT=124 2026-12-22T17:58:36Z
+=== CHANG 2 2026-12-22T18:18:42Z --resume (GitHub Actions)
+=== MAY: 4 nhan;  INTEL(R) XEON(R) PLATINUM 8573C
+  w_c = 2Gc/ft = 1.54286 mm ; elastic limit = 1.667e-05 mm (92571x smaller)
+  ramp: 100 fine steps to 1.000e-03 (step 1.00e-05), then 700 steps to 8.000e-03 (step 1.00e-05)
+model=AT2  ell=0.01 mm  nx=400  h=0.0025 mm  h/ell=0.25
+  KHIA: --notch geom  khe hinh hoc, 200 nut nhan doi tren y = 0.5, x < 0.5 (ban sao y + 1e-08); khong dat d = 1
+  PHAN HOACH: --phanhoach mac-dinh --xao 0  nhan = 4  o so huu/ghost = [40423, 40005, 39490, 40082]/[408, 208, 393, 208]  thieu = 0  crc = acdbb88e  cot qua y=0.5 khac nhan = 210/400
+  LUOI: --cell quad  (tu giac Q1)  so phan tu = 160000  so dinh = 161001
+  NHIEU LUOI: --jitter 0 --seed 0   (tat)
+  KHONG GIAN H: --hspace quad   (H tai diem cau phuong, bac 2)
+  PHEP TACH NANG LUONG: --split amor
+  DIEU KIEN NGAM: --grip clamp  (u_x = 0 tren ca hai canh)
+  NOTCH DOFS (nhan 0, cuc bo) = 0   --notch geom
+  damage threshold H_crit = 1.3500e+02 ; ft^2/(2E) = 2.9167e-05
+  RESUME: chay tiep tu buoc 550 (diem kiem buoc 549)
+  DOD step 550  Eel = 1.2603421033e+00  Es = 7.5213920079e-01  W1 = 6.7621476279e-03  rho = 3.8175214311e-11  Au = 3.7467398305e-02  Ad = 3.6868607211e-02  D = 2.7061585883e-02  Dluu = 2.7073313965e-02  Dtach = -1.1728082099e-05  dE = -4.0512271968e-02  r = 3.8187834839e-11  Dbuoc = 1.6633238307e+00  Wt = 5.6774631784e-03  rc = 1.262e-14  minDluu = 1.180e-04  minAd = 1.361e-04  cW1 = 2.0708159618e+00  crho = 7.7458507024e-10  cAu = 4.6960664511e-02  cAd = 4.2815171354e-02  cD = 3.1441177415e-02  cDluu = 3.1535952754e-02  cDtach = -9.4775338770e-05  cdE = 2.0124813041e+00  cr = 7.7455159237e-10  cDbuoc = 1.9068925102e+00  cWt = 2.0655165555e+00
+  step 550  u = 5.500e-03  F = 459.1602  d_tip = 1.000  a = 0.2786  H/Hc =  3440.58  stagg = 200
+  DOD step 551  Eel = 8.3428653214e-01  Es = 1.1610283581e+00  W1 = 4.5908971019e-03  rho = 3.2986457969e-12  Au = 2.1449707341e-02  Ad = 2.1472196771e-02  D = 2.1164593151e-02  Dluu = 2.1166340387e-02  Dtach = -1.7472357072e-06  dE = -1.7166413855e-02  r = 3.3041659686e-12  Dbuoc = 1.0414732218e+00  Wt = 3.8131018171e-03  rc = 5.520e-15  minDluu = 9.216e-05  minAd = 8.031e-05  cW1 = 2.0754068589e+00  crho = 7.7788371604e-10  cAu = 6.8410371852e-02  cAd = 6.4287368125e-02  cD = 5.2605770567e-02  cDluu = 5.2702293141e-02  cDtach = -9.6522574477e-05  cdE = 1.9953148902e+00  cr = 7.7785575834e-10  cDbuoc = 2.9483657320e+00  cWt = 2.0693296573e+00
+  step 551  u = 5.510e-03  F = 303.4602  d_tip = 1.000  a = 0.4300  H/Hc =  4461.05  stagg = 200
+  DOD step 552  Eel = 4.4672549111e-01  Es = 1.5353295462e+00  W1 = 3.0334702802e-03  rho = 2.7079921247e-11  Au = 1.8047134022e-02  Ad = 1.8237553511e-02  D = 1.9991364311e-02  Dluu = 1.9994195125e-02  Dtach = -2.8308135506e-06  dE = -1.3259852915e-02  r = 2.7053061180e-11  Dbuoc = 9.0135371024e-01  Wt = 2.3313620349e-03  rc = -2.686e-14  minDluu = 9.104e-05  minAd = 7.724e-05  cW1 = 2.0784403292e+00  crho = 8.0496363729e-10  cAu = 8.6457505873e-02  cAd = 8.2524921636e-02  cD = 7.2597134878e-02  cDluu = 7.2696488266e-02  cDtach = -9.9353388028e-05  cdE = 1.9820550373e+00  cr = 8.0490881952e-10  cDbuoc = 3.8497194422e+00  cWt = 2.0716610193e+00
+  step 552  u = 5.520e-03  F = 162.8122  d_tip = 1.000  a = 0.5686  H/Hc =  4921.92  stagg = 200
+  load has fallen below 25 % of peak -- stopping
+
+============================================================
+  model AT2   ell = 0.01 mm
+  PEAK LOAD = 717.4947 N/mm   at step 548 of 552
+  nominal peak stress = 717.4947 MPa   (f_t = 3.5 MPa)
+  expected for a half-ligament notch: 1.750 MPa
+  final load = 22.7 % of peak ; final d ahead of the tip = 1.000 ; crack extension = 0.5686 mm (56.9 ell)
+  fracture peak confirmed: load fell past 60 % and a crack ran
+  *** 3 of 552 steps had a failed damage solve
+  wrote loaddisp_T14_quad_nx400_n4.txt
+============================================================
+=== EXIT=0 2026-12-22T19:33:20Z
