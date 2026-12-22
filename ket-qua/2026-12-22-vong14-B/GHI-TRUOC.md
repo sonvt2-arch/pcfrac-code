@@ -81,3 +81,9 @@ Run 51051505689: bốn ca surfing h/ℓ = 1/8 dừng ở bước 24–29, vết 
 trần 40 vòng SNES (−5), đúng như nx800 của 11-A. Chạy lại MỌI ca surfing với `--maxbad 100000` (chỉ nâng ngưỡng
 dừng; bộ giải, ca, đo, phán quyết giữ nguyên). Đẳng thức đúng cả khi bài hư hỏng chưa hội tụ; báo kèm số bước
 SNES=−5 và minAd. Huỷ 51051486747 và 51051505689; SENT giữ nguyên.
+
+## Bổ sung vận hành (22/12, 23:40 UTC; sau khi thấy số h/ℓ = 1/2 và 1/4)
+cg1nmax h/ℓ = 1/4: đỉnh nứt tới x = 0,775 ở bước 80, ra khỏi hộp mịn (x ≤ 0,72); trôi J 16,6 %, không đạt điều
+kiện dừng. Lỗi đặt hộp, không phải kết quả. Chạy lại cg1nmax ở 1/4, 1/8, 1/16 với hộp 0,46 ≤ x ≤ 0,80 (tag
+S14b_, `.github/vong14-B-surf-c.json`); mọi thứ khác giữ nguyên. Số của ba ca hộp ngắn không dùng để phán quyết.
+Các sơ đồ khác có đỉnh ≤ 0,66, không ảnh hưởng.

@@ -14,6 +14,11 @@ C4 = ["dg0", "cg1nmax", "cg1nmean", "quad"]
 C7 = ["dg0", "quad", "cg1", "cg1nmax", "cg1nmean", "cg1l2", "cg1avg"]
 ds = {"surf-a": [surf(h, c) for h in (2, 4) for c in C4],
       "surf-b": [surf(8, c) for c in C4] + [surf(16, c) for c in ("dg0", "cg1nmax")]}
+# surf-c (bo sung van hanh): cg1nmax chay truoc truong tai, dinh ra khoi hop x <= 0,72 -> hop dai 0,80
+ds["surf-c"] = [dict(surf(h, "cg1nmax")) for h in (4, 8, 16)]
+for c in ds["surf-c"]:
+    c["tag"] = c["tag"].replace("S14_", "S14b_")
+    c["args"] = c["args"].replace("0.46,0.72,0.04", "0.46,0.80,0.04")
 for nx in (200, 400):
     ds[f"sent{nx}"] = [ca(f"T14_{c}_nx{nx}", 1 if c == "cg1" else 4,
                           f"--load tension --steps 800 --umax 0.008 --nx {nx} --hspace {c}") for c in C7]
