@@ -75,3 +75,9 @@ hai để đối chiếu. D_luu ≥ 0 từng vòng cho cg1nmax và quad (quad: c
 dg0, cg1avg có thể có vòng D_luu < 0.
 **SENT:** dự đoán D − A tại đỉnh (A = A_u + A_d) lớn nhất ở cg1nmax, dg0 ≤ 0, Spearman với độ hụt ≥ 0,89.
 Báo Spearman cho cả ΣD (tiêu chí 5, ngưỡng giữ nguyên) và Σ(D − A).
+
+## Bổ sung vận hành (22/12, 13:35 UTC; trước khi phân tích ca nào)
+Run 51051505689: bốn ca surfing h/ℓ = 1/8 dừng ở bước 24–29, vết nứt chưa lan, vì bài hư hỏng quá 20 lần hết
+trần 40 vòng SNES (−5), đúng như nx800 của 11-A. Chạy lại MỌI ca surfing với `--maxbad 100000` (chỉ nâng ngưỡng
+dừng; bộ giải, ca, đo, phán quyết giữ nguyên). Đẳng thức đúng cả khi bài hư hỏng chưa hội tụ; báo kèm số bước
+SNES=−5 và minAd. Huỷ 51051486747 và 51051505689; SENT giữ nguyên.

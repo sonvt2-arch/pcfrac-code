@@ -3,7 +3,7 @@ B = ("--model AT2 --ell 0.01 --grip clamp --split amor --sharpnotch --E 210000 -
      "--n1 100 --u1 0.001 --notch geom --do-D")
 def ca(tag, nhan, extra):
     return {"tag": f"{tag}_n{nhan}", "nhan": nhan, "ell": "0.01", "model": "AT2", "args": f"{B} {extra}"}
-S = "--load surfing --steps 80 --umax 0.008 --nx 200"
+S = "--load surfing --steps 80 --umax 0.008 --nx 200 --maxbad 100000"
 def surf(h, c):
     if h == 2:
         return ca(f"S14_{c}_hl2", 4, f"{S} --hspace {c}")
