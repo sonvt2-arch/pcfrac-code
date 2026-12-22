@@ -177,6 +177,11 @@ p.add_argument("--refine-levels", dest="refine_levels", type=int, default=0,
                help="(vong 12-A) so cap lam min k: buoc mui khe = (1/nx)/2^k; k = 0 tai lap luoi deu")
 p.add_argument("--refine-band", dest="refine_band", type=int, default=2,
                help="(vong 12-A) be rong moi dai chuyen tiep (so o luoi tho 1/nx) giua hai cap")
+p.add_argument("--refine-box", dest="refine_box", default=None,
+               help="(vong 14-B, chi --notch geom) 'X0,X1,HY': luoi Q1 tich tenxo, buoc (1/nx)/2^k "
+                    "(k = --refine-levels) trong X0 <= x <= X1, |y-0.5| <= HY; tat = nhu cu")
+p.add_argument("--do-D", dest="do_D", action="store_true",
+               help="(vong 14-B) in can bang nang luong va D moi buoc tai (code/do_D.py); chi doc")
 p.add_argument("--stagtol", type=float, default=None,
                help="(vong 12-I) dung sai so le CHAT HON: thoat khi max|dg| < 1e-6 VA < STAGTOL; "
                     "mac dinh tat (giu nguyen 1e-6 nhu cu)")
@@ -371,6 +376,8 @@ _GEOM_EPS = 1.0e-8
 
 def _geom_build():
     import basix.ufl as _bu
+    if args.refine_box:
+        return _geom_hop_build()
     if args.refine_tip > 0.0:
         return _geom_tinh_build()
     if args.cell != "quad" or args.pores or args.phanhoach != "mac-dinh":
@@ -479,6 +486,72 @@ def _geom_tinh_build():
               f"--refine-band {args.refine_band}  N = {N} o/phuong  h mui khe = {dg[m]:.6e} "
               f"(1/{1.0/dg[m]:.0f})  h tho = {dg.max():.6e}  vung min |s-0.5| <= "
               f"{int(round(args.refine_tip * nx)) / nx:g}", flush=True)
+    return mesh.create_mesh(**kw)
+
+
+# --refine-box X0,X1,HY (vong 14-B, 22/12/2026): nhu --refine-tip nhung vung min la hop doc CA
+# duong nut; hai phuong co day toa do rieng.  Cung cach nhan doi nut khe, thu tu nut/o.
+def _hop_toa_do(lo, hi):
+    k, b = args.refine_levels, args.refine_band
+    s = 2 ** k
+    U = nx * s
+    lo = int(round(lo * nx)) * s
+    hi = int(round(hi * nx)) * s
+    def _ngoai(a):                      # cac toa do tu a di len toi U
+        q = [a]
+        for j in range(k - 1, 0, -1):
+            for _ in range(b * 2 ** j):
+                q.append(q[-1] + 2 ** (k - j))
+        while q[-1] + s <= U:
+            q.append(q[-1] + s)
+        if q[-1] != U:
+            raise SystemExit("--refine-box: day toa do khong khop bien")
+        return q[1:]
+    tren = _ngoai(hi)
+    duoi = [U - v for v in _ngoai(U - lo)][::-1]
+    return np.array(duoi + list(range(lo, hi + 1)) + tren, dtype=np.int64) / U
+
+
+def _geom_hop_build():
+    import basix.ufl as _bu
+    if (args.cell != "quad" or args.pores or args.jitter > 0.0 or args.phanhoach != "mac-dinh"
+            or args.do_B or args.hspace in ("cg1nmax_xtip", "dg1nut")
+            or args.refine_tip > 0.0 or args.refine_levels < 1 or nx % 2):
+        raise SystemExit("--refine-box can --notch geom --cell quad, nx chan, --refine-levels >= 1")
+    x0, x1, hy = (float(v) for v in args.refine_box.split(","))
+    gx, gy = _hop_toa_do(x0, x1), _hop_toa_do(0.5 - hy, 0.5 + hy)
+    Nx, Ny = len(gx) - 1, len(gy) - 1
+    m = int(np.searchsorted(gx, 0.5))
+    jm = int(np.searchsorted(gy, 0.5))
+    if gx[m] != 0.5 or gy[jm] != 0.5:
+        raise SystemExit("--refine-box: 0.5 khong nam tren day toa do")
+    if comm.rank == 0:
+        I, J = np.meshgrid(np.arange(Nx + 1), np.arange(Ny + 1))
+        X = np.stack([gx[I.ravel()], gy[J.ravel()]], axis=1).astype(np.float64)
+        Xd = np.stack([gx[:m], np.full(m, 0.5 + _GEOM_EPS)], axis=1)
+        X = np.concatenate([X, Xd]).astype(np.float64)
+        nv0 = (Nx + 1) * (Ny + 1)
+        ci, cj = np.meshgrid(np.arange(Nx), np.arange(Ny))
+        ci, cj = ci.ravel(), cj.ravel()
+        v = lambda i, j: j * (Nx + 1) + i
+        def vt(i, j):
+            return np.where((j == jm) & (cj == jm) & (i < m), nv0 + np.minimum(i, m - 1), v(i, j))
+        cells = np.stack([vt(ci, cj), vt(ci + 1, cj), v(ci, cj + 1), v(ci + 1, cj + 1)],
+                         axis=1).astype(np.int64)
+    else:
+        X = np.zeros((0, 2), dtype=np.float64)
+        cells = np.zeros((0, 4), dtype=np.int64)
+    e = _bu.element("Lagrange", "quadrilateral", 1, shape=(2,))
+    part = mesh.create_cell_partitioner(mesh.GhostMode.shared_facet, 2)
+    prm = list(_inspect.signature(mesh.create_mesh).parameters)
+    kw = {"comm": comm, "cells": cells, "x": X, "partitioner": part}
+    kw[[q for q in prm if q in ("e", "domain", "coordinate_element", "element")][0]] = e
+    if comm.rank == 0:
+        print(f"  KHIA: --notch geom  khe hinh hoc, {m} nut nhan doi tren y = 0.5, x < 0.5; "
+              f"khong dat d = 1", flush=True)
+        print(f"  HOP MIN: --refine-box {args.refine_box} --refine-levels {args.refine_levels}  "
+              f"Nx = {Nx}  Ny = {Ny}  h min = {np.diff(gy).min():.6e}  "
+              f"h tho = {np.diff(gy).max():.6e}", flush=True)
     return mesh.create_mesh(**kw)
 
 
@@ -1303,7 +1376,8 @@ def _ck_save(step):
     np.savez(tmp, step=step, n_bad=n_bad,
              gamma0=np.nan if Gamma0 is None else Gamma0,
              hist=np.array(hist, dtype=float).reshape(-1, 5), xyz=_ck_xyz(),
-             **{k: fn.x.array for k, fn in _ck_funcs})
+             **{k: fn.x.array for k, fn in _ck_funcs},
+             **(_DD.luu() if _DD is not None else {}))
     _os.replace(tmp, f)
 def _ck_remap(z):
     """Hoan vi cuc bo old -> new theo toa do, hoac None neu tap toa do khac."""
@@ -1360,6 +1434,7 @@ if args.resume:
             fn.x.array[:] = a
             fn.x.scatter_forward()
         n_bad = int(z["n_bad"])
+        _dd_ck = {k: z[k] for k in z.files if k.startswith("doD_")}
         Gamma0 = None if np.isnan(float(z["gamma0"])) else float(z["gamma0"])
         hist = [tuple(r) for r in z["hist"]]
     start_step = _s + 1
@@ -1640,11 +1715,21 @@ if args.bo_giai == "monolithic":
     if comm.rank == 0:
         print("  BO GIAI: monolithic (Newton dong thoi u,d; vinewtonrsls; LU mumps)", flush=True)
 
+_DD = None
+if args.do_D:
+    from do_D import DoD
+    _DD = DoD(comm, domain, V_u, V_d, u, d, H, F_d, bc_u, g, sigma0, eps, psi_pos, Gc, ell, c_w,
+              args.model, _QDEG if args.hspace == "quad" else None)
+    if args.resume:
+        _DD.khoi_phuc(_dd_ck)
+
 for step in range(start_step, args.steps + 1):
     ubar = float(_ramp[step - 1])
     u_top.x.array[:] = ubar
     if args.load == "surfing":
         ubar = _surf_set(step)
+    if _DD is not None:
+        _DD.truoc()
 
     for k in range(args.maxstagg):                         # staggered loop
         if args.bo_giai == "monolithic" and k == 0:        # vong 13-U
@@ -1737,6 +1822,8 @@ for step in range(start_step, args.steps + 1):
         Gamma0 = Gamma
     a_len = Gamma - Gamma0
     hist.append((ubar, F, dmax, a_len, k + 1))
+    if _DD is not None:
+        _DD.sau(step)
     if comm.rank == 0:
         print(f"  step {step:3d}  u = {ubar:.3e}  F = {F:8.4f}  "
               f"d_tip = {dmax:.3f}  a = {a_len:.4f}  "

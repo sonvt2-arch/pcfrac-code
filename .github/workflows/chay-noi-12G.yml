@@ -1,21 +1,24 @@
 name: Chay noi nhieu chang - vong 12-G (ghim DOLFINx v0.11.0)
 
+# VONG 14-B (22/12/2026), tren nhanh claude/v14-b-surfing-d: dung lai tep nay (chi dispatch duoc tep co tren
+# main); doi thu muc ket qua, ten artifact ck14B-, danh sach ca .github/vong14-B-*.json.
+
 # VONG 12-G (11/12/2026): chep tu chay-noi-11D.yml, CHI ghim container dolfinx/dolfinx:v0.11.0 (stable doi sang
 # v0.12.0 luc 13:04 UTC 11/12, mat mesh.create_cell_partitioner -> --notch geom loi) va doi tep danh sach mac dinh.
 
-# VONG 11-D (24/11/2026): chep tu chay-noi-11C.yml, chi doi thu muc ket qua (ket-qua/2026-11-24-vong11-D),
-# ten artifact (ck11d-) va tep danh sach mac dinh (.github/chay-noi-vong12-G2.json).
+# VONG 11-D (24/11/2026): chep tu chay-noi-11C.yml, chi doi thu muc ket qua (ket-qua/2026-12-22-vong14-B),
+# ten artifact (ck14B-) va tep danh sach mac dinh (.github/vong14-B-surf-a.json).
 
 # VONG 11-C (23/11/2026): chep tu chay-noi-11A.yml, chi doi thu muc ket qua (ket-qua/2026-11-23-vong11-C),
-# ten artifact (ck11d-) va tep danh sach mac dinh (.github/chay-noi-vong12-G2.json). Ca tran vong --dmaxit 200.
+# ten artifact (ck14B-) va tep danh sach mac dinh (.github/vong14-B-surf-a.json). Ca tran vong --dmaxit 200.
 
 # VONG 11-A (17/11/2026): chep tu chay-noi.yml, chi doi thu muc ket qua
-# (ket-qua/2026-11-24-vong11-D), ten artifact (ck11d-) va tep danh sach mac dinh; bo trigger push.
+# (ket-qua/2026-12-22-vong14-B), ten artifact (ck14B-) va tep danh sach mac dinh; bo trigger push.
 # 18/11: neu args co --do-B B_<tag> (vong 11-B) thi chuyen thu muc B_<tag> qua cac chang (ca tu ket-qua/diem-kiem),
 # nen bang code/nen_B.py va chep vao ket-qua (nhu chay-noi-11B.yml).
 
 # Chay cac ca dai hon tran 6 gio/job cua GitHub bang diem kiem (--ckpt/--resume
-# cua benchmark_A.py).  Danh sach ca o .github/chay-noi-vong12-G2.json; sua tep do va day
+# cua benchmark_A.py).  Danh sach ca o .github/vong14-B-surf-a.json; sua tep do va day
 # len nhanh nay la khoi dong mot lan chay moi.  Moi chang chay toi da 320 phut,
 # day diem kiem sang chang sau qua artifact, va commit log ve nhanh sau moi chang.
 # Chang 1 thu chay tiep tu ket-qua/diem-kiem/ck_<tag> (diem kiem cua may may);
@@ -25,9 +28,9 @@ on:
   workflow_dispatch:
     inputs:
       ds:
-        description: "Tep danh sach ca (mac dinh .github/chay-noi-vong12-G2.json)"
+        description: "Tep danh sach ca (mac dinh .github/vong14-B-surf-a.json)"
         required: false
-        default: ".github/chay-noi-vong12-G2.json"
+        default: ".github/vong14-B-surf-a.json"
 
 permissions:
   contents: write
@@ -43,7 +46,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - id: c
-        run: echo "ca=$(python3 -c 'import json;print(json.dumps(json.load(open("${{ inputs.ds || '.github/chay-noi-vong12-G2.json' }}"))))')" >> "$GITHUB_OUTPUT"
+        run: echo "ca=$(python3 -c 'import json;print(json.dumps(json.load(open("${{ inputs.ds || '.github/vong14-B-surf-a.json' }}"))))')" >> "$GITHUB_OUTPUT"
 
   c1:
     needs: doc-ca
@@ -68,7 +71,7 @@ jobs:
         uses: actions/download-artifact@v4
         continue-on-error: true
         with:
-          name: ck11d-${{ matrix.tag }}
+          name: ck14B-${{ matrix.tag }}
           path: truoc
       - name: Chay
         working-directory: code
@@ -109,9 +112,8 @@ jobs:
             sed -i "s/damage_${M}_ell${E//./\\.}\.h5/$tag.h5/g" $tag.xdmf
             python3 measure_kink.py $tag.xdmf --ell $E --dmin 0.2 --x0 0.60 --ve > goc_$tag.txt 2>&1 || true
           fi
-          D=../ket-qua/2026-11-24-vong11-D; mkdir -p $D/truong
+          D=../ket-qua/2026-12-22-vong14-B; mkdir -p $D
           cp -f $f $D/; [ -s goc_$tag.txt ] && cp -f goc_$tag.txt $D/ || true
-          [ -s $tag.h5 ] && cp -f $tag.h5 $tag.xdmf $D/truong/ || true
           ls loaddisp_*$tag*.txt >/dev/null 2>&1 && cp -f loaddisp_*$tag*.txt $D/ || true
           if [ -d B_$tag ]; then python3 nen_B.py B_$tag || true; mkdir -p $D/B_$tag; cp -f B_$tag/*.txt B_$tag/*.npz $D/B_$tag/ 2>/dev/null || true; fi
           mkdir -p ../ckout && [ -d $ck ] && cp -r $ck $f ../ckout/ || true
@@ -121,7 +123,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: ck11d-${{ matrix.tag }}
+          name: ck14B-${{ matrix.tag }}
           path: ckout/
           overwrite: true
           retention-days: 7
@@ -130,9 +132,9 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add ket-qua/2026-11-24-vong11-D || exit 0
+          git add ket-qua/2026-12-22-vong14-B || exit 0
           git commit -qm "Actions: ${{ matrix.tag }} sau chang $CHANG (run ${{ github.run_id }})" || exit 0
-          for i in 1 2 3 4 5; do (git pull -q --rebase -X theirs || git rebase --abort) && git push -q && break; sleep $((3*i)); done
+          for i in 1 2 3 4 5 6 7 8 9 10; do (git pull -q --rebase -X theirs || git rebase --abort) && git push -q && break; sleep $((3*i + RANDOM % 20)); done
 
   c2:
     needs: [doc-ca, c1]
@@ -158,7 +160,7 @@ jobs:
         uses: actions/download-artifact@v4
         continue-on-error: true
         with:
-          name: ck11d-${{ matrix.tag }}
+          name: ck14B-${{ matrix.tag }}
           path: truoc
       - name: Chay
         working-directory: code
@@ -199,9 +201,8 @@ jobs:
             sed -i "s/damage_${M}_ell${E//./\\.}\.h5/$tag.h5/g" $tag.xdmf
             python3 measure_kink.py $tag.xdmf --ell $E --dmin 0.2 --x0 0.60 --ve > goc_$tag.txt 2>&1 || true
           fi
-          D=../ket-qua/2026-11-24-vong11-D; mkdir -p $D/truong
+          D=../ket-qua/2026-12-22-vong14-B; mkdir -p $D
           cp -f $f $D/; [ -s goc_$tag.txt ] && cp -f goc_$tag.txt $D/ || true
-          [ -s $tag.h5 ] && cp -f $tag.h5 $tag.xdmf $D/truong/ || true
           ls loaddisp_*$tag*.txt >/dev/null 2>&1 && cp -f loaddisp_*$tag*.txt $D/ || true
           if [ -d B_$tag ]; then python3 nen_B.py B_$tag || true; mkdir -p $D/B_$tag; cp -f B_$tag/*.txt B_$tag/*.npz $D/B_$tag/ 2>/dev/null || true; fi
           mkdir -p ../ckout && [ -d $ck ] && cp -r $ck $f ../ckout/ || true
@@ -211,7 +212,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: ck11d-${{ matrix.tag }}
+          name: ck14B-${{ matrix.tag }}
           path: ckout/
           overwrite: true
           retention-days: 7
@@ -220,9 +221,9 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add ket-qua/2026-11-24-vong11-D || exit 0
+          git add ket-qua/2026-12-22-vong14-B || exit 0
           git commit -qm "Actions: ${{ matrix.tag }} sau chang $CHANG (run ${{ github.run_id }})" || exit 0
-          for i in 1 2 3 4 5; do (git pull -q --rebase -X theirs || git rebase --abort) && git push -q && break; sleep $((3*i)); done
+          for i in 1 2 3 4 5 6 7 8 9 10; do (git pull -q --rebase -X theirs || git rebase --abort) && git push -q && break; sleep $((3*i + RANDOM % 20)); done
 
   c3:
     needs: [doc-ca, c2]
@@ -248,7 +249,7 @@ jobs:
         uses: actions/download-artifact@v4
         continue-on-error: true
         with:
-          name: ck11d-${{ matrix.tag }}
+          name: ck14B-${{ matrix.tag }}
           path: truoc
       - name: Chay
         working-directory: code
@@ -289,9 +290,8 @@ jobs:
             sed -i "s/damage_${M}_ell${E//./\\.}\.h5/$tag.h5/g" $tag.xdmf
             python3 measure_kink.py $tag.xdmf --ell $E --dmin 0.2 --x0 0.60 --ve > goc_$tag.txt 2>&1 || true
           fi
-          D=../ket-qua/2026-11-24-vong11-D; mkdir -p $D/truong
+          D=../ket-qua/2026-12-22-vong14-B; mkdir -p $D
           cp -f $f $D/; [ -s goc_$tag.txt ] && cp -f goc_$tag.txt $D/ || true
-          [ -s $tag.h5 ] && cp -f $tag.h5 $tag.xdmf $D/truong/ || true
           ls loaddisp_*$tag*.txt >/dev/null 2>&1 && cp -f loaddisp_*$tag*.txt $D/ || true
           if [ -d B_$tag ]; then python3 nen_B.py B_$tag || true; mkdir -p $D/B_$tag; cp -f B_$tag/*.txt B_$tag/*.npz $D/B_$tag/ 2>/dev/null || true; fi
           mkdir -p ../ckout && [ -d $ck ] && cp -r $ck $f ../ckout/ || true
@@ -301,7 +301,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: ck11d-${{ matrix.tag }}
+          name: ck14B-${{ matrix.tag }}
           path: ckout/
           overwrite: true
           retention-days: 7
@@ -310,9 +310,9 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add ket-qua/2026-11-24-vong11-D || exit 0
+          git add ket-qua/2026-12-22-vong14-B || exit 0
           git commit -qm "Actions: ${{ matrix.tag }} sau chang $CHANG (run ${{ github.run_id }})" || exit 0
-          for i in 1 2 3 4 5; do (git pull -q --rebase -X theirs || git rebase --abort) && git push -q && break; sleep $((3*i)); done
+          for i in 1 2 3 4 5 6 7 8 9 10; do (git pull -q --rebase -X theirs || git rebase --abort) && git push -q && break; sleep $((3*i + RANDOM % 20)); done
 
   c4:
     needs: [doc-ca, c3]
@@ -338,7 +338,7 @@ jobs:
         uses: actions/download-artifact@v4
         continue-on-error: true
         with:
-          name: ck11d-${{ matrix.tag }}
+          name: ck14B-${{ matrix.tag }}
           path: truoc
       - name: Chay
         working-directory: code
@@ -379,9 +379,8 @@ jobs:
             sed -i "s/damage_${M}_ell${E//./\\.}\.h5/$tag.h5/g" $tag.xdmf
             python3 measure_kink.py $tag.xdmf --ell $E --dmin 0.2 --x0 0.60 --ve > goc_$tag.txt 2>&1 || true
           fi
-          D=../ket-qua/2026-11-24-vong11-D; mkdir -p $D/truong
+          D=../ket-qua/2026-12-22-vong14-B; mkdir -p $D
           cp -f $f $D/; [ -s goc_$tag.txt ] && cp -f goc_$tag.txt $D/ || true
-          [ -s $tag.h5 ] && cp -f $tag.h5 $tag.xdmf $D/truong/ || true
           ls loaddisp_*$tag*.txt >/dev/null 2>&1 && cp -f loaddisp_*$tag*.txt $D/ || true
           if [ -d B_$tag ]; then python3 nen_B.py B_$tag || true; mkdir -p $D/B_$tag; cp -f B_$tag/*.txt B_$tag/*.npz $D/B_$tag/ 2>/dev/null || true; fi
           mkdir -p ../ckout && [ -d $ck ] && cp -r $ck $f ../ckout/ || true
@@ -391,7 +390,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: ck11d-${{ matrix.tag }}
+          name: ck14B-${{ matrix.tag }}
           path: ckout/
           overwrite: true
           retention-days: 7
@@ -400,9 +399,9 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add ket-qua/2026-11-24-vong11-D || exit 0
+          git add ket-qua/2026-12-22-vong14-B || exit 0
           git commit -qm "Actions: ${{ matrix.tag }} sau chang $CHANG (run ${{ github.run_id }})" || exit 0
-          for i in 1 2 3 4 5; do (git pull -q --rebase -X theirs || git rebase --abort) && git push -q && break; sleep $((3*i)); done
+          for i in 1 2 3 4 5 6 7 8 9 10; do (git pull -q --rebase -X theirs || git rebase --abort) && git push -q && break; sleep $((3*i + RANDOM % 20)); done
 
   c5:
     needs: [doc-ca, c4]
@@ -428,7 +427,7 @@ jobs:
         uses: actions/download-artifact@v4
         continue-on-error: true
         with:
-          name: ck11d-${{ matrix.tag }}
+          name: ck14B-${{ matrix.tag }}
           path: truoc
       - name: Chay
         working-directory: code
@@ -469,9 +468,8 @@ jobs:
             sed -i "s/damage_${M}_ell${E//./\\.}\.h5/$tag.h5/g" $tag.xdmf
             python3 measure_kink.py $tag.xdmf --ell $E --dmin 0.2 --x0 0.60 --ve > goc_$tag.txt 2>&1 || true
           fi
-          D=../ket-qua/2026-11-24-vong11-D; mkdir -p $D/truong
+          D=../ket-qua/2026-12-22-vong14-B; mkdir -p $D
           cp -f $f $D/; [ -s goc_$tag.txt ] && cp -f goc_$tag.txt $D/ || true
-          [ -s $tag.h5 ] && cp -f $tag.h5 $tag.xdmf $D/truong/ || true
           ls loaddisp_*$tag*.txt >/dev/null 2>&1 && cp -f loaddisp_*$tag*.txt $D/ || true
           if [ -d B_$tag ]; then python3 nen_B.py B_$tag || true; mkdir -p $D/B_$tag; cp -f B_$tag/*.txt B_$tag/*.npz $D/B_$tag/ 2>/dev/null || true; fi
           mkdir -p ../ckout && [ -d $ck ] && cp -r $ck $f ../ckout/ || true
@@ -481,7 +479,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: ck11d-${{ matrix.tag }}
+          name: ck14B-${{ matrix.tag }}
           path: ckout/
           overwrite: true
           retention-days: 7
@@ -490,9 +488,9 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add ket-qua/2026-11-24-vong11-D || exit 0
+          git add ket-qua/2026-12-22-vong14-B || exit 0
           git commit -qm "Actions: ${{ matrix.tag }} sau chang $CHANG (run ${{ github.run_id }})" || exit 0
-          for i in 1 2 3 4 5; do (git pull -q --rebase -X theirs || git rebase --abort) && git push -q && break; sleep $((3*i)); done
+          for i in 1 2 3 4 5 6 7 8 9 10; do (git pull -q --rebase -X theirs || git rebase --abort) && git push -q && break; sleep $((3*i + RANDOM % 20)); done
   c6:
     needs: [doc-ca, c5]
     if: "!cancelled() && needs.doc-ca.result == 'success'"
@@ -517,7 +515,7 @@ jobs:
         uses: actions/download-artifact@v4
         continue-on-error: true
         with:
-          name: ck11d-${{ matrix.tag }}
+          name: ck14B-${{ matrix.tag }}
           path: truoc
       - name: Chay
         working-directory: code
@@ -558,9 +556,8 @@ jobs:
             sed -i "s/damage_${M}_ell${E//./\\.}\.h5/$tag.h5/g" $tag.xdmf
             python3 measure_kink.py $tag.xdmf --ell $E --dmin 0.2 --x0 0.60 --ve > goc_$tag.txt 2>&1 || true
           fi
-          D=../ket-qua/2026-11-24-vong11-D; mkdir -p $D/truong
+          D=../ket-qua/2026-12-22-vong14-B; mkdir -p $D
           cp -f $f $D/; [ -s goc_$tag.txt ] && cp -f goc_$tag.txt $D/ || true
-          [ -s $tag.h5 ] && cp -f $tag.h5 $tag.xdmf $D/truong/ || true
           ls loaddisp_*$tag*.txt >/dev/null 2>&1 && cp -f loaddisp_*$tag*.txt $D/ || true
           if [ -d B_$tag ]; then python3 nen_B.py B_$tag || true; mkdir -p $D/B_$tag; cp -f B_$tag/*.txt B_$tag/*.npz $D/B_$tag/ 2>/dev/null || true; fi
           mkdir -p ../ckout && [ -d $ck ] && cp -r $ck $f ../ckout/ || true
@@ -570,7 +567,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: ck11d-${{ matrix.tag }}
+          name: ck14B-${{ matrix.tag }}
           path: ckout/
           overwrite: true
           retention-days: 7
@@ -579,9 +576,9 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add ket-qua/2026-11-24-vong11-D || exit 0
+          git add ket-qua/2026-12-22-vong14-B || exit 0
           git commit -qm "Actions: ${{ matrix.tag }} sau chang $CHANG (run ${{ github.run_id }})" || exit 0
-          for i in 1 2 3 4 5; do (git pull -q --rebase -X theirs || git rebase --abort) && git push -q && break; sleep $((3*i)); done
+          for i in 1 2 3 4 5 6 7 8 9 10; do (git pull -q --rebase -X theirs || git rebase --abort) && git push -q && break; sleep $((3*i + RANDOM % 20)); done
   c7:
     needs: [doc-ca, c6]
     if: "!cancelled() && needs.doc-ca.result == 'success'"
@@ -606,7 +603,7 @@ jobs:
         uses: actions/download-artifact@v4
         continue-on-error: true
         with:
-          name: ck11d-${{ matrix.tag }}
+          name: ck14B-${{ matrix.tag }}
           path: truoc
       - name: Chay
         working-directory: code
@@ -647,9 +644,8 @@ jobs:
             sed -i "s/damage_${M}_ell${E//./\\.}\.h5/$tag.h5/g" $tag.xdmf
             python3 measure_kink.py $tag.xdmf --ell $E --dmin 0.2 --x0 0.60 --ve > goc_$tag.txt 2>&1 || true
           fi
-          D=../ket-qua/2026-11-24-vong11-D; mkdir -p $D/truong
+          D=../ket-qua/2026-12-22-vong14-B; mkdir -p $D
           cp -f $f $D/; [ -s goc_$tag.txt ] && cp -f goc_$tag.txt $D/ || true
-          [ -s $tag.h5 ] && cp -f $tag.h5 $tag.xdmf $D/truong/ || true
           ls loaddisp_*$tag*.txt >/dev/null 2>&1 && cp -f loaddisp_*$tag*.txt $D/ || true
           if [ -d B_$tag ]; then python3 nen_B.py B_$tag || true; mkdir -p $D/B_$tag; cp -f B_$tag/*.txt B_$tag/*.npz $D/B_$tag/ 2>/dev/null || true; fi
           mkdir -p ../ckout && [ -d $ck ] && cp -r $ck $f ../ckout/ || true
@@ -659,7 +655,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: ck11d-${{ matrix.tag }}
+          name: ck14B-${{ matrix.tag }}
           path: ckout/
           overwrite: true
           retention-days: 7
@@ -668,9 +664,9 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add ket-qua/2026-11-24-vong11-D || exit 0
+          git add ket-qua/2026-12-22-vong14-B || exit 0
           git commit -qm "Actions: ${{ matrix.tag }} sau chang $CHANG (run ${{ github.run_id }})" || exit 0
-          for i in 1 2 3 4 5; do (git pull -q --rebase -X theirs || git rebase --abort) && git push -q && break; sleep $((3*i)); done
+          for i in 1 2 3 4 5 6 7 8 9 10; do (git pull -q --rebase -X theirs || git rebase --abort) && git push -q && break; sleep $((3*i + RANDOM % 20)); done
   c8:
     needs: [doc-ca, c7]
     if: "!cancelled() && needs.doc-ca.result == 'success'"
@@ -695,7 +691,7 @@ jobs:
         uses: actions/download-artifact@v4
         continue-on-error: true
         with:
-          name: ck11d-${{ matrix.tag }}
+          name: ck14B-${{ matrix.tag }}
           path: truoc
       - name: Chay
         working-directory: code
@@ -736,9 +732,8 @@ jobs:
             sed -i "s/damage_${M}_ell${E//./\\.}\.h5/$tag.h5/g" $tag.xdmf
             python3 measure_kink.py $tag.xdmf --ell $E --dmin 0.2 --x0 0.60 --ve > goc_$tag.txt 2>&1 || true
           fi
-          D=../ket-qua/2026-11-24-vong11-D; mkdir -p $D/truong
+          D=../ket-qua/2026-12-22-vong14-B; mkdir -p $D
           cp -f $f $D/; [ -s goc_$tag.txt ] && cp -f goc_$tag.txt $D/ || true
-          [ -s $tag.h5 ] && cp -f $tag.h5 $tag.xdmf $D/truong/ || true
           ls loaddisp_*$tag*.txt >/dev/null 2>&1 && cp -f loaddisp_*$tag*.txt $D/ || true
           if [ -d B_$tag ]; then python3 nen_B.py B_$tag || true; mkdir -p $D/B_$tag; cp -f B_$tag/*.txt B_$tag/*.npz $D/B_$tag/ 2>/dev/null || true; fi
           mkdir -p ../ckout && [ -d $ck ] && cp -r $ck $f ../ckout/ || true
@@ -748,7 +743,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: ck11d-${{ matrix.tag }}
+          name: ck14B-${{ matrix.tag }}
           path: ckout/
           overwrite: true
           retention-days: 7
@@ -757,7 +752,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add ket-qua/2026-11-24-vong11-D || exit 0
+          git add ket-qua/2026-12-22-vong14-B || exit 0
           git commit -qm "Actions: ${{ matrix.tag }} sau chang $CHANG (run ${{ github.run_id }})" || exit 0
-          for i in 1 2 3 4 5; do (git pull -q --rebase -X theirs || git rebase --abort) && git push -q && break; sleep $((3*i)); done
+          for i in 1 2 3 4 5 6 7 8 9 10; do (git pull -q --rebase -X theirs || git rebase --abort) && git push -q && break; sleep $((3*i + RANDOM % 20)); done
 

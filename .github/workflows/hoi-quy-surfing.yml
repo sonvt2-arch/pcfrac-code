@@ -1,8 +1,8 @@
 name: Hoi quy surfing (vong 12-G)
 
-# Vong 12-G (10/12/2026): them --load surfing tren nhanh vong12-G-surfing.  Hoi quy ma CU (1980d25)
-# vs MOI (nhanh), 1 nhan, SENT amor nx200 khe hinh hoc 40 buoc, dg0 / cg1nmax / quad; so tung byte
-# loaddisp va H-INVARIANT.  Kem thu khoi surfing dg0 15 buoc voi 1 va 2 nhan.
+# VONG 14-B (22/12/2026), tren nhanh claude/v14-b-surfing-d: dung lai tep nay (chi dispatch duoc tep co tren
+# main) de hoi quy co --do-D / --refine-box: ma main CU vs nhanh, khong co => trung tung byte; co --do-D =>
+# loaddisp van trung, so sach nang luong khep (rc), 1 nhan = 4 nhan; thu khoi bay cach luu va luoi hop.
 
 on:
   workflow_dispatch:
@@ -10,11 +10,11 @@ on:
       ref:
         description: "nhanh/commit ma moi"
         required: false
-        default: "vong12-G-surfing"
+        default: "claude/v14-b-surfing-d"
       cu:
         description: "commit ma cu"
         required: false
-        default: "1980d25ca98e12a1594f8dbc43563941ce84d8a6"
+        default: "466e615"
       thu:
         description: "thu muc con ket qua"
         required: false
@@ -27,7 +27,7 @@ jobs:
   hoi-quy:
     runs-on: ubuntu-latest
     container: dolfinx/dolfinx:v0.11.0
-    timeout-minutes: 300
+    timeout-minutes: 340
     defaults:
       run:
         shell: bash
@@ -37,47 +37,90 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - name: Hoi quy cu / moi + thu khoi
+      - name: Hoi quy cu / moi + thu khoi --do-D
         working-directory: code
         run: |
           set +e
           git config --global --add safe.directory "$GITHUB_WORKSPACE"
-          git fetch -q origin ${{ inputs.ref }}
           git show ${{ inputs.cu }}:code/benchmark_A.py > benchmark_A_cu.py
-          git show FETCH_HEAD:code/benchmark_A.py > benchmark_A_moi.py
-          D=../ket-qua/2026-12-10-vong12-G/${{ inputs.thu }}; mkdir -p $D
-          echo "=== CU = ${{ inputs.cu }}  MOI = $(git rev-parse FETCH_HEAD)" | tee $D/ket-luan.txt
-          echo "=== MAY: $(nproc) nhan; $(grep -m1 "model name" /proc/cpuinfo | cut -d: -f2)" | tee -a $D/ket-luan.txt
-          M="--model AT2 --ell 0.01 --nx 200 --grip clamp --split amor --sharpnotch --E 210000 --nu 0.3 --Gc 2.7 --n1 100 --u1 0.001 --load tension --steps 40 --umax 0.008 --notch geom"
-          for c in dg0 cg1nmax quad; do
-            for n in cu moi; do
-              T=HS_${c}_$n
-              mpirun -n 1 python3 -u benchmark_A_$n.py $M --hspace $c --out $T > $D/A_$T.log 2>&1
-              echo "--- $T EXIT=$?" | tee -a $D/ket-luan.txt
-              cp -f loaddisp_$T.txt $D/
-            done
-            cd $D; B=HS_${c}
-            if cmp -s loaddisp_${B}_cu.txt loaddisp_${B}_moi.txt && \
-               diff <(grep H-INVARIANT A_${B}_cu.log) <(grep H-INVARIANT A_${B}_moi.log) >/dev/null && \
-               [ -n "$(grep H-INVARIANT A_${B}_cu.log)" ]; then
-              echo "$B: cu vs moi: TRUNG TUNG BYTE (loaddisp va H-INVARIANT)" | tee -a ket-luan.txt
+          D=../ket-qua/2026-12-22-vong14-B/${{ inputs.thu }}; mkdir -p $D
+          K=$D/ket-luan.txt
+          echo "=== CU = ${{ inputs.cu }}  MOI = $(git rev-parse HEAD)" | tee $K
+          B="--model AT2 --ell 0.01 --grip clamp --split amor --sharpnotch --E 210000 --nu 0.3 --Gc 2.7 --notch geom"
+          M="$B --nx 200 --n1 100 --u1 0.001 --load tension --steps 40 --umax 0.008"
+          P="$B --nx 100 --n1 20 --u1 0.004 --load tension --steps 40 --umax 0.008"
+          S="$B --nx 200 --n1 100 --u1 0.001 --load surfing --steps 15 --umax 0.008"
+          chay(){ # ten, so-nhan, tep-ma, tham so...
+            local T=$1 n=$2 py=$3; shift 3
+            mpirun -n $n python3 -u $py "$@" --out $T > $D/A_$T.log 2>&1
+            echo "--- $T EXIT=$? $(date -u +%T)" | tee -a $K
+            cp -f loaddisp_$T.txt $D/
+          }
+          so(){ # a b: so loaddisp va H-INVARIANT
+            if cmp -s $D/loaddisp_$1.txt $D/loaddisp_$2.txt && \
+               [ -n "$(grep H-INVARIANT $D/A_$1.log)" ] && \
+               diff <(grep H-INVARIANT $D/A_$1.log) <(grep H-INVARIANT $D/A_$2.log) >/dev/null; then
+              echo "$1 vs $2: TRUNG TUNG BYTE" | tee -a $K
             else
-              echo "$B: cu vs moi: KHAC" | tee -a ket-luan.txt
+              echo "$1 vs $2: KHAC" | tee -a $K
             fi
-            cd - >/dev/null
+          }
+          for c in dg0 cg1nmax quad; do
+            chay ${c}_cu 1 benchmark_A_cu.py $M --hspace $c
+            chay ${c}_moi 1 benchmark_A.py $M --hspace $c
+            chay ${c}_D 1 benchmark_A.py $M --hspace $c --do-D
+            so ${c}_cu ${c}_moi; so ${c}_cu ${c}_D
           done
-          S="--model AT2 --ell 0.01 --nx 200 --split amor --E 210000 --nu 0.3 --Gc 2.7 --load surfing --steps 15 --notch geom --hspace dg0"
-          for np_ in 1 2; do
-            T=HS_surf_khoi_n$np_
-            timeout 60m mpirun -n $np_ python3 -u benchmark_A_moi.py $S --out $T > $D/A_$T.log 2>&1
-            echo "--- $T EXIT=$?" | tee -a $D/ket-luan.txt; cp -f loaddisp_$T.txt $D/ 2>/dev/null
-            grep -h "TAI: --load surfing\|SURF step" $D/A_$T.log | tee -a $D/ket-luan.txt
+          chay S_cu 1 benchmark_A_cu.py $S --hspace dg0
+          chay S_moi 1 benchmark_A.py $S --hspace dg0
+          chay S_D 1 benchmark_A.py $S --hspace dg0 --do-D
+          chay S_D4 4 benchmark_A.py $S --hspace dg0 --do-D
+          so S_cu S_moi; so S_cu S_D
+          for c in dg0 quad cg1 cg1nmax cg1nmean cg1l2 cg1avg; do
+            chay P_$c 4 benchmark_A.py $P --hspace $c --do-D
           done
+          for c in dg0 cg1nmax; do
+            chay H_$c 4 benchmark_A.py $S --hspace $c --do-D --refine-box 0.46,0.72,0.04 --refine-levels 1 --surf-g 1.125
+          done
+          python3 - "$D" <<'PY' | tee -a $K
+          import glob, os, re, sys
+          D = sys.argv[1]
+          def dod(f):
+              out = {}
+              for s in open(f, errors="replace"):
+                  if s.startswith("  DOD step"):
+                      v = dict(re.findall(r"(\w+) = (\S+)", s))
+                      out[int(s.split()[2])] = {k: float(x) for k, x in v.items()}
+              return out
+          for f in sorted(glob.glob(D + "/A_*.log")):
+              L = dod(f)
+              if not L:
+                  continue
+              last = L[max(L)]
+              W = max(abs(v["cW"]) for v in L.values())
+              rc = max(abs(v["rc"]) for v in L.values()) / W
+              tag = os.path.basename(f)[2:-4]
+              msg = (f"{tag}: buoc {max(L)}  |rc|/W = {rc:.2e}  {'DAT' if rc < 1e-8 else 'KHONG DAT'}  "
+                     f"W = {last['cW']:.5e}  Dluu = {last['cDluu']:.5e}  Dtach = {last['cDtach']:.5e}  "
+                     f"R = {last['cR']:.5e}  r = {last['cr']:.5e}  rho = {last['crho']:.2e}  kappa = {last['ckappa']:.2e}")
+              if "surfing" not in open(f).read(4000):
+                  h = [l.split() for l in open(f"{D}/loaddisp_{tag}.txt") if l[0] != "#"]
+                  u0 = F0 = T = 0.0
+                  for row in h:
+                      u1, F1 = float(row[0]), float(row[1]); T += 0.5 * (F0 + F1) * (u1 - u0); u0, F0 = u1, F1
+                  msg += f"  W_loaddisp/W = {T / last['cW']:.6f}"
+              print(msg)
+          a, b = dod(D + "/A_S_D.log"), dod(D + "/A_S_D4.log")
+          W = max(abs(v["cW"]) for v in a.values())
+          e = max(abs(a[n][k] - b[n][k]) for n in a for k in ("cW", "cDluu", "cDtach", "cR", "cr")) / W
+          print(f"1 nhan vs 4 nhan: lech toi da / W = {e:.2e}  {'DAT' if e < 1e-4 else 'KHONG DAT'}")
+          PY
+          for t in S_D H_dg0 H_cg1nmax; do echo "$t: $(grep 'SURF step   1 ' $D/A_$t.log)" | tee -a $K; done
       - name: Commit
         if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add ket-qua/2026-12-10-vong12-G || exit 0
-          git commit -qm "Actions: hoi quy surfing (run ${{ github.run_id }})" || exit 0
+          git add ket-qua/2026-12-22-vong14-B || exit 0
+          git commit -qm "Actions: hoi quy vong 14-B (run ${{ github.run_id }})" || exit 0
           for i in 1 2 3 4 5; do (git pull -q --rebase -X theirs || git rebase --abort) && git push -q && break; sleep $((3*i)); done
