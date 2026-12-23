@@ -261,3 +261,60 @@ model=AT2  ell=0.01 mm  nx=200  h=0.0050 mm  h/ell=0.50
 [0]PETSC ERROR: ------------------------------------------------------------------------
 [0]PETSC ERROR: Caught signal number 15 Terminate: Some process (or the batch system) has told this process to end
 === EXIT=124 2026-12-23T00:21:09Z
+=== CHANG 3 2026-12-23T00:59:44Z --resume (GitHub Actions)
+=== MAY: 4 nhan;  AMD EPYC 7763 64-Core Processor
+  w_c = 2Gc/ft = 1.54286 mm ; elastic limit = 1.667e-05 mm (92571x smaller)
+  ramp: 100 fine steps to 1.000e-03 (step 1.00e-05), then 1 steps to 8.000e-03 (step 7.00e-03)
+model=AT2  ell=0.01 mm  nx=200  h=0.0050 mm  h/ell=0.50
+  KHIA: --notch geom  khe hinh hoc, 126 nut nhan doi tren y = 0.5, x < 0.5; khong dat d = 1
+  HOP MIN: --refine-box 0.46,0.72,0.04 --refine-levels 2  Nx = 360  Ny = 252  h min = 1.250000e-03  h tho = 5.000000e-03
+  PHAN HOACH: --phanhoach mac-dinh --xao 0  nhan = 4  o so huu/ghost = [22533, 22579, 23067, 22541]/[309, 304, 184, 184]  thieu = 0  crc = 22318af0  cot qua y=0.5 khac nhan = 172/200
+  LUOI: --cell quad  (tu giac Q1)  so phan tu = 90720  so dinh = 91459
+  NHIEU LUOI: --jitter 0 --seed 0   (tat)
+  KHONG GIAN H: --hspace quad   (H tai diem cau phuong, bac 2)
+  PHEP TACH NANG LUONG: --split amor
+  TAI: --load surfing  K_ap = 8.136456e+02  (K^2/E' = 1.062500 Gc)  da = 2.500000e-03 mm/buoc  nr = 10  kappa = 1.8000  E' = 2.307692e+05
+  DIEU KIEN NGAM: --grip clamp  (u_x = 0 tren ca hai canh)
+  NOTCH DOFS (nhan 0, cuc bo) = 0   --notch geom
+  damage threshold H_crit = 1.3500e+02 ; ft^2/(2E) = 2.9167e-05
+  RESUME: chay tiep tu buoc 73 (diem kiem buoc 72)
+  SURF step  73  xc = 0.657500  xt = 0.632500  K/Kap = 1.0000  J = 2.930991e+00  J/Gc = 1.085552  J2/Gc = 1.068302  J/Gceff = 0.868442  Gs = 4.516082e-01
+  DOD step  73  Eel = 6.9662454088e-01  Es = 4.5160822930e-01  W1 = 5.9337133116e-03  rho = -2.4501121208e-11  Au = 3.0604110391e-05  Ad = 1.6986029412e-05  D = 4.0707410743e-04  Dluu = 4.0709271579e-04  Dtach = -1.8608361782e-08  dE = 6.2931972548e-03  r = -2.4495783006e-11  Dbuoc = 6.5691895426e-04  Wt = 5.8869436393e-03  rc = 5.338e-15  minDluu = 5.637e-07  minAd = 4.608e-09  cW1 = 1.2216337168e+00  crho = -6.3227390828e-09  cAu = 8.3551707954e-02  cAd = 1.0201587174e-02  cD = 2.0352354821e-02  cDluu = 2.0390448492e-02  cDtach = -3.8093670645e-05  cdE = 1.1482327702e+00  cr = -6.3228313600e-09  cDbuoc = 4.5031626628e-01  cWt = 1.1425887066e+00
+  step  73  u = 6.575e-01  F =   2.9310  d_tip = 1.000  a = 0.1673  H/Hc =  9906.82  stagg = 200  SNES=-5
+  SURF step  74  xc = 0.660000  xt = 0.635000  K/Kap = 1.0000  J = 2.930851e+00  J/Gc = 1.085500  J2/Gc = 1.068277  J/Gceff = 0.868400  Gs = 4.594864e-01
+  DOD step  74  Eel = 6.9502917177e-01  Es = 4.5948641579e-01  W1 = 5.9232848894e-03  rho = -2.7655419776e-11  Au = 3.0586067542e-05  Ad = 1.6982157580e-05  D = 4.0710074218e-04  Dluu = 4.0711870676e-04  Dtach = -1.7964583891e-08  dE = 6.2828173788e-03  r = -2.7668618265e-11  Dbuoc = 6.5694632192e-04  Wt = 5.8765239126e-03  rc = -1.320e-14  minDluu = 5.675e-07  minAd = 4.667e-09  cW1 = 1.2275570017e+00  crho = -6.3503945025e-09  cAu = 8.3582294022e-02  cAd = 1.0218569332e-02  cD = 2.0759455563e-02  cDluu = 2.0797567199e-02  cDtach = -3.8111635229e-05  cdE = 1.1545155876e+00  cr = -6.3504999783e-09  cDbuoc = 4.5097321260e-01  cWt = 1.1484652305e+00
+  step  74  u = 6.600e-01  F =   2.9309  d_tip = 1.000  a = 0.1702  H/Hc = 10132.22  stagg = 200  SNES=-5
+  SURF step  75  xc = 0.662500  xt = 0.637500  K/Kap = 1.0000  J = 2.930728e+00  J/Gc = 1.085455  J2/Gc = 1.068255  J/Gceff = 0.868364  Gs = 4.673639e-01
+  DOD step  75  Eel = 6.9342408934e-01  Es = 4.6736387500e-01  W1 = 5.9127830072e-03  rho = -2.5887803873e-11  Au = 3.0568919079e-05  Ad = 1.6979322313e-05  D = 4.0714204357e-04  Dluu = 4.0715939450e-04  Dtach = -1.7350934534e-08  dE = 6.2723767835e-03  r = -2.5889132851e-11  Dbuoc = 6.5701254152e-04  Wt = 5.8660293989e-03  rc = -1.329e-15  minDluu = 5.711e-07  minAd = 4.725e-09  cW1 = 1.2334697847e+00  crho = -6.3762823064e-09  cAu = 8.3612862941e-02  cAd = 1.0235548654e-02  cD = 2.1166597607e-02  cDluu = 2.1204726593e-02  cDtach = -3.8128986164e-05  cdE = 1.1607879643e+00  cr = -6.3763891112e-09  cDbuoc = 4.5163022514e-01  cWt = 1.1543312599e+00
+  step  75  u = 6.625e-01  F =   2.9307  d_tip = 1.000  a = 0.1731  H/Hc = 10357.41  stagg = 200  SNES=-5
+  SURF step  76  xc = 0.665000  xt = 0.640000  K/Kap = 1.0000  J = 2.930613e+00  J/Gc = 1.085412  J2/Gc = 1.068233  J/Gceff = 0.868330  Gs = 4.752412e-01
+  DOD step  76  Eel = 6.9180869792e-01  Es = 4.7524115681e-01  W1 = 5.9022043464e-03  rho = -2.4917031328e-11  Au = 3.0556171734e-05  Ad = 1.6981388085e-05  D = 4.0722363135e-04  Dluu = 4.0724039699e-04  Dtach = -1.6765636543e-08  dE = 6.2618903931e-03  r = -2.4912579812e-11  Dbuoc = 6.5716987004e-04  Wt = 5.8554556190e-03  rc = 4.452e-15  minDluu = 5.745e-07  minAd = 4.779e-09  cW1 = 1.2393719890e+00  crho = -6.4011993377e-09  cAu = 8.3643419113e-02  cAd = 1.0252530042e-02  cD = 2.1573821238e-02  cDluu = 2.1611966990e-02  cDtach = -3.8145751800e-05  cdE = 1.1670498547e+00  cr = -6.4013016910e-09  cDbuoc = 4.5228739501e-01  cWt = 1.1601867155e+00
+  step  76  u = 6.650e-01  F =   2.9306  d_tip = 1.000  a = 0.1760  H/Hc = 10582.42  stagg = 200  SNES=-5
+  SURF step  77  xc = 0.667500  xt = 0.642500  K/Kap = 1.0000  J = 2.930513e+00  J/Gc = 1.085375  J2/Gc = 1.068212  J/Gceff = 0.868300  Gs = 4.831182e-01
+  DOD step  77  Eel = 6.9018302169e-01  Es = 4.8311815252e-01  W1 = 5.8915432497e-03  rho = -2.6616813083e-11  Au = 3.0542846247e-05  Ad = 1.6982947812e-05  D = 4.0730204618e-04  Dluu = 4.0731825256e-04  Dtach = -1.6206380394e-08  dE = 6.2513194752e-03  r = -2.6618143453e-11  Dbuoc = 6.5731990886e-04  Wt = 5.8447995383e-03  rc = -1.330e-15  minDluu = 5.778e-07  minAd = 4.831e-09  cW1 = 1.2452635323e+00  crho = -6.4278161508e-09  cAu = 8.3673961959e-02  cAd = 1.0269512990e-02  cD = 2.1981123285e-02  cDluu = 2.2019285243e-02  cDtach = -3.8161958180e-05  cdE = 1.1733011742e+00  cr = -6.4279198344e-09  cDbuoc = 4.5294471492e-01  cWt = 1.1660315150e+00
+  step  77  u = 6.675e-01  F =   2.9305  d_tip = 1.000  a = 0.1789  H/Hc = 10807.25  stagg = 200  SNES=-5
+  SURF step  78  xc = 0.670000  xt = 0.645000  K/Kap = 1.0000  J = 2.930421e+00  J/Gc = 1.085341  J2/Gc = 1.068191  J/Gceff = 0.868273  Gs = 4.909948e-01
+  DOD step  78  Eel = 6.8854700407e-01  Es = 4.9099483458e-01  W1 = 5.8807992915e-03  rho = -2.5705487276e-11  Au = 3.0528718370e-05  Ad = 1.6983741038e-05  D = 4.0737764145e-04  Dluu = 4.0739331316e-04  Dtach = -1.5671710363e-08  dE = 6.2406644478e-03  r = -2.5703720402e-11  Dbuoc = 6.5746746757e-04  Wt = 5.8340603956e-03  rc = 1.767e-15  minDluu = 5.809e-07  minAd = 4.881e-09  cW1 = 1.2511443316e+00  crho = -6.4535216381e-09  cAu = 8.3704490677e-02  cAd = 1.0286496731e-02  cD = 2.2388500926e-02  cDluu = 2.2426678556e-02  cDtach = -3.8177629891e-05  cdE = 1.1795418387e+00  cr = -6.4536235548e-09  cDbuoc = 4.5360218239e-01  cWt = 1.1718655754e+00
+  step  78  u = 6.700e-01  F =   2.9304  d_tip = 1.000  a = 0.1818  H/Hc = 11031.90  stagg = 200  SNES=-5
+  SURF step  79  xc = 0.672500  xt = 0.647500  K/Kap = 1.0000  J = 2.930340e+00  J/Gc = 1.085311  J2/Gc = 1.068171  J/Gceff = 0.868249  Gs = 4.988711e-01
+  DOD step  79  Eel = 6.8690065492e-01  Es = 4.9887110759e-01  W1 = 5.8699713575e-03  rho = -2.6508238174e-11  Au = 3.0514048471e-05  Ad = 1.6984043570e-05  D = 4.0745061924e-04  Dluu = 4.0746547271e-04  Dtach = -1.4853462031e-08  dE = 6.2299238582e-03  r = -2.6507679732e-11  Dbuoc = 6.5761696439e-04  Wt = 5.8232372892e-03  rc = 5.584e-16  minDluu = 5.838e-07  minAd = 4.928e-09  cW1 = 1.2570143029e+00  crho = -6.4800298763e-09  cAu = 8.3735004726e-02  cAd = 1.0303480774e-02  cD = 2.2795951545e-02  cDluu = 2.2834144029e-02  cDtach = -3.8192483353e-05  cdE = 1.1857717625e+00  cr = -6.4801312346e-09  cDbuoc = 4.5425979936e-01  cWt = 1.1776888127e+00
+  step  79  u = 6.725e-01  F =   2.9303  d_tip = 1.000  a = 0.1848  H/Hc = 11256.37  stagg = 200  SNES=-5
+  SURF step  80  xc = 0.675000  xt = 0.650000  K/Kap = 1.0000  J = 2.930267e+00  J/Gc = 1.085284  J2/Gc = 1.068152  J/Gceff = 0.868227  Gs = 5.067459e-01
+  DOD step  80  Eel = 6.8524493905e-01  Es = 5.0674589273e-01  W1 = 5.8590587668e-03  rho = -2.5990376313e-11  Au = 3.0496585020e-05  Ad = 1.6980449980e-05  D = 4.0748756047e-04  Dluu = 4.0750018215e-04  Dtach = -1.2621680702e-08  dE = 6.2190692663e-03  r = -2.5989717323e-11  Dbuoc = 6.5769097904e-04  Wt = 5.8123333472e-03  rc = 6.590e-16  minDluu = 5.866e-07  minAd = 4.972e-09  cW1 = 1.2628733617e+00  crho = -6.5060202526e-09  cAu = 8.3765501311e-02  cAd = 1.0320461224e-02  cD = 2.3203439106e-02  cDluu = 2.3241644211e-02  cDtach = -3.8205105034e-05  cdE = 1.1919908318e+00  cr = -6.5061209519e-09  cDbuoc = 4.5491749033e-01  cWt = 1.1835011461e+00
+  step  80  u = 6.750e-01  F =   2.9303  d_tip = 1.000  a = 0.1877  H/Hc = 11480.64  stagg = 200  SNES=-5
+
+============================================================
+  model AT2   ell = 0.01 mm
+  PEAK LOAD = 3.5824 N/mm   at step 45 of 80
+  nominal peak stress = 3.5824 MPa   (f_t = 3.5 MPa)
+  expected for a half-ligament notch: 1.750 MPa
+  final load = 81.8 % of peak ; final d ahead of the tip = 1.000 ; crack extension = 0.1877 mm (18.8 ell)
+  *** NOT A FRACTURE PEAK: the load never fell below 60 % of
+      its maximum, or no crack ran (d stayed under 0.5 and the
+      crack grew less than 2 ell).  The maximum above is a
+      plateau value, which is noise.
+      Raise --umax above 0.0080 mm (w_c = 1.54286).
+  *** 77 of 80 steps had a failed damage solve
+  wrote loaddisp_S14_quad_hl8_n4.txt
+============================================================
+=== EXIT=0 2026-12-23T03:55:25Z
