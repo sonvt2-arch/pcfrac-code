@@ -113,3 +113,41 @@ model=AT2  ell=0.01 mm  nx=200  h=0.0050 mm  h/ell=0.50
 [0]PETSC ERROR: to get more information on the crash.
 Abort(59) on node 0 (rank 0 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 59) - process 0
 === EXIT=124 2026-12-23T04:59:10Z
+=== CHANG 2 2026-12-23T05:02:46Z --resume (GitHub Actions)
+=== MAY: 4 nhan;  AMD EPYC 9V74 80-Core Processor
+  w_c = 2Gc/ft = 1.54286 mm ; elastic limit = 1.667e-05 mm (92571x smaller)
+  ramp: 100 fine steps to 1.000e-03 (step 1.00e-05), then 1 steps to 8.000e-03 (step 7.00e-03)
+model=AT2  ell=0.01 mm  nx=200  h=0.0050 mm  h/ell=0.50
+  KHIA: --notch geom  khe hinh hoc, 164 nut nhan doi tren y = 0.5, x < 0.5; khong dat d = 1
+  HOP MIN: --refine-box 0.46,0.80,0.04 --refine-levels 3  Nx = 692  Ny = 328  h min = 6.250000e-04  h tho = 5.000000e-03
+  PHAN HOACH: --phanhoach mac-dinh --xao 0  nhan = 4  o so huu/ghost = [55881, 57617, 56739, 56739]/[366, 336, 330, 665]  thieu = 0  crc = 083995c4  cot qua y=0.5 khac nhan = 101/200
+  LUOI: --cell quad  (tu giac Q1)  so phan tu = 226976  so dinh = 228161
+  NHIEU LUOI: --jitter 0 --seed 0   (tat)
+  KHONG GIAN H: --hspace cg1nmax   (psi+ tai nut cua TUNG phan tu ke, max qua phan tu, H = max tung nut)
+  PHEP TACH NANG LUONG: --split amor
+  TAI: --load surfing  K_ap = 8.015910e+02  (K^2/E' = 1.031250 Gc)  da = 2.500000e-03 mm/buoc  nr = 10  kappa = 1.8000  E' = 2.307692e+05
+  DIEU KIEN NGAM: --grip clamp  (u_x = 0 tren ca hai canh)
+  NOTCH DOFS (nhan 0, cuc bo) = 0   --notch geom
+  damage threshold H_crit = 1.3500e+02 ; ft^2/(2E) = 2.9167e-05
+  RESUME: thu tu bac tu do khac, anh xa lai theo toa do
+  RESUME: chay tiep tu buoc 31 (diem kiem buoc 30)
+  SURF step  31  xc = 0.552500  xt = 0.565000  K/Kap = 1.0000  J = 2.525659e+00  J/Gc = 0.935429  J2/Gc = 0.923379  J/Gceff = 0.748344  Gs = 2.361366e-01
+  DOD step  31  Eel = 6.3227079298e-01  Es = 2.3613659560e-01  W1 = 5.5127488836e-03  rho = 3.3213043275e-11  Au = 3.7929132252e-04  Ad = 6.3110751474e-04  D = 8.6925302961e-03  Dluu = 8.6925313645e-03  Dtach = -1.0683384588e-09  dE = 1.3194880376e-02  r = 3.3218271883e-11  Dbuoc = 1.0945935340e+00  Wt = 5.3490709638e-03  rc = 5.229e-15  minDluu = 2.307e-05  minAd = 8.192e-07  cW1 = 9.1476041658e-01  crho = 2.2773591673e-09  cAu = 7.8589855841e-02  cAd = 1.0982992486e-02  cD = 4.3219818054e-02  cDluu = 4.3232360570e-02  cDtach = -1.2542516058e-05  cdE = 8.6840738858e-01  cr = 2.2773654230e-09  cDbuoc = 2.2134785808e+01  cWt = 8.3950193122e-01
+  step  31  u = 5.525e-01  F =   2.5257  d_tip = 1.000  a = 0.0875  H/Hc = 12355.11  stagg = 200  SNES=-5
+  SURF step  32  xc = 0.555000  xt = 0.571250  K/Kap = 1.0000  J = 2.492668e+00  J/Gc = 0.923210  J2/Gc = 0.910892  J/Gceff = 0.738568  Gs = 2.558663e-01
+  DOD step  32  Eel = 6.2167970015e-01  Es = 2.5586626471e-01  W1 = 5.2581933480e-03  rho = 2.9052295114e-11  Au = 9.0527266101e-05  Ad = 1.3934424127e-04  D = 4.1102544095e-03  Dluu = 4.1102546077e-03  Dtach = -1.9817969583e-10  dE = 9.1385762792e-03  r = 2.9053131428e-11  Dbuoc = 1.2525600036e-01  Wt = 5.1768485537e-03  rc = 8.363e-16  minDluu = 1.173e-05  minAd = 2.116e-07  cW1 = 9.2001860992e-01  crho = 2.3064114624e-09  cAu = 7.8680383107e-02  cAd = 1.1122336727e-02  cD = 4.7330072464e-02  cDluu = 4.7342615178e-02  cDtach = -1.2542714238e-05  cdE = 8.7754596486e-01  cr = 2.3064185544e-09  cDbuoc = 2.2260041808e+01  cWt = 8.4467877977e-01
+  step  32  u = 5.550e-01  F =   2.4927  d_tip = 1.000  a = 0.0948  H/Hc = 13971.35  stagg = 200  SNES=-5
+  SURF step  33  xc = 0.557500  xt = 0.575625  K/Kap = 1.0000  J = 2.480071e+00  J/Gc = 0.918545  J2/Gc = 0.906247  J/Gceff = 0.734836  Gs = 2.683050e-01
+  DOD step  33  Eel = 6.1691637611e-01  Es = 2.6830496554e-01  W1 = 5.1684957419e-03  rho = 2.9299994922e-11  Au = 4.3923837175e-05  Ad = 5.6106041068e-05  D = 2.6069108948e-03  Dluu = 2.6069109755e-03  Dtach = -8.0675844955e-11  dE = 7.6753767878e-03  r = 2.9290514458e-11  Dbuoc = 3.2490399780e-02  Wt = 5.1125278112e-03  rc = -9.480e-15  minDluu = 6.496e-06  minAd = 6.484e-08  cW1 = 9.2518710567e-01  crho = 2.3357114573e-09  cAu = 7.8724306944e-02  cAd = 1.1178442769e-02  cD = 4.9936983358e-02  cDluu = 4.9949526153e-02  cDtach = -1.2542794914e-05  cdE = 8.8522134165e-01  cr = 2.3357090689e-09  cDbuoc = 2.2292532208e+01  cWt = 8.4979130758e-01
+  step  33  u = 5.575e-01  F =   2.4801  d_tip = 1.000  a = 0.0994  H/Hc = 14988.80  stagg = 200  SNES=-5
+  SURF step  34  xc = 0.560000  xt = 0.578750  K/Kap = 1.0000  J = 2.474464e+00  J/Gc = 0.916468  J2/Gc = 0.904083  J/Gceff = 0.733174  Gs = 2.781379e-01
+  DOD step  34  Eel = 6.1421050932e-01  Es = 2.7813786301e-01  W1 = 5.1294798032e-03  rho = 2.7839218586e-11  Au = 3.2375116024e-05  Ad = 3.5436188750e-05  D = 2.0653621642e-03  Dluu = 2.0653622107e-03  Dtach = -4.6484462743e-11  dE = 7.1270306905e-03  r = 2.7829480907e-11  Dbuoc = 1.6418099312e-02  Wt = 5.0825135632e-03  rc = -9.738e-15  minDluu = 5.020e-06  minAd = 3.877e-08  cW1 = 9.3031658547e-01  crho = 2.3635506759e-09  cAu = 7.8756682060e-02  cAd = 1.1213878957e-02  cD = 5.2002345523e-02  cDluu = 5.2014888364e-02  cDtach = -1.2542841398e-05  cdE = 8.9234837234e-01  cr = 2.3635385498e-09  cDbuoc = 2.2308950307e+01  cWt = 8.5487382115e-01
+  step  34  u = 5.600e-01  F =   2.4745  d_tip = 1.000  a = 0.1030  H/Hc = 15798.60  stagg = 200  SNES=-5
+[0]PETSC ERROR: ------------------------------------------------------------------------
+[0]PETSC ERROR: Caught signal number 15 Terminate: Some process (or the batch system) has told this process to end
+[0]PETSC ERROR: Try option -start_in_debugger or -on_error_attach_debugger
+[0]PETSC ERROR: or see https://petsc.org/release/faq/#valgrind and https://petsc.org/release/faq/
+[0]PETSC ERROR: configure using --with-debugging=yes, recompile, link, and run 
+[0]PETSC ERROR: to get more information on the crash.
+Abort(59) on node 0 (rank 0 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 59) - process 0
+=== EXIT=124 2026-12-23T10:22:46Z
