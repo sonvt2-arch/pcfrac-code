@@ -1197,3 +1197,44 @@ model=AT2  ell=0.01 mm  nx=400  h=0.0025 mm  h/ell=0.25
 [0]PETSC ERROR: to get more information on the crash.
 Abort(59) on node 0 (rank 0 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 59) - process 0
 === EXIT=124 2026-12-23T10:24:15Z
+=== CHANG 5 2026-12-23T10:26:59Z --resume (GitHub Actions)
+=== MAY: 4 nhan;  AMD EPYC 7763 64-Core Processor
+  w_c = 2Gc/ft = 1.54286 mm ; elastic limit = 1.667e-05 mm (92571x smaller)
+  ramp: 100 fine steps to 1.000e-03 (step 1.00e-05), then 700 steps to 8.000e-03 (step 1.00e-05)
+model=AT2  ell=0.01 mm  nx=400  h=0.0025 mm  h/ell=0.25
+  KHIA: --notch geom  khe hinh hoc, 200 nut nhan doi tren y = 0.5, x < 0.5 (ban sao y + 1e-08); khong dat d = 1
+  PHAN HOACH: --phanhoach mac-dinh --xao 0  nhan = 1  o so huu/ghost = [160000]/[0]  thieu = 0  crc = 3cc785af  cot qua y=0.5 khac nhan = 0/400
+  LUOI: --cell quad  (tu giac Q1)  so phan tu = 160000  so dinh = 161001
+  NHIEU LUOI: --jitter 0 --seed 0   (tat)
+  KHONG GIAN H: --hspace cg1   *** BAN TRUOC KHI SUA -- CHI DE DO TAT
+  PHEP TACH NANG LUONG: --split amor
+  DIEU KIEN NGAM: --grip clamp  (u_x = 0 tren ca hai canh)
+  NOTCH DOFS (nhan 0, cuc bo) = 0   --notch geom
+  damage threshold H_crit = 1.3500e+02 ; ft^2/(2E) = 2.9167e-05
+  RESUME: thu tu bac tu do khac, anh xa lai theo toa do
+  RESUME: chay tiep tu buoc 554 (diem kiem buoc 553)
+  DOD step 554  Eel = 1.2060620461e+00  Es = 1.1990609580e+00  W1 = 4.5260374771e-03  rho = 2.4130962299e-11  Au = 4.9986249660e-04  Ad = 1.7866736672e-03  D = 2.9423883500e-02  Dluu = 2.9540198757e-02  Dtach = -1.1631525698e-04  dE = 3.1663384837e-02  r = 2.4202216620e-11  Dbuoc = 3.1329873091e-01  Wt = 4.4377162275e-03  rc = 7.125e-14  minDluu = 3.977e-05  minAd = 4.825e-07  cW1 = 2.0761566145e+00  crho = 4.4652385876e-09  cAu = 2.8246742805e-02  cAd = 5.4383008052e-02  cD = 4.1159613593e-01  cDluu = 4.1255862290e-01  cDtach = -9.6248697241e-04  cdE = 2.4051230041e+00  cr = 4.4641599095e-09  cDbuoc = 2.3865492651e+01  cWt = 2.0707343605e+00
+  step 554  u = 5.540e-03  F = 435.5865  d_tip = 1.000  a = 0.4441  H/Hc =  4332.98  stagg = 200
+  DOD step 555  Eel = 1.1508003007e+00  Es = 1.2884312054e+00  W1 = 4.3618256689e-03  rho = 2.6814096027e-11  Au = 7.1655566266e-04  Ad = 2.1047488659e-03  D = 3.2567980922e-02  Dluu = 3.2717756501e-02  Dtach = -1.4977557857e-04  dE = 3.4108502089e-02  r = 2.6692294208e-11  Dbuoc = 4.8212235586e-01  Wt = 4.2516817892e-03  rc = -1.218e-13  minDluu = 4.800e-05  minAd = 7.641e-07  cW1 = 2.0805184402e+00  crho = 4.4920526837e-09  cAu = 2.8963298468e-02  cAd = 5.6487756918e-02  cD = 4.4416411685e-01  cDluu = 4.4527637940e-01  cDtach = -1.1122625510e-03  cdE = 2.4392315062e+00  cr = 4.4908522037e-09  cDbuoc = 2.4347615007e+01  cWt = 2.0749860423e+00
+  step 555  u = 5.550e-03  F = 414.7498  d_tip = 1.000  a = 0.4772  H/Hc =  4519.65  stagg = 200
+  DOD step 556  Eel = 1.0742037314e+00  Es = 1.4106859741e+00  W1 = 4.1544984408e-03  rho = 1.7511098838e-11  Au = 1.1527112722e-03  Ad = 3.5615882905e-03  D = 4.6218000466e-02  Dluu = 4.6440406463e-02  Dtach = -2.2240599670e-04  dE = 4.5658199361e-02  r = 1.7369834737e-11  Dbuoc = 1.0657489374e+00  Wt = 4.0062195203e-03  rc = -1.413e-13  minDluu = 7.439e-05  minAd = 1.627e-06  cW1 = 2.0846729387e+00  crho = 4.5095637825e-09  cAu = 3.0116009740e-02  cAd = 6.0049345208e-02  cD = 4.9038211731e-01  cDluu = 4.9171678586e-01  cDtach = -1.3346685477e-03  cdE = 2.4848897055e+00  cr = 4.5082220385e-09  cDbuoc = 2.5413363945e+01  cWt = 2.0789922618e+00
+  step 556  u = 5.560e-03  F = 386.4941  d_tip = 1.000  a = 0.5225  H/Hc =  4751.83  stagg = 200
+  DOD step 557  Eel = 9.5078738421e-01  Es = 1.5963839489e+00  W1 = 3.8709859321e-03  rho = 1.2472592606e-11  Au = 2.5033737713e-03  Ad = 6.8788967626e-03  D = 6.7792912204e-02  Dluu = 6.8149986645e-02  Dtach = -3.5707444112e-04  dE = 6.2281627615e-02  r = 1.2413195472e-11  Dbuoc = 2.8763337315e+00  Wt = 3.6410409824e-03  rc = -5.940e-14  minDluu = 1.310e-04  minAd = 4.280e-06  cW1 = 2.0885439246e+00  crho = 4.5220363751e-09  cAu = 3.2619383512e-02  cAd = 6.6928241971e-02  cD = 5.5817502952e-01  cDluu = 5.5986677251e-01  cDtach = -1.6917429888e-03  cdE = 2.5471713331e+00  cr = 4.5206352339e-09  cDbuoc = 2.8289697676e+01  cWt = 2.0826333028e+00
+  step 557  u = 5.570e-03  F = 341.7141  d_tip = 1.000  a = 0.5913  H/Hc =  5053.63  stagg = 200
+  DOD step 558  Eel = 6.6057399622e-01  Es = 1.9992741164e+00  W1 = 3.4200254800e-03  rho = 1.0281875973e-11  Au = 1.1117851075e-02  Ad = 2.6025335750e-02  D = 1.4639994077e-01  Dluu = 1.4729758571e-01  Dtach = -8.9764493218e-04  dE = 1.1267677944e-01  r = 9.8832469986e-12  Dbuoc = 1.4382460899e+01  Wt = 2.8972257580e-03  rc = -3.986e-13  minDluu = 2.523e-04  minAd = 2.063e-05  cW1 = 2.0919639501e+00  crho = 4.5323182511e-09  cAu = 4.3737234586e-02  cAd = 9.2953577721e-02  cD = 7.0457497029e-01  cDluu = 7.0716435821e-01  cDtach = -2.5893879210e-03  cdE = 2.6598481126e+00  cr = 4.5305184809e-09  cDbuoc = 4.2672158575e+01  cWt = 2.0855305285e+00
+  step 558  u = 5.580e-03  F = 237.7310  d_tip = 1.000  a = 0.7405  H/Hc =  5555.05  stagg = 200
+  DOD step 559  Eel = 1.4870669444e-04  Es = 2.6128705537e+00  W1 = 2.3711973383e-03  rho = -1.8728056386e-12  Au = 1.2666605140e-01  Ad = 1.5634364254e-01  D = 2.3380964445e-01  Dluu = 2.3508467605e-01  Dtach = -1.2750315973e-03  dE = -4.6828852151e-02  r = -2.0952684032e-12  Dbuoc = 1.1940944376e+02  Wt = 1.1889210904e-03  rc = -2.225e-13  minDluu = 3.403e-08  minAd = 7.763e-13  cW1 = 2.0943351474e+00  crho = 4.5304454455e-09  cAu = 1.7040328598e-01  cAd = 2.4929722026e-01  cD = 9.3838461474e-01  cDluu = 9.4224903426e-01  cDtach = -3.8644195183e-03  cdE = 2.6130192604e+00  cr = 4.5284232125e-09  cDbuoc = 1.6208160233e+02  cWt = 2.0867194496e+00
+  step 559  u = 5.590e-03  F =   0.0532  d_tip = 1.000  a = 0.9677  H/Hc =  6314.93  stagg = 108
+  load has fallen below 25 % of peak -- stopping
+
+============================================================
+  model AT2   ell = 0.01 mm
+  PEAK LOAD = 709.8584 N/mm   at step 542 of 559
+  nominal peak stress = 709.8584 MPa   (f_t = 3.5 MPa)
+  expected for a half-ligament notch: 1.750 MPa
+  final load = 0.0 % of peak ; final d ahead of the tip = 1.000 ; crack extension = 0.9677 mm (96.8 ell)
+  fracture peak confirmed: load fell past 60 % and a crack ran
+  *** 2 of 559 steps had a failed damage solve
+  wrote loaddisp_T14_cg1_nx400_n1.txt
+============================================================
+=== EXIT=0 2026-12-23T15:06:38Z
