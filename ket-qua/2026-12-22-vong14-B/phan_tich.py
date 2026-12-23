@@ -92,7 +92,9 @@ def spearman(a, b):
 def sent():
     for nx in (200, 400):
         C = {s: doc(f"T14_{s}_nx{nx}_n{1 if s == 'cg1' else 4}") for s in SO}
-        C = {s: c for s, c in C.items() if c and c["xong"]}
+        # ca da qua dinh (F cuoi < 80 % F_max) dung duoc: moi so deu lay toi dinh
+        C = {s: c for s, c in C.items() if c and c["st"] and (c["xong"] or
+             abs(c["st"][max(c["st"])][2]) < 0.8 * max(abs(v[2]) for v in c["st"].values()))}
         print(f"\n## SENT nx{nx} (h/ℓ = 1/{nx // 100})\n")
         if len(C) < 7:
             print(f"Chưa đủ ca: {sorted(C)}")
