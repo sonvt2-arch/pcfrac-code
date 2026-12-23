@@ -595,3 +595,35 @@ model=AT2  ell=0.01 mm  nx=400  h=0.0025 mm  h/ell=0.25
 [0]PETSC ERROR: to get more information on the crash.
 Abort(59) on node 0 (rank 0 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 59) - process 0
 === EXIT=124 2026-12-22T23:13:48Z
+=== CHANG 3 2026-12-22T23:24:29Z --resume (GitHub Actions)
+=== MAY: 4 nhan;  AMD EPYC 7763 64-Core Processor
+  w_c = 2Gc/ft = 1.54286 mm ; elastic limit = 1.667e-05 mm (92571x smaller)
+  ramp: 100 fine steps to 1.000e-03 (step 1.00e-05), then 700 steps to 8.000e-03 (step 1.00e-05)
+model=AT2  ell=0.01 mm  nx=400  h=0.0025 mm  h/ell=0.25
+  KHIA: --notch geom  khe hinh hoc, 212 nut nhan doi tren y = 0.5, x < 0.5 (ban sao y + 1e-08); khong dat d = 1
+  TINH CUC BO: --refine-tip 0.03 --refine-levels 1 --refine-band 2  N = 424 o/phuong  h mui khe = 1.250000e-03 (1/800)  h tho = 2.500000e-03  vung min |s-0.5| <= 0.03
+  PHAN HOACH: --phanhoach mac-dinh --xao 0  nhan = 4  o so huu/ghost = [44944, 44945, 44311, 45576]/[423, 213, 212, 424]  thieu = 0  crc = 8fadae99  cot qua y=0.5 khac nhan = 245/400
+  LUOI: --cell quad  (tu giac Q1)  so phan tu = 179776  so dinh = 180837
+  NHIEU LUOI: --jitter 0 --seed 0   (tat)
+  KHONG GIAN H: --hspace dg0
+  PHEP TACH NANG LUONG: --split amor
+  DIEU KIEN NGAM: --grip clamp  (u_x = 0 tren ca hai canh)
+  NOTCH DOFS (nhan 0, cuc bo) = 0   --notch geom
+  damage threshold H_crit = 1.3500e+02 ; ft^2/(2E) = 2.9167e-05
+  RESUME: thu tu bac tu do khac, anh xa lai theo toa do
+  RESUME: chay tiep tu buoc 550 (diem kiem buoc 549)
+  step 550  u = 5.500e-03  F = 250.3777  d_tip = 1.000  a = 0.4637  H/Hc = 18555.41  stagg = 200  SNES=-5
+  step 551  u = 5.510e-03  F =   0.1874  d_tip = 1.000  a = 0.6472  H/Hc = 20309.03  stagg = 126
+  load has fallen below 25 % of peak -- stopping
+
+============================================================
+  model AT2   ell = 0.01 mm
+  PEAK LOAD = 716.7589 N/mm   at step 547 of 551
+  nominal peak stress = 716.7589 MPa   (f_t = 3.5 MPa)
+  expected for a half-ligament notch: 1.750 MPa
+  final load = 0.0 % of peak ; final d ahead of the tip = 1.000 ; crack extension = 0.6472 mm (64.7 ell)
+  fracture peak confirmed: load fell past 60 % and a crack ran
+  *** 234 of 551 steps had a failed damage solve
+  wrote loaddisp_L14C_dg0_k1.txt
+============================================================
+=== EXIT=0 2026-12-23T00:20:02Z
