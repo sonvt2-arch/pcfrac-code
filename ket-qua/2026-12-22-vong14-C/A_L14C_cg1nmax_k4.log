@@ -564,3 +564,46 @@ model=AT2  ell=0.01 mm  nx=400  h=0.0025 mm  h/ell=0.25
 [0]PETSC ERROR: to get more information on the crash.
 Abort(59) on node 0 (rank 0 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 59) - process 0
 === EXIT=124 2026-12-24T07:39:54Z
+=== CHANG 9 2026-12-24T07:43:25Z --resume (GitHub Actions)
+=== MAY: 4 nhan;  AMD EPYC 7763 64-Core Processor
+  w_c = 2Gc/ft = 1.54286 mm ; elastic limit = 1.667e-05 mm (92571x smaller)
+  ramp: 100 fine steps to 1.000e-03 (step 1.00e-05), then 700 steps to 8.000e-03 (step 1.00e-05)
+model=AT2  ell=0.01 mm  nx=400  h=0.0025 mm  h/ell=0.25
+  KHIA: --notch geom  khe hinh hoc, 402 nut nhan doi tren y = 0.5, x < 0.5 (ban sao y + 1e-08); khong dat d = 1
+  TINH CUC BO: --refine-tip 0.03 --refine-levels 4 --refine-band 2  N = 804 o/phuong  h mui khe = 1.562500e-04 (1/6400)  h tho = 2.500000e-03  vung min |s-0.5| <= 0.03
+  PHAN HOACH: --phanhoach mac-dinh --xao 0  nhan = 4  o so huu/ghost = [161437, 161675, 161243, 162061]/[867, 430, 752, 447]  thieu = 0  crc = 560aec3d  cot qua y=0.5 khac nhan = 203/400
+  LUOI: --cell quad  (tu giac Q1)  so phan tu = 646416  so dinh = 648427
+  NHIEU LUOI: --jitter 0 --seed 0   (tat)
+  KHONG GIAN H: --hspace cg1nmax   (psi+ tai nut cua TUNG phan tu ke, max qua phan tu, H = max tung nut)
+  PHEP TACH NANG LUONG: --split amor
+  DIEU KIEN NGAM: --grip clamp  (u_x = 0 tren ca hai canh)
+  NOTCH DOFS (nhan 0, cuc bo) = 0   --notch geom
+  damage threshold H_crit = 1.3500e+02 ; ft^2/(2E) = 2.9167e-05
+  RESUME: thu tu bac tu do khac, anh xa lai theo toa do
+  RESUME: chay tiep tu buoc 393 (diem kiem buoc 392)
+  step 393  u = 3.930e-03  F = 536.3119  d_tip = 0.058  a = 0.0073  H/Hc =     0.05  stagg = 8  SNES=-5
+  step 394  u = 3.940e-03  F = 537.5721  d_tip = 0.058  a = 0.0074  H/Hc =     0.05  stagg = 8  SNES=-5
+  step 395  u = 3.950e-03  F = 538.8314  d_tip = 0.058  a = 0.0075  H/Hc =     0.05  stagg = 8  SNES=-5
+  step 396  u = 3.960e-03  F = 540.0899  d_tip = 0.059  a = 0.0076  H/Hc =     0.05  stagg = 9  SNES=-5
+  step 397  u = 3.970e-03  F = 541.3475  d_tip = 0.059  a = 0.0076  H/Hc =     0.05  stagg = 9  SNES=-5
+  step 398  u = 3.980e-03  F = 542.6042  d_tip = 0.059  a = 0.0077  H/Hc =     0.06  stagg = 9  SNES=-5
+  step 399  u = 3.990e-03  F = 543.8600  d_tip = 0.060  a = 0.0078  H/Hc =     0.06  stagg = 9  SNES=-5
+  step 400  u = 4.000e-03  F = 545.1149  d_tip = 0.060  a = 0.0079  H/Hc =     0.06  stagg = 9  SNES=-5
+  step 401  u = 4.010e-03  F = 546.3690  d_tip = 0.061  a = 0.0080  H/Hc =     0.06  stagg = 9  SNES=-5
+  step 402  u = 4.020e-03  F = 547.6221  d_tip = 0.061  a = 0.0080  H/Hc =     0.06  stagg = 9  SNES=-5
+  step 403  u = 4.030e-03  F = 548.8743  d_tip = 0.061  a = 0.0081  H/Hc =     0.06  stagg = 9  SNES=-5
+  step 404  u = 4.040e-03  F = 550.1257  d_tip = 0.062  a = 0.0082  H/Hc =     0.06  stagg = 9  SNES=-5
+  step 405  u = 4.050e-03  F = 551.3761  d_tip = 0.062  a = 0.0083  H/Hc =     0.06  stagg = 9  SNES=-5
+  step 406  u = 4.060e-03  F = 552.6256  d_tip = 0.062  a = 0.0084  H/Hc =     0.06  stagg = 9  SNES=-5
+  step 407  u = 4.070e-03  F = 553.8742  d_tip = 0.063  a = 0.0085  H/Hc =     0.06  stagg = 9  SNES=-5
+  step 408  u = 4.080e-03  F = 555.1219  d_tip = 0.063  a = 0.0085  H/Hc =     0.06  stagg = 9  SNES=-5
+  step 409  u = 4.090e-03  F = 556.3686  d_tip = 0.064  a = 0.0086  H/Hc =     0.06  stagg = 9  SNES=-5
+  step 410  u = 4.100e-03  F = 557.6144  d_tip = 0.064  a = 0.0087  H/Hc =     0.06  stagg = 9  SNES=-5
+[0]PETSC ERROR: ------------------------------------------------------------------------
+[0]PETSC ERROR: Caught signal number 15 Terminate: Some process (or the batch system) has told this process to end
+[0]PETSC ERROR: Try option -start_in_debugger or -on_error_attach_debugger
+[0]PETSC ERROR: or see https://petsc.org/release/faq/#valgrind and https://petsc.org/release/faq/
+[0]PETSC ERROR: configure using --with-debugging=yes, recompile, link, and run 
+[0]PETSC ERROR: to get more information on the crash.
+Abort(59) on node 0 (rank 0 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 59) - process 0
+=== EXIT=124 2026-12-24T13:03:25Z
