@@ -676,3 +676,41 @@ model=AT2  ell=0.01 mm  nx=400  h=0.0025 mm  h/ell=0.25
 [0]PETSC ERROR: to get more information on the crash.
 Abort(59) on node 0 (rank 0 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 59) - process 0
 === EXIT=124 2026-12-24T18:26:41Z
+=== CHANG 11 2026-12-24T18:29:45Z --resume (GitHub Actions)
+=== MAY: 4 nhan;  AMD EPYC 9V45 96-Core Processor
+  w_c = 2Gc/ft = 1.54286 mm ; elastic limit = 1.667e-05 mm (92571x smaller)
+  ramp: 100 fine steps to 1.000e-03 (step 1.00e-05), then 700 steps to 8.000e-03 (step 1.00e-05)
+model=AT2  ell=0.01 mm  nx=400  h=0.0025 mm  h/ell=0.25
+  KHIA: --notch geom  khe hinh hoc, 402 nut nhan doi tren y = 0.5, x < 0.5 (ban sao y + 1e-08); khong dat d = 1
+  TINH CUC BO: --refine-tip 0.03 --refine-levels 4 --refine-band 2  N = 804 o/phuong  h mui khe = 1.562500e-04 (1/6400)  h tho = 2.500000e-03  vung min |s-0.5| <= 0.03
+  PHAN HOACH: --phanhoach mac-dinh --xao 0  nhan = 4  o so huu/ghost = [161437, 161675, 161243, 162061]/[867, 430, 752, 447]  thieu = 0  crc = 560aec3d  cot qua y=0.5 khac nhan = 203/400
+  LUOI: --cell quad  (tu giac Q1)  so phan tu = 646416  so dinh = 648427
+  NHIEU LUOI: --jitter 0 --seed 0   (tat)
+  KHONG GIAN H: --hspace cg1nmean   (psi+ tai nut cua TUNG phan tu ke, trung binh qua phan tu, H = max tung nut)
+  PHEP TACH NANG LUONG: --split amor
+  DIEU KIEN NGAM: --grip clamp  (u_x = 0 tren ca hai canh)
+  NOTCH DOFS (nhan 0, cuc bo) = 0   --notch geom
+  damage threshold H_crit = 1.3500e+02 ; ft^2/(2E) = 2.9167e-05
+  RESUME: chay tiep tu buoc 438 (diem kiem buoc 437)
+  step 438  u = 4.380e-03  F = 592.4871  d_tip = 0.075  a = 0.0112  H/Hc =     0.07  stagg = 10  SNES=-5
+  step 439  u = 4.390e-03  F = 593.7078  d_tip = 0.076  a = 0.0113  H/Hc =     0.07  stagg = 10  SNES=-5
+  step 440  u = 4.400e-03  F = 594.9274  d_tip = 0.076  a = 0.0114  H/Hc =     0.07  stagg = 10  SNES=-5
+  step 441  u = 4.410e-03  F = 596.1460  d_tip = 0.076  a = 0.0115  H/Hc =     0.07  stagg = 10  SNES=-5
+  step 442  u = 4.420e-03  F = 597.3635  d_tip = 0.077  a = 0.0116  H/Hc =     0.07  stagg = 10  SNES=-5
+  step 443  u = 4.430e-03  F = 598.5800  d_tip = 0.077  a = 0.0117  H/Hc =     0.07  stagg = 10  SNES=-5
+  step 444  u = 4.440e-03  F = 599.7953  d_tip = 0.078  a = 0.0118  H/Hc =     0.07  stagg = 11  SNES=-5
+  step 445  u = 4.450e-03  F = 601.0096  d_tip = 0.078  a = 0.0119  H/Hc =     0.07  stagg = 11  SNES=-5
+  step 446  u = 4.460e-03  F = 602.2228  d_tip = 0.079  a = 0.0121  H/Hc =     0.07  stagg = 11  SNES=-5
+  step 447  u = 4.470e-03  F = 603.4349  d_tip = 0.079  a = 0.0122  H/Hc =     0.07  stagg = 11  SNES=-5
+  step 448  u = 4.480e-03  F = 604.6459  d_tip = 0.080  a = 0.0123  H/Hc =     0.07  stagg = 11  SNES=-5
+  step 449  u = 4.490e-03  F = 605.8557  d_tip = 0.080  a = 0.0124  H/Hc =     0.08  stagg = 11  SNES=-5
+  step 450  u = 4.500e-03  F = 607.0645  d_tip = 0.081  a = 0.0125  H/Hc =     0.08  stagg = 11  SNES=-5
+  step 451  u = 4.510e-03  F = 608.2721  d_tip = 0.081  a = 0.0126  H/Hc =     0.08  stagg = 11  SNES=-5
+  step 452  u = 4.520e-03  F = 609.4786  d_tip = 0.082  a = 0.0128  H/Hc =     0.08  stagg = 11  SNES=-5
+  step 453  u = 4.530e-03  F = 610.6839  d_tip = 0.082  a = 0.0129  H/Hc =     0.08  stagg = 11  SNES=-5
+  step 454  u = 4.540e-03  F = 611.8881  d_tip = 0.083  a = 0.0130  H/Hc =     0.08  stagg = 11  SNES=-5
+  step 455  u = 4.550e-03  F = 613.0911  d_tip = 0.083  a = 0.0131  H/Hc =     0.08  stagg = 11  SNES=-5
+  step 456  u = 4.560e-03  F = 614.2929  d_tip = 0.083  a = 0.0132  H/Hc =     0.08  stagg = 11  SNES=-5
+  step 457  u = 4.570e-03  F = 615.4935  d_tip = 0.084  a = 0.0134  H/Hc =     0.08  stagg = 11  SNES=-5
+  step 458  u = 4.580e-03  F = 616.6930  d_tip = 0.084  a = 0.0135  H/Hc =     0.08  stagg = 12  SNES=-5
+[0]PETSC ERROR: === EXIT=124 2026-12-24T23:49:45Z
