@@ -31,9 +31,14 @@ on:
         description: "Tep danh sach ca (mac dinh .github/vong14-B-surf-a.json)"
         required: false
         default: ".github/vong14-B-surf-a.json"
+      tu_run:
+        description: "ID run cu: chang 1 chay tiep tu diem kiem (artifact) cua run do"
+        required: false
+        default: ""
 
 permissions:
   contents: write
+  actions: read
 
 env:
   PHUT: "320"
@@ -66,6 +71,14 @@ jobs:
       - name: Cai git
         run: (command -v git || (apt-get update -qq && apt-get install -y -qq git)) >/dev/null
       - uses: actions/checkout@v4
+      - name: Lay diem kiem cua run cu
+        if: env.CHANG == '1' && inputs.tu_run != ''
+        uses: actions/download-artifact@v4
+        with:
+          name: ck14B-${{ matrix.tag }}
+          path: truoc
+          run-id: ${{ inputs.tu_run }}
+          github-token: ${{ github.token }}
       - name: Lay diem kiem chang truoc
         if: env.CHANG != '1'
         uses: actions/download-artifact@v4
@@ -79,13 +92,13 @@ jobs:
           set +e   # mpirun/timeout tra ma khac 0 la chuyen binh thuong o day
           tag=${{ matrix.tag }}; ck=ck_$tag; f=A_$tag.log
           git config --global --add safe.directory "$GITHUB_WORKSPACE"
-          if [ "$CHANG" = 1 ]; then
-            [ -d ../ket-qua/diem-kiem/$ck ] && cp -r ../ket-qua/diem-kiem/$ck . && cp ../ket-qua/diem-kiem/$f . || true
-            [ -d ../ket-qua/diem-kiem/B_$tag ] && cp -r ../ket-qua/diem-kiem/B_$tag . || true
-          elif [ -d ../truoc/$ck ]; then
+          if [ -d ../truoc/$ck ]; then
             cp -r ../truoc/$ck .; cp ../truoc/$f .
             cp ../truoc/goc_$tag.txt ../truoc/$tag.h5 ../truoc/$tag.xdmf . 2>/dev/null || true
             cp -r ../truoc/B_$tag . 2>/dev/null || true
+          elif [ "$CHANG" = 1 ]; then
+            [ -d ../ket-qua/diem-kiem/$ck ] && cp -r ../ket-qua/diem-kiem/$ck . && cp ../ket-qua/diem-kiem/$f . || true
+            [ -d ../ket-qua/diem-kiem/B_$tag ] && cp -r ../ket-qua/diem-kiem/B_$tag . || true
           fi
           touch $f
           chay(){
@@ -168,13 +181,13 @@ jobs:
           set +e   # mpirun/timeout tra ma khac 0 la chuyen binh thuong o day
           tag=${{ matrix.tag }}; ck=ck_$tag; f=A_$tag.log
           git config --global --add safe.directory "$GITHUB_WORKSPACE"
-          if [ "$CHANG" = 1 ]; then
-            [ -d ../ket-qua/diem-kiem/$ck ] && cp -r ../ket-qua/diem-kiem/$ck . && cp ../ket-qua/diem-kiem/$f . || true
-            [ -d ../ket-qua/diem-kiem/B_$tag ] && cp -r ../ket-qua/diem-kiem/B_$tag . || true
-          elif [ -d ../truoc/$ck ]; then
+          if [ -d ../truoc/$ck ]; then
             cp -r ../truoc/$ck .; cp ../truoc/$f .
             cp ../truoc/goc_$tag.txt ../truoc/$tag.h5 ../truoc/$tag.xdmf . 2>/dev/null || true
             cp -r ../truoc/B_$tag . 2>/dev/null || true
+          elif [ "$CHANG" = 1 ]; then
+            [ -d ../ket-qua/diem-kiem/$ck ] && cp -r ../ket-qua/diem-kiem/$ck . && cp ../ket-qua/diem-kiem/$f . || true
+            [ -d ../ket-qua/diem-kiem/B_$tag ] && cp -r ../ket-qua/diem-kiem/B_$tag . || true
           fi
           touch $f
           chay(){
@@ -257,13 +270,13 @@ jobs:
           set +e   # mpirun/timeout tra ma khac 0 la chuyen binh thuong o day
           tag=${{ matrix.tag }}; ck=ck_$tag; f=A_$tag.log
           git config --global --add safe.directory "$GITHUB_WORKSPACE"
-          if [ "$CHANG" = 1 ]; then
-            [ -d ../ket-qua/diem-kiem/$ck ] && cp -r ../ket-qua/diem-kiem/$ck . && cp ../ket-qua/diem-kiem/$f . || true
-            [ -d ../ket-qua/diem-kiem/B_$tag ] && cp -r ../ket-qua/diem-kiem/B_$tag . || true
-          elif [ -d ../truoc/$ck ]; then
+          if [ -d ../truoc/$ck ]; then
             cp -r ../truoc/$ck .; cp ../truoc/$f .
             cp ../truoc/goc_$tag.txt ../truoc/$tag.h5 ../truoc/$tag.xdmf . 2>/dev/null || true
             cp -r ../truoc/B_$tag . 2>/dev/null || true
+          elif [ "$CHANG" = 1 ]; then
+            [ -d ../ket-qua/diem-kiem/$ck ] && cp -r ../ket-qua/diem-kiem/$ck . && cp ../ket-qua/diem-kiem/$f . || true
+            [ -d ../ket-qua/diem-kiem/B_$tag ] && cp -r ../ket-qua/diem-kiem/B_$tag . || true
           fi
           touch $f
           chay(){
@@ -346,13 +359,13 @@ jobs:
           set +e   # mpirun/timeout tra ma khac 0 la chuyen binh thuong o day
           tag=${{ matrix.tag }}; ck=ck_$tag; f=A_$tag.log
           git config --global --add safe.directory "$GITHUB_WORKSPACE"
-          if [ "$CHANG" = 1 ]; then
-            [ -d ../ket-qua/diem-kiem/$ck ] && cp -r ../ket-qua/diem-kiem/$ck . && cp ../ket-qua/diem-kiem/$f . || true
-            [ -d ../ket-qua/diem-kiem/B_$tag ] && cp -r ../ket-qua/diem-kiem/B_$tag . || true
-          elif [ -d ../truoc/$ck ]; then
+          if [ -d ../truoc/$ck ]; then
             cp -r ../truoc/$ck .; cp ../truoc/$f .
             cp ../truoc/goc_$tag.txt ../truoc/$tag.h5 ../truoc/$tag.xdmf . 2>/dev/null || true
             cp -r ../truoc/B_$tag . 2>/dev/null || true
+          elif [ "$CHANG" = 1 ]; then
+            [ -d ../ket-qua/diem-kiem/$ck ] && cp -r ../ket-qua/diem-kiem/$ck . && cp ../ket-qua/diem-kiem/$f . || true
+            [ -d ../ket-qua/diem-kiem/B_$tag ] && cp -r ../ket-qua/diem-kiem/B_$tag . || true
           fi
           touch $f
           chay(){
@@ -435,13 +448,13 @@ jobs:
           set +e   # mpirun/timeout tra ma khac 0 la chuyen binh thuong o day
           tag=${{ matrix.tag }}; ck=ck_$tag; f=A_$tag.log
           git config --global --add safe.directory "$GITHUB_WORKSPACE"
-          if [ "$CHANG" = 1 ]; then
-            [ -d ../ket-qua/diem-kiem/$ck ] && cp -r ../ket-qua/diem-kiem/$ck . && cp ../ket-qua/diem-kiem/$f . || true
-            [ -d ../ket-qua/diem-kiem/B_$tag ] && cp -r ../ket-qua/diem-kiem/B_$tag . || true
-          elif [ -d ../truoc/$ck ]; then
+          if [ -d ../truoc/$ck ]; then
             cp -r ../truoc/$ck .; cp ../truoc/$f .
             cp ../truoc/goc_$tag.txt ../truoc/$tag.h5 ../truoc/$tag.xdmf . 2>/dev/null || true
             cp -r ../truoc/B_$tag . 2>/dev/null || true
+          elif [ "$CHANG" = 1 ]; then
+            [ -d ../ket-qua/diem-kiem/$ck ] && cp -r ../ket-qua/diem-kiem/$ck . && cp ../ket-qua/diem-kiem/$f . || true
+            [ -d ../ket-qua/diem-kiem/B_$tag ] && cp -r ../ket-qua/diem-kiem/B_$tag . || true
           fi
           touch $f
           chay(){
@@ -523,13 +536,13 @@ jobs:
           set +e   # mpirun/timeout tra ma khac 0 la chuyen binh thuong o day
           tag=${{ matrix.tag }}; ck=ck_$tag; f=A_$tag.log
           git config --global --add safe.directory "$GITHUB_WORKSPACE"
-          if [ "$CHANG" = 1 ]; then
-            [ -d ../ket-qua/diem-kiem/$ck ] && cp -r ../ket-qua/diem-kiem/$ck . && cp ../ket-qua/diem-kiem/$f . || true
-            [ -d ../ket-qua/diem-kiem/B_$tag ] && cp -r ../ket-qua/diem-kiem/B_$tag . || true
-          elif [ -d ../truoc/$ck ]; then
+          if [ -d ../truoc/$ck ]; then
             cp -r ../truoc/$ck .; cp ../truoc/$f .
             cp ../truoc/goc_$tag.txt ../truoc/$tag.h5 ../truoc/$tag.xdmf . 2>/dev/null || true
             cp -r ../truoc/B_$tag . 2>/dev/null || true
+          elif [ "$CHANG" = 1 ]; then
+            [ -d ../ket-qua/diem-kiem/$ck ] && cp -r ../ket-qua/diem-kiem/$ck . && cp ../ket-qua/diem-kiem/$f . || true
+            [ -d ../ket-qua/diem-kiem/B_$tag ] && cp -r ../ket-qua/diem-kiem/B_$tag . || true
           fi
           touch $f
           chay(){
@@ -611,13 +624,13 @@ jobs:
           set +e   # mpirun/timeout tra ma khac 0 la chuyen binh thuong o day
           tag=${{ matrix.tag }}; ck=ck_$tag; f=A_$tag.log
           git config --global --add safe.directory "$GITHUB_WORKSPACE"
-          if [ "$CHANG" = 1 ]; then
-            [ -d ../ket-qua/diem-kiem/$ck ] && cp -r ../ket-qua/diem-kiem/$ck . && cp ../ket-qua/diem-kiem/$f . || true
-            [ -d ../ket-qua/diem-kiem/B_$tag ] && cp -r ../ket-qua/diem-kiem/B_$tag . || true
-          elif [ -d ../truoc/$ck ]; then
+          if [ -d ../truoc/$ck ]; then
             cp -r ../truoc/$ck .; cp ../truoc/$f .
             cp ../truoc/goc_$tag.txt ../truoc/$tag.h5 ../truoc/$tag.xdmf . 2>/dev/null || true
             cp -r ../truoc/B_$tag . 2>/dev/null || true
+          elif [ "$CHANG" = 1 ]; then
+            [ -d ../ket-qua/diem-kiem/$ck ] && cp -r ../ket-qua/diem-kiem/$ck . && cp ../ket-qua/diem-kiem/$f . || true
+            [ -d ../ket-qua/diem-kiem/B_$tag ] && cp -r ../ket-qua/diem-kiem/B_$tag . || true
           fi
           touch $f
           chay(){
@@ -699,13 +712,13 @@ jobs:
           set +e   # mpirun/timeout tra ma khac 0 la chuyen binh thuong o day
           tag=${{ matrix.tag }}; ck=ck_$tag; f=A_$tag.log
           git config --global --add safe.directory "$GITHUB_WORKSPACE"
-          if [ "$CHANG" = 1 ]; then
-            [ -d ../ket-qua/diem-kiem/$ck ] && cp -r ../ket-qua/diem-kiem/$ck . && cp ../ket-qua/diem-kiem/$f . || true
-            [ -d ../ket-qua/diem-kiem/B_$tag ] && cp -r ../ket-qua/diem-kiem/B_$tag . || true
-          elif [ -d ../truoc/$ck ]; then
+          if [ -d ../truoc/$ck ]; then
             cp -r ../truoc/$ck .; cp ../truoc/$f .
             cp ../truoc/goc_$tag.txt ../truoc/$tag.h5 ../truoc/$tag.xdmf . 2>/dev/null || true
             cp -r ../truoc/B_$tag . 2>/dev/null || true
+          elif [ "$CHANG" = 1 ]; then
+            [ -d ../ket-qua/diem-kiem/$ck ] && cp -r ../ket-qua/diem-kiem/$ck . && cp ../ket-qua/diem-kiem/$f . || true
+            [ -d ../ket-qua/diem-kiem/B_$tag ] && cp -r ../ket-qua/diem-kiem/B_$tag . || true
           fi
           touch $f
           chay(){
