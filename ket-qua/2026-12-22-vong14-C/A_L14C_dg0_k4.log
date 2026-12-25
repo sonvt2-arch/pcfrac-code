@@ -699,3 +699,42 @@ YOUR APPLICATION TERMINATED WITH THE EXIT STRING: Terminated (signal 15)
 This typically refers to a problem with your application.
 Please see the FAQ page for debugging suggestions
 === EXIT=124 2026-12-24T23:49:31Z
+=== CHANG 12 2026-12-24T23:52:52Z --resume (GitHub Actions)
+=== MAY: 4 nhan;  Intel(R) Xeon(R) 6973P-C
+  w_c = 2Gc/ft = 1.54286 mm ; elastic limit = 1.667e-05 mm (92571x smaller)
+  ramp: 100 fine steps to 1.000e-03 (step 1.00e-05), then 700 steps to 8.000e-03 (step 1.00e-05)
+model=AT2  ell=0.01 mm  nx=400  h=0.0025 mm  h/ell=0.25
+  KHIA: --notch geom  khe hinh hoc, 402 nut nhan doi tren y = 0.5, x < 0.5 (ban sao y + 1e-08); khong dat d = 1
+  TINH CUC BO: --refine-tip 0.03 --refine-levels 4 --refine-band 2  N = 804 o/phuong  h mui khe = 1.562500e-04 (1/6400)  h tho = 2.500000e-03  vung min |s-0.5| <= 0.03
+  PHAN HOACH: --phanhoach mac-dinh --xao 0  nhan = 4  o so huu/ghost = [161437, 161675, 161243, 162061]/[867, 430, 752, 447]  thieu = 0  crc = 560aec3d  cot qua y=0.5 khac nhan = 203/400
+  LUOI: --cell quad  (tu giac Q1)  so phan tu = 646416  so dinh = 648427
+  NHIEU LUOI: --jitter 0 --seed 0   (tat)
+  KHONG GIAN H: --hspace dg0
+  PHEP TACH NANG LUONG: --split amor
+  DIEU KIEN NGAM: --grip clamp  (u_x = 0 tren ca hai canh)
+  NOTCH DOFS (nhan 0, cuc bo) = 0   --notch geom
+  damage threshold H_crit = 1.3500e+02 ; ft^2/(2E) = 2.9167e-05
+  RESUME: chay tiep tu buoc 454 (diem kiem buoc 453)
+  step 454  u = 4.540e-03  F = 611.9701  d_tip = 0.082  a = 0.0129  H/Hc =     0.08  stagg = 11  SNES=-5
+  step 455  u = 4.550e-03  F = 613.1742  d_tip = 0.083  a = 0.0131  H/Hc =     0.08  stagg = 11  SNES=-5
+  step 456  u = 4.560e-03  F = 614.3773  d_tip = 0.083  a = 0.0132  H/Hc =     0.08  stagg = 11  SNES=-5
+  step 457  u = 4.570e-03  F = 615.5791  d_tip = 0.084  a = 0.0133  H/Hc =     0.08  stagg = 11  SNES=-5
+  step 458  u = 4.580e-03  F = 616.7798  d_tip = 0.084  a = 0.0134  H/Hc =     0.08  stagg = 11  SNES=-5
+  step 459  u = 4.590e-03  F = 617.9793  d_tip = 0.085  a = 0.0135  H/Hc =     0.08  stagg = 11  SNES=-5
+  step 460  u = 4.600e-03  F = 619.1776  d_tip = 0.085  a = 0.0137  H/Hc =     0.08  stagg = 11  SNES=-5
+  step 461  u = 4.610e-03  F = 620.3748  d_tip = 0.086  a = 0.0138  H/Hc =     0.08  stagg = 12  SNES=-5
+  step 462  u = 4.620e-03  F = 621.5707  d_tip = 0.086  a = 0.0139  H/Hc =     0.08  stagg = 12  SNES=-5
+  step 463  u = 4.630e-03  F = 622.7654  d_tip = 0.087  a = 0.0141  H/Hc =     0.08  stagg = 12  SNES=-5
+  step 464  u = 4.640e-03  F = 623.9589  d_tip = 0.087  a = 0.0142  H/Hc =     0.08  stagg = 12  SNES=-5
+  step 465  u = 4.650e-03  F = 625.1511  d_tip = 0.088  a = 0.0143  H/Hc =     0.08  stagg = 12  SNES=-5
+  step 466  u = 4.660e-03  F = 626.3421  d_tip = 0.088  a = 0.0144  H/Hc =     0.08  stagg = 12  SNES=-5
+  step 467  u = 4.670e-03  F = 627.5319  d_tip = 0.089  a = 0.0146  H/Hc =     0.08  stagg = 12  SNES=-5
+  step 468  u = 4.680e-03  F = 628.7203  d_tip = 0.089  a = 0.0147  H/Hc =     0.08  stagg = 12  SNES=-5
+[0]PETSC ERROR: ------------------------------------------------------------------------
+[0]PETSC ERROR: Caught signal number 15 Terminate: Some process (or the batch system) has told this process to end
+[0]PETSC ERROR: Try option -start_in_debugger or -on_error_attach_debugger
+[0]PETSC ERROR: or see https://petsc.org/release/faq/#valgrind and https://petsc.org/release/faq/
+[0]PETSC ERROR: configure using --with-debugging=yes, recompile, link, and run 
+[0]PETSC ERROR: to get more information on the crash.
+Abort(59) on node 0 (rank 0 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 59) - process 0
+=== EXIT=124 2026-12-25T05:12:52Z
