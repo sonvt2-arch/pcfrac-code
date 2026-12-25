@@ -1,11 +1,10 @@
-# Vòng 14-B — kết quả (24/12/2026)
+# Vòng 14-B — kết quả (25/12/2026)
 
 Tiêu chí: `GHI-TRUOC.md`. Bảng đủ cột: `bang.md` (sinh bằng `python3 -I phan_tich.py`). Log: `A_*.log`.
 Mã: `code/do_D.py`, cờ `--do-D`, `--refine-box`. Hồi quy `hoi-quy/ket-luan.txt` (run 51036681855): không cờ và
 có cờ đều trùng từng byte với main 466e615; 1 nhân = 4 nhân (9·10⁻⁹).
 
-**Trạng thái.** Đủ: SENT (14 ca), surfing h/ℓ ≤ 1/8 (mọi sơ đồ), dg0 1/16.
-Chờ: cg1nmax 1/16 (đang chạy, 51/80 bước lúc 02:32 UTC 24/12).
+**Trạng thái.** Đủ: SENT (14 ca), surfing h/ℓ ≤ 1/8 (mọi sơ đồ), dg0 và cg1nmax 1/16.
 T14_cg1_nx400 còn chạy phần sau đỉnh; đỉnh đã xác định (bước 542, F cuối < 80 % đỉnh), mọi số lấy tới đỉnh.
 
 ## Phán quyết
@@ -15,7 +14,7 @@ T14_cg1_nx400 còn chạy phần sau đỉnh; đỉnh đã xác định (bước
 | 1 | Đẳng thức Δ(E_el+E_s) = F¹Δū − A_u − A_d + D | **KHÉP** ở mọi ca: max\|rc\|/W ≤ 2·10⁻¹³, \|Σρ\|/W ≤ 7·10⁻⁹ |
 | 2 | Dấu | D_tach ≤ 0 nhưng không đáng kể; D_luu từng vòng ≥ 0 với cg1nmax, quad, cg1, cg1l2, cg1nmean; có vòng âm với dg0, cg1avg |
 | 3 | Lan dừng J = G | \|J/G − 1\| ≤ 3,9 % ở mọi ca trừ quad 1/2 (+6,3 %) |
-| 4 | Bậc của D' theo h/ℓ | dg0 KHÔNG GIẢM; quad KHÔNG GIẢM; cg1nmean GIẢM CHẬM (p = 0,62); cg1nmax GIẢM CHẬM (p = 0,36 giữa 1/2 và 1/4; 0,55 giữa 1/4 và 1/8) |
+| 4 | Bậc của D' theo h/ℓ | dg0 KHÔNG GIẢM; quad KHÔNG GIẢM; cg1nmean GIẢM CHẬM (p = 0,62); cg1nmax GIẢM CHẬM (p = 0,36 giữa 1/2 và 1/4; 0,55 giữa 1/4 và 1/8; 0,43 giữa 1/8 và 1/16) |
 | 5 | SENT: D tích luỹ xếp hạng độ hụt tải | **XẾP HẠNG ĐƯỢC**: Spearman 0,893 (nx200), 0,964 (nx400), như nhau cho D, D_luu, D−A, ở u* hay ở đỉnh |
 
 ## Surfing (cửa sổ bước 61–80; D' = ΣD/Δx_t, đơn vị Gc)
@@ -28,6 +27,7 @@ T14_cg1_nx400 còn chạy phần sau đỉnh; đỉnh đã xác định (bước
 | dg0 | 0,092; 0,077; 0,070 | 0,972; 0,994; 1,011 | lẫn ở 1/2, ĐÚNG ở 1/4, 1/8 |
 
 dg0 ở 1/16: D' = 0,066, J/Gc_eff = 1,022 (lẫn, +2,2 %), p giữa 1/8 và 1/16 = 0,03.
+cg1nmax ở 1/16: D' = 0,262, J/Gc_eff = 0,883 (vẫn SAI), p giữa 1/8 và 1/16 = 0,43.
 
 - Mọi ca trong bảng đạt điều kiện dừng (trôi J ≤ 0,25 %, đỉnh tiến ≥ 0,047).
 - J ở 1/2 trùng 12-G tới 4 chữ số. Lưới hộp ở 1/4 trùng lưới đều nx400 của 12-G (lệch ≤ 0,0004).
@@ -63,7 +63,7 @@ F_max: nx200 768,10 (dg0) và nx400 733,41 N/mm. D chỉ 0,4–0,8 % công ngoà
 | surfing 1/2 và 1/4, mọi sơ đồ; cg1nmax 1/4 hộp dài | 0 | S14_dg0_hl8 | 73/80 |
 | S14_cg1nmean_hl8 | 77/80 | S14_quad_hl8 | 77/80 |
 | S14_cg1nmax_hl8 (hộp ngắn) | 77/80 | S14b_cg1nmax_hl8 | 78/80 |
-| S14_dg0_hl16 | 66/80 | S14b_cg1nmax_hl16 (đang chạy) | 34/51 |
+| S14_dg0_hl16 | 66/80 | S14b_cg1nmax_hl16 | 63/80 |
 | SENT nx200, mọi sơ đồ | 0 | SENT nx400 | 1–3 mỗi ca (cg1avg 0) |
 
 Ở lưới hộp 1/8 gần như mọi bước chạm trần. Đẳng thức vẫn khép (nó không cần nghiệm d hội tụ); A_d ≥ 0 ở mọi
@@ -74,7 +74,7 @@ vòng (nhỏ nhất −9·10⁻¹⁶, làm tròn). Chưa kiểm J và D' ở 1/8
 | Dự đoán | Kết quả | Đúng/sai |
 |---|---|---|
 | Khép, rc < 10⁻⁸ (bổ sung) | ≤ 2·10⁻¹³ | đúng |
-| cg1nmax: D_luu > 0, D > 0 mọi lưới; \|D_tach\| ≤ 0,1 D_luu | đúng ở surfing và SENT | đúng tới 1/8 (1/16 chờ) |
+| cg1nmax: D_luu > 0, D > 0 mọi lưới; \|D_tach\| ≤ 0,1 D_luu | đúng ở surfing và SENT | đúng tới 1/16 |
 | dg0, quad, cg1nmean: D > 0 nhưng nhỏ hơn cg1nmax | surfing: đúng. SENT: dg0 D < 0; quad D ≈ 0, âm ở u* | đúng ở surfing, SAI ở SENT cho dg0, quad |
 | D_luu từng vòng: cg1nmax, quad ≥ 0; dg0, cg1avg có thể âm | đúng như vậy | đúng |
 | J/Gc_eff = e_s − δ trong 5 % | đúng trừ quad 1/2 (6,5 %) | SAI một ca |
@@ -93,10 +93,12 @@ vòng (nhỏ nhất −9·10⁻¹⁶, làm tròn). Chưa kiểm J và D' ở 1/8
 | (D' − A') ở 1/8: cg1nmax 0,345 (0,30–0,42) | 0,357 | trong khoảng |
 | dg0 1/16: D' ≈ 0,065 | 0,066 | đúng |
 | dg0 1/16: J/Gc_eff trong 0,98–1,02 | 1,022 | SAI (lệch nhẹ) |
-| cg1nmax 1/16: D' ≈ 0,23, J ≈ 0,87 | chờ | — |
+| cg1nmax 1/16: D' ≈ 0,23 (0,19–0,27) | 0,262 | trong khoảng |
+| cg1nmax 1/16: J/Gc_eff ≈ 0,87 (0,84–0,91) | 0,883 | trong khoảng |
 | SENT: D − A lớn nhất ở cg1nmax, dg0 ≤ 0, Spearman ≥ 0,89 | 0,893; 0,964 | đúng |
 
 ## Đổi so với kế hoạch (đã ghi trong GHI-TRUOC)
 1. D cộng theo vòng so le, không theo bước tải (việc A), trước khi có số.
 2. `--maxbad 100000` cho surfing (SNES −5 ở lưới hộp làm mã tự dừng ở bước 24–29).
 3. cg1nmax ≥ 1/4 chạy lại với hộp 0,46–0,80 vì đỉnh ra khỏi hộp 0,72 ở 1/4.
+4. cg1nmax 1/16 chạy nối hai run (51199169628 đạt 67/80; 51648286146 chạy tiếp từ điểm kiểm qua input `tu_run`).
