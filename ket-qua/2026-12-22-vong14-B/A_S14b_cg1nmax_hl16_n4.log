@@ -493,3 +493,39 @@ model=AT2  ell=0.01 mm  nx=200  h=0.0050 mm  h/ell=0.50
 [0]PETSC ERROR: to get more information on the crash.
 Abort(59) on node 0 (rank 0 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 59) - process 0
 === EXIT=124 2026-12-25T05:43:05Z
+=== CHANG 3 2026-12-25T05:45:45Z --resume (GitHub Actions)
+=== MAY: 4 nhan;  Intel(R) Xeon(R) 6975P-C
+  w_c = 2Gc/ft = 1.54286 mm ; elastic limit = 1.667e-05 mm (92571x smaller)
+  ramp: 100 fine steps to 1.000e-03 (step 1.00e-05), then 1 steps to 8.000e-03 (step 7.00e-03)
+model=AT2  ell=0.01 mm  nx=200  h=0.0050 mm  h/ell=0.50
+  KHIA: --notch geom  khe hinh hoc, 164 nut nhan doi tren y = 0.5, x < 0.5; khong dat d = 1
+  HOP MIN: --refine-box 0.46,0.80,0.04 --refine-levels 3  Nx = 692  Ny = 328  h min = 6.250000e-04  h tho = 5.000000e-03
+  PHAN HOACH: --phanhoach mac-dinh --xao 0  nhan = 4  o so huu/ghost = [55881, 57617, 56739, 56739]/[366, 336, 330, 665]  thieu = 0  crc = 083995c4  cot qua y=0.5 khac nhan = 101/200
+  LUOI: --cell quad  (tu giac Q1)  so phan tu = 226976  so dinh = 228161
+  NHIEU LUOI: --jitter 0 --seed 0   (tat)
+  KHONG GIAN H: --hspace cg1nmax   (psi+ tai nut cua TUNG phan tu ke, max qua phan tu, H = max tung nut)
+  PHEP TACH NANG LUONG: --split amor
+  TAI: --load surfing  K_ap = 8.015910e+02  (K^2/E' = 1.031250 Gc)  da = 2.500000e-03 mm/buoc  nr = 10  kappa = 1.8000  E' = 2.307692e+05
+  DIEU KIEN NGAM: --grip clamp  (u_x = 0 tren ca hai canh)
+  NOTCH DOFS (nhan 0, cuc bo) = 0   --notch geom
+  damage threshold H_crit = 1.3500e+02 ; ft^2/(2E) = 2.9167e-05
+  RESUME: chay tiep tu buoc 80 (diem kiem buoc 79)
+  SURF step  80  xc = 0.675000  xt = 0.695000  K/Kap = 1.0000  J = 2.459006e+00  J/Gc = 0.910743  J2/Gc = 0.899170  J/Gceff = 0.728594  Gs = 6.471158e-01
+  DOD step  80  Eel = 5.4878679995e-01  Es = 6.4711584523e-01  W1 = 4.6787829966e-03  rho = -5.9471702102e-11  Au = 2.4897145110e-05  Ad = 2.5530116923e-05  D = 1.7821205731e-03  Dluu = 1.7821205732e-03  Dtach = -1.5624542032e-13  dE = 6.4104762482e-03  r = -5.9474298750e-11  Dbuoc = 8.9602309276e-03  Wt = 4.6390357401e-03  rc = -2.597e-15  minDluu = 3.833e-06  minAd = 2.017e-08  cW1 = 1.1554502353e+00  crho = 1.4763264563e-09  cAu = 7.9931327595e-02  cAd = 1.2410112322e-02  cD = 1.3279384832e-01  cDluu = 1.3280639129e-01  cDtach = -1.2542967687e-05  cdE = 1.1959026452e+00  cr = 1.4762499565e-09  cDbuoc = 2.2731001182e+01  cWt = 1.0781576983e+00
+  step  80  u = 6.750e-01  F =   2.4590  d_tip = 1.000  a = 0.2397  H/Hc = 29811.28  stagg = 200  SNES=-5
+
+============================================================
+  model AT2   ell = 0.01 mm
+  PEAK LOAD = 3.0692 N/mm   at step 29 of 80
+  nominal peak stress = 3.0692 MPa   (f_t = 3.5 MPa)
+  expected for a half-ligament notch: 1.750 MPa
+  final load = 80.1 % of peak ; final d ahead of the tip = 1.000 ; crack extension = 0.2397 mm (24.0 ell)
+  *** NOT A FRACTURE PEAK: the load never fell below 60 % of
+      its maximum, or no crack ran (d stayed under 0.5 and the
+      crack grew less than 2 ell).  The maximum above is a
+      plateau value, which is noise.
+      Raise --umax above 0.0080 mm (w_c = 1.54286).
+  *** 63 of 80 steps had a failed damage solve
+  wrote loaddisp_S14b_cg1nmax_hl16_n4.txt
+============================================================
+=== EXIT=0 2026-12-25T06:37:27Z
