@@ -403,3 +403,47 @@ model=AT2  ell=0.01 mm  nx=200  h=0.0050 mm  h/ell=0.50
 [0]PETSC ERROR: Try option -start_in_debugger or -on_error_attach_debugger
 [0]PETSC ERROR: or see https://petsc.org/release/faq/#valgrind and https://petsc.org/release/faq/
 [0]PETSC ERROR: === EXIT=124 2026-12-24T18:40:20Z
+=== CHANG 1 2026-12-24T19:00:26Z --resume (GitHub Actions)
+=== MAY: 4 nhan;  AMD EPYC 9V74 80-Core Processor
+  w_c = 2Gc/ft = 1.54286 mm ; elastic limit = 1.667e-05 mm (92571x smaller)
+  ramp: 100 fine steps to 1.000e-03 (step 1.00e-05), then 1 steps to 8.000e-03 (step 7.00e-03)
+model=AT2  ell=0.01 mm  nx=200  h=0.0050 mm  h/ell=0.50
+  KHIA: --notch geom  khe hinh hoc, 164 nut nhan doi tren y = 0.5, x < 0.5; khong dat d = 1
+  HOP MIN: --refine-box 0.46,0.80,0.04 --refine-levels 3  Nx = 692  Ny = 328  h min = 6.250000e-04  h tho = 5.000000e-03
+  PHAN HOACH: --phanhoach mac-dinh --xao 0  nhan = 4  o so huu/ghost = [55881, 57617, 56739, 56739]/[366, 336, 330, 665]  thieu = 0  crc = 083995c4  cot qua y=0.5 khac nhan = 101/200
+  LUOI: --cell quad  (tu giac Q1)  so phan tu = 226976  so dinh = 228161
+  NHIEU LUOI: --jitter 0 --seed 0   (tat)
+  KHONG GIAN H: --hspace cg1nmax   (psi+ tai nut cua TUNG phan tu ke, max qua phan tu, H = max tung nut)
+  PHEP TACH NANG LUONG: --split amor
+  TAI: --load surfing  K_ap = 8.015910e+02  (K^2/E' = 1.031250 Gc)  da = 2.500000e-03 mm/buoc  nr = 10  kappa = 1.8000  E' = 2.307692e+05
+  DIEU KIEN NGAM: --grip clamp  (u_x = 0 tren ca hai canh)
+  NOTCH DOFS (nhan 0, cuc bo) = 0   --notch geom
+  damage threshold H_crit = 1.3500e+02 ; ft^2/(2E) = 2.9167e-05
+  RESUME: chay tiep tu buoc 68 (diem kiem buoc 67)
+  SURF step  68  xc = 0.645000  xt = 0.665000  K/Kap = 1.0000  J = 2.459319e+00  J/Gc = 0.910859  J2/Gc = 0.899237  J/Gceff = 0.728687  Gs = 5.515615e-01
+  DOD step  68  Eel = 5.6680304766e-01  Es = 5.5156151989e-01  W1 = 4.7999676397e-03  rho = 3.0903178737e-11  Au = 2.5181636670e-05  Ad = 2.5615948962e-05  D = 1.7768232024e-03  Dluu = 1.7768232025e-03  Dtach = -1.4925976680e-13  dE = 6.5259932873e-03  r = 3.0900121871e-11  Dbuoc = 8.9388635170e-03  Wt = 4.7601430054e-03  rc = -3.057e-15  minDluu = 3.932e-06  minAd = 2.273e-08  cW1 = 1.0986264337e+00  crho = 1.7500938698e-09  cAu = 7.9630890612e-02  cAd = 1.2104079726e-02  cD = 1.1147310246e-01  cDluu = 1.1148564543e-01  cDtach = -1.2542965876e-05  cdE = 1.1183645675e+00  cr = 1.7500414182e-09  cDbuoc = 2.2623738956e+01  cWt = 1.0218112472e+00
+  step  68  u = 6.450e-01  F =   2.4593  d_tip = 1.000  a = 0.2043  H/Hc = 29484.16  stagg = 200  SNES=-5
+  SURF step  69  xc = 0.647500  xt = 0.667500  K/Kap = 1.0000  J = 2.459291e+00  J/Gc = 0.910848  J2/Gc = 0.899232  J/Gceff = 0.728679  Gs = 5.595081e-01
+  DOD step  69  Eel = 5.6535092536e-01  Es = 5.5950814010e-01  W1 = 4.7903102247e-03  rho = 3.0298087301e-11  Au = 2.5155192201e-05  Ad = 2.5021212636e-05  D = 1.7543640619e-03  Dluu = 1.7543640620e-03  Dtach = -1.4868534464e-13  dE = 6.4944979120e-03  r = 3.0299282180e-11  Dbuoc = 8.8835622533e-03  Wt = 4.7504941872e-03  rc = 1.195e-15  minDluu = 3.930e-06  minAd = 2.254e-08  cW1 = 1.1034167439e+00  crho = 1.7803919571e-09  cAu = 7.9656045804e-02  cAd = 1.2129100939e-02  cD = 1.1322746652e-01  cDluu = 1.1324000949e-01  cDtach = -1.2542966025e-05  cdE = 1.1248590655e+00  cr = 1.7803407004e-09  cDbuoc = 2.2632622519e+01  cWt = 1.0265617414e+00
+  step  69  u = 6.475e-01  F =   2.4593  d_tip = 1.000  a = 0.2072  H/Hc = 29522.94  stagg = 200  SNES=-5
+  SURF step  70  xc = 0.650000  xt = 0.670000  K/Kap = 1.0000  J = 2.459264e+00  J/Gc = 0.910838  J2/Gc = 0.899227  J/Gceff = 0.728671  Gs = 5.674764e-01
+  DOD step  70  Eel = 5.6389012683e-01  Es = 5.6747638246e-01  W1 = 4.7805790455e-03  rho = 3.1397313642e-11  Au = 2.5142115211e-05  Ad = 2.5664642285e-05  D = 1.7776715161e-03  Dluu = 1.7776715163e-03  Dtach = -1.4840280494e-13  dE = 6.5074438355e-03  r = 3.1410173074e-11  Dbuoc = 8.9386116919e-03  Wt = 4.7407707064e-03  rc = 1.286e-14  minDluu = 3.865e-06  minAd = 2.225e-08  cW1 = 1.1081973229e+00  crho = 1.8117892708e-09  cAu = 7.9681187919e-02  cAd = 1.2154765581e-02  cD = 1.1500513804e-01  cDluu = 1.1501768100e-01  cDtach = -1.2542966173e-05  cdE = 1.1313665093e+00  cr = 1.8117508735e-09  cDbuoc = 2.2641561130e+01  cWt = 1.0313025121e+00
+  step  70  u = 6.500e-01  F =   2.4593  d_tip = 1.000  a = 0.2102  H/Hc = 29649.45  stagg = 200  SNES=-5
+  SURF step  71  xc = 0.652500  xt = 0.672500  K/Kap = 1.0000  J = 2.459238e+00  J/Gc = 0.910829  J2/Gc = 0.899222  J/Gceff = 0.728663  Gs = 5.754450e-01
+  DOD step  71  Eel = 5.6242057182e-01  Es = 5.7544496173e-01  W1 = 4.7707712318e-03  rho = -5.6084941136e-11  Au = 2.5121376954e-05  Ad = 2.5640834219e-05  D = 1.7790152896e-03  Dluu = 1.7790152898e-03  Dtach = -1.4837814442e-13  dE = 6.4990242542e-03  r = -5.6111286624e-11  Dbuoc = 8.9415812750e-03  Wt = 4.7309700726e-03  rc = -2.635e-14  minDluu = 3.845e-06  minAd = 2.200e-08  cW1 = 1.1129680942e+00  crho = 1.7557043296e-09  cAu = 7.9706309296e-02  cAd = 1.2180406415e-02  cD = 1.1678415333e-01  cDluu = 1.1679669629e-01  cDtach = -1.2542966321e-05  cdE = 1.1378655335e+00  cr = 1.7556395868e-09  cDbuoc = 2.2650502712e+01  cWt = 1.0360334822e+00
+  step  71  u = 6.525e-01  F =   2.4592  d_tip = 1.000  a = 0.2131  H/Hc = 29675.11  stagg = 200  SNES=-5
+  SURF step  72  xc = 0.655000  xt = 0.675000  K/Kap = 1.0000  J = 2.459213e+00  J/Gc = 0.910820  J2/Gc = 0.899217  J/Gceff = 0.728656  Gs = 5.834132e-01
+  DOD step  72  Eel = 5.6094216576e-01  Es = 5.8341318292e-01  W1 = 4.7608850056e-03  rho = 3.0703160517e-11  Au = 2.5099922989e-05  Ad = 2.5609269022e-05  D = 1.7796392843e-03  Dluu = 1.7796392845e-03  Dtach = -1.4856552335e-13  dE = 6.4898151286e-03  r = 3.0705562225e-11  Dbuoc = 8.9431830861e-03  Wt = 4.7210908207e-03  rc = 2.402e-15  minDluu = 3.860e-06  minAd = 2.177e-08  cW1 = 1.1177289792e+00  crho = 1.7864074901e-09  cAu = 7.9731409219e-02  cAd = 1.2206015684e-02  cD = 1.1856379261e-01  cDluu = 1.1857633558e-01  cDtach = -1.2542966470e-05  cdE = 1.1443553487e+00  cr = 1.7863451491e-09  cDbuoc = 2.2659445895e+01  cWt = 1.0407545730e+00
+  step  72  u = 6.550e-01  F =   2.4592  d_tip = 1.000  a = 0.2161  H/Hc = 29705.56  stagg = 200  SNES=-5
+
+===================================================================================
+=   BAD TERMINATION OF ONE OF YOUR APPLICATION PROCESSES
+=   PID 194 RUNNING AT fb98b83bf39a
+=   EXIT CODE: 15
+=   CLEANING UP REMAINING PROCESSES
+=   YOU CAN IGNORE THE BELOW CLEANUP MESSAGES
+===================================================================================
+YOUR APPLICATION TERMINATED WITH THE EXIT STRING: Terminated (signal 15)
+This typically refers to a problem with your application.
+Please see the FAQ page for debugging suggestions
+=== EXIT=124 2026-12-25T00:20:26Z
