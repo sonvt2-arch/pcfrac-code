@@ -824,3 +824,36 @@ model=AT2  ell=0.01 mm  nx=400  h=0.0025 mm  h/ell=0.25
 [0]PETSC ERROR: to get more information on the crash.
 Abort(59) on node 0 (rank 0 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 59) - process 0
 === EXIT=124 2026-12-25T15:59:03Z
+=== CHANG 15 2026-12-25T16:01:51Z --resume (GitHub Actions)
+=== MAY: 4 nhan;  AMD EPYC 9V74 80-Core Processor
+  w_c = 2Gc/ft = 1.54286 mm ; elastic limit = 1.667e-05 mm (92571x smaller)
+  ramp: 100 fine steps to 1.000e-03 (step 1.00e-05), then 700 steps to 8.000e-03 (step 1.00e-05)
+model=AT2  ell=0.01 mm  nx=400  h=0.0025 mm  h/ell=0.25
+  KHIA: --notch geom  khe hinh hoc, 402 nut nhan doi tren y = 0.5, x < 0.5 (ban sao y + 1e-08); khong dat d = 1
+  TINH CUC BO: --refine-tip 0.03 --refine-levels 4 --refine-band 2  N = 804 o/phuong  h mui khe = 1.562500e-04 (1/6400)  h tho = 2.500000e-03  vung min |s-0.5| <= 0.03
+  PHAN HOACH: --phanhoach mac-dinh --xao 0  nhan = 4  o so huu/ghost = [161437, 161675, 161243, 162061]/[867, 430, 752, 447]  thieu = 0  crc = 560aec3d  cot qua y=0.5 khac nhan = 203/400
+  LUOI: --cell quad  (tu giac Q1)  so phan tu = 646416  so dinh = 648427
+  NHIEU LUOI: --jitter 0 --seed 0   (tat)
+  KHONG GIAN H: --hspace cg1nmean   (psi+ tai nut cua TUNG phan tu ke, trung binh qua phan tu, H = max tung nut)
+  PHEP TACH NANG LUONG: --split amor
+  DIEU KIEN NGAM: --grip clamp  (u_x = 0 tren ca hai canh)
+  NOTCH DOFS (nhan 0, cuc bo) = 0   --notch geom
+  damage threshold H_crit = 1.3500e+02 ; ft^2/(2E) = 2.9167e-05
+  RESUME: chay tiep tu buoc 497 (diem kiem buoc 496)
+  step 497  u = 4.970e-03  F = 662.3927  d_tip = 0.108  a = 0.0193  H/Hc =     0.10  stagg = 18  SNES=-5
+  step 498  u = 4.980e-03  F = 663.5311  d_tip = 0.108  a = 0.0195  H/Hc =     0.10  stagg = 18  SNES=-5
+  step 499  u = 4.990e-03  F = 664.6674  d_tip = 0.109  a = 0.0197  H/Hc =     0.10  stagg = 18  SNES=-5
+  step 500  u = 5.000e-03  F = 665.8014  d_tip = 0.110  a = 0.0199  H/Hc =     0.10  stagg = 18  SNES=-5
+  step 501  u = 5.010e-03  F = 666.9332  d_tip = 0.110  a = 0.0200  H/Hc =     0.11  stagg = 19  SNES=-5
+  step 502  u = 5.020e-03  F = 668.0627  d_tip = 0.111  a = 0.0202  H/Hc =     0.11  stagg = 19  SNES=-5
+  step 503  u = 5.030e-03  F = 669.1897  d_tip = 0.112  a = 0.0204  H/Hc =     0.11  stagg = 20  SNES=-5
+  step 504  u = 5.040e-03  F = 670.3143  d_tip = 0.113  a = 0.0206  H/Hc =     0.11  stagg = 20  SNES=-5
+  step 505  u = 5.050e-03  F = 671.4364  d_tip = 0.114  a = 0.0208  H/Hc =     0.11  stagg = 20  SNES=-5
+[0]PETSC ERROR: ------------------------------------------------------------------------
+[0]PETSC ERROR: Caught signal number 15 Terminate: Some process (or the batch system) has told this process to end
+[0]PETSC ERROR: Try option -start_in_debugger or -on_error_attach_debugger
+[0]PETSC ERROR: or see https://petsc.org/release/faq/#valgrind and https://petsc.org/release/faq/
+[0]PETSC ERROR: configure using --with-debugging=yes, recompile, link, and run 
+[0]PETSC ERROR: to get more information on the crash.
+Abort(59) on node 0 (rank 0 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 59) - process 0
+=== EXIT=124 2026-12-25T21:21:51Z
