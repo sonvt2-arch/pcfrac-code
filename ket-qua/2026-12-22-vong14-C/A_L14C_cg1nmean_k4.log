@@ -857,3 +857,39 @@ model=AT2  ell=0.01 mm  nx=400  h=0.0025 mm  h/ell=0.25
 [0]PETSC ERROR: to get more information on the crash.
 Abort(59) on node 0 (rank 0 in comm 0): application called MPI_Abort(MPI_COMM_WORLD, 59) - process 0
 === EXIT=124 2026-12-25T21:21:51Z
+=== CHANG 16 2026-12-25T21:25:02Z --resume (GitHub Actions)
+=== MAY: 4 nhan;  Intel(R) Xeon(R) 6975P-C
+  w_c = 2Gc/ft = 1.54286 mm ; elastic limit = 1.667e-05 mm (92571x smaller)
+  ramp: 100 fine steps to 1.000e-03 (step 1.00e-05), then 700 steps to 8.000e-03 (step 1.00e-05)
+model=AT2  ell=0.01 mm  nx=400  h=0.0025 mm  h/ell=0.25
+  KHIA: --notch geom  khe hinh hoc, 402 nut nhan doi tren y = 0.5, x < 0.5 (ban sao y + 1e-08); khong dat d = 1
+  TINH CUC BO: --refine-tip 0.03 --refine-levels 4 --refine-band 2  N = 804 o/phuong  h mui khe = 1.562500e-04 (1/6400)  h tho = 2.500000e-03  vung min |s-0.5| <= 0.03
+  PHAN HOACH: --phanhoach mac-dinh --xao 0  nhan = 4  o so huu/ghost = [161437, 161675, 161243, 162061]/[867, 430, 752, 447]  thieu = 0  crc = 560aec3d  cot qua y=0.5 khac nhan = 203/400
+  LUOI: --cell quad  (tu giac Q1)  so phan tu = 646416  so dinh = 648427
+  NHIEU LUOI: --jitter 0 --seed 0   (tat)
+  KHONG GIAN H: --hspace cg1nmean   (psi+ tai nut cua TUNG phan tu ke, trung binh qua phan tu, H = max tung nut)
+  PHEP TACH NANG LUONG: --split amor
+  DIEU KIEN NGAM: --grip clamp  (u_x = 0 tren ca hai canh)
+  NOTCH DOFS (nhan 0, cuc bo) = 0   --notch geom
+  damage threshold H_crit = 1.3500e+02 ; ft^2/(2E) = 2.9167e-05
+  RESUME: chay tiep tu buoc 506 (diem kiem buoc 505)
+  step 506  u = 5.060e-03  F = 672.5558  d_tip = 0.114  a = 0.0210  H/Hc =     0.11  stagg = 21  SNES=-5
+  step 507  u = 5.070e-03  F = 673.6725  d_tip = 0.115  a = 0.0212  H/Hc =     0.11  stagg = 21  SNES=-5
+  step 508  u = 5.080e-03  F = 674.7862  d_tip = 0.116  a = 0.0214  H/Hc =     0.11  stagg = 22  SNES=-5
+  step 509  u = 5.090e-03  F = 675.8970  d_tip = 0.117  a = 0.0216  H/Hc =     0.11  stagg = 22  SNES=-5
+  step 510  u = 5.100e-03  F = 677.0047  d_tip = 0.118  a = 0.0218  H/Hc =     0.11  stagg = 23  SNES=-5
+  step 511  u = 5.110e-03  F = 678.1091  d_tip = 0.119  a = 0.0220  H/Hc =     0.11  stagg = 23  SNES=-5
+  step 512  u = 5.120e-03  F = 679.2100  d_tip = 0.120  a = 0.0222  H/Hc =     0.12  stagg = 24  SNES=-5
+  step 513  u = 5.130e-03  F = 680.3073  d_tip = 0.120  a = 0.0225  H/Hc =     0.12  stagg = 24  SNES=-5
+
+===================================================================================
+=   BAD TERMINATION OF ONE OF YOUR APPLICATION PROCESSES
+=   PID 194 RUNNING AT e085ab8b9646
+=   EXIT CODE: 15
+=   CLEANING UP REMAINING PROCESSES
+=   YOU CAN IGNORE THE BELOW CLEANUP MESSAGES
+===================================================================================
+YOUR APPLICATION TERMINATED WITH THE EXIT STRING: Terminated (signal 15)
+This typically refers to a problem with your application.
+Please see the FAQ page for debugging suggestions
+=== EXIT=124 2026-12-26T02:45:02Z
