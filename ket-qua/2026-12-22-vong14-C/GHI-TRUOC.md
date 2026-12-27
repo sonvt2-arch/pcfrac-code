@@ -35,3 +35,12 @@ Báo riêng, không thay phán quyết: |e_4| < 2 % hay không (khớp DG0 ngay 
 ## Dự đoán
 Bậc quan sát giữ quanh 0,27–0,5 thì e_4 của cực đại nút ≈ −2,0 đến −3,0 %. Khoảng Δ∞ nhiều khả năng rộng hơn
 ±2 % (khớp p tự do bậc thấp đẩy giới hạn lên trên DG0), tức phán quyết 3 là kết quả dễ gặp nhất.
+
+## Bổ sung quy trình (27/12; khi mới có F_max của cg1nmax k = 4, chưa có của dg0 và cg1nmean; không đổi ngưỡng, phán quyết)
+Quanh đỉnh ở k = 4 một bước cần tới 200 vòng staggered, có thể dài hơn một chặng 320 phút, mà điểm kiểm chỉ ghi khi
+xong bước. Thêm `--ckpt-mid 10` (ghi d, H, số vòng giữa bước; không cờ thì mã không đổi đường chạy) và chạy nối dg0,
+cg1nmean từ điểm kiểm mới nhất của run 51028268503 (`.github/chay-noi-vong14-C-noi.json`, `tu_run`, ra `noi/`).
+Cùng 4 nhân, dung sai, trần 200 vòng. Kiểm diểm kiểm: ca `L14C_KTmid_dg0_k1` chạy k = 1 từ đầu, tự dừng giữa bước
+547 (đỉnh, vòng 60) và 548 (vòng 100) rồi chạy tiếp; đạt nếu F_max lệch bản chạy liền (`loaddisp_L14C_dg0_k1.txt`)
+không quá 1e-9 tương đối và số vòng từng bước trùng. Không đạt thì số từ chuỗi `noi/` không dùng. Nếu chuỗi cũ tự qua
+đỉnh trước, dùng chuỗi cũ và đối chiếu F các bước chung giữa hai chuỗi.

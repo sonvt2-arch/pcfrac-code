@@ -32,7 +32,7 @@ on:
       ds:
         description: "Tep danh sach ca (mac dinh .github/chay-noi-vong11-D.json)"
         required: false
-        default: ".github/chay-noi-vong14-C.json"
+        default: ".github/chay-noi-vong14-C-noi.json"
       tu_run:
         description: "run-id cu de chang 1 lay artifact ck11d-<tag> (de trong = khong)"
         required: false
@@ -53,7 +53,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - id: c
-        run: echo "ca=$(python3 -c 'import json;print(json.dumps(json.load(open("${{ inputs.ds || '.github/chay-noi-vong14-C.json' }}"))))')" >> "$GITHUB_OUTPUT"
+        run: echo "ca=$(python3 -c 'import json;print(json.dumps(json.load(open("${{ inputs.ds || '.github/chay-noi-vong14-C-noi.json' }}"))))')" >> "$GITHUB_OUTPUT"
 
   c1:
     needs: doc-ca
@@ -96,19 +96,23 @@ jobs:
             [ -d ../ket-qua/diem-kiem/$ck ] && cp -r ../ket-qua/diem-kiem/$ck . && cp ../ket-qua/diem-kiem/$f . || true
             [ -d ../ket-qua/diem-kiem/B_$tag ] && cp -r ../ket-qua/diem-kiem/B_$tag . || true
           fi
+          [ -n "${{ matrix.stop }}" ] && export CKPT_MID_STOP="${{ matrix.stop }}"
+          if [ -n "${{ matrix.can_ck }}" ] && [ ! -d $ck ]; then echo "KHONG CO diem kiem $ck -- dung"; exit 1; fi
           touch $f
           chay(){
             rs=""; ls $ck/r0of${{ matrix.nhan }}_s*.npz >/dev/null 2>&1 && rs="--resume"
             echo "=== CHANG $CHANG $(date -u +%FT%TZ) ${rs:-tu dau} (GitHub Actions)" > $f.cur
             echo "=== MAY: $(nproc) nhan; $(grep -m1 "model name" /proc/cpuinfo | cut -d: -f2)" >> $f.cur
-            timeout ${{ matrix.phut || env.PHUT }}m mpirun -n ${{ matrix.nhan }} python3 -u benchmark_A.py \
+            timeout $(( ${{ matrix.phut || env.PHUT }} * 60 - SECONDS ))s mpirun -n ${{ matrix.nhan }} python3 -u benchmark_A.py \
               ${{ matrix.args }} --ckpt $ck $rs --out $tag >> $f.cur 2>&1
             echo "=== EXIT=$? $(date -u +%FT%TZ)" >> $f.cur
             cat $f.cur >> $f
           }
           if ! grep -q "PEAK LOAD" $f; then
             chay
-            if grep -q "PHAN HOACH KHAC\|KHONG CO DIEM KIEM CHUNG" $f.cur; then
+            # ca kiem diem kiem giua buoc: bi dung chu y (CKPT_MID_STOP) thi chay tiep ngay
+            while grep -q "CKPT-MID-STOP" $f.cur && ! grep -q "PEAK LOAD" $f && [ $SECONDS -lt 18000 ]; do chay; done
+            if [ -z "${{ matrix.can_ck }}" ] && grep -q "PHAN HOACH KHAC\|KHONG CO DIEM KIEM CHUNG" $f.cur; then
               rm -rf $ck; echo "=== diem kiem khong dung duoc -> chay lai tu dau" >> $f
               chay
             fi
@@ -121,7 +125,7 @@ jobs:
             sed -i "s/damage_${M}_ell${E//./\\.}\.h5/$tag.h5/g" $tag.xdmf
             python3 measure_kink.py $tag.xdmf --ell $E --dmin 0.2 --x0 0.60 --ve > goc_$tag.txt 2>&1 || true
           fi
-          D=../ket-qua/2026-12-22-vong14-C; mkdir -p $D/truong
+          D=../ket-qua/2026-12-22-vong14-C/noi; mkdir -p $D/truong
           cp -f $f $D/; [ -s goc_$tag.txt ] && cp -f goc_$tag.txt $D/ || true
           [ -s $tag.h5 ] && cp -f $tag.h5 $tag.xdmf $D/truong/ || true
           ls loaddisp_*$tag*.txt >/dev/null 2>&1 && cp -f loaddisp_*$tag*.txt $D/ || true
@@ -142,7 +146,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add ket-qua/2026-12-22-vong14-C || exit 0
+          git add ket-qua/2026-12-22-vong14-C/noi || exit 0
           git commit -qm "Actions: ${{ matrix.tag }} sau chang $CHANG (run ${{ github.run_id }})" || exit 0
           for i in 1 2 3 4 5; do (git pull -q --rebase -X theirs || git rebase --abort) && git push -q && break; sleep $((3*i)); done
 
@@ -188,19 +192,23 @@ jobs:
             [ -d ../ket-qua/diem-kiem/$ck ] && cp -r ../ket-qua/diem-kiem/$ck . && cp ../ket-qua/diem-kiem/$f . || true
             [ -d ../ket-qua/diem-kiem/B_$tag ] && cp -r ../ket-qua/diem-kiem/B_$tag . || true
           fi
+          [ -n "${{ matrix.stop }}" ] && export CKPT_MID_STOP="${{ matrix.stop }}"
+          if [ -n "${{ matrix.can_ck }}" ] && [ ! -d $ck ]; then echo "KHONG CO diem kiem $ck -- dung"; exit 1; fi
           touch $f
           chay(){
             rs=""; ls $ck/r0of${{ matrix.nhan }}_s*.npz >/dev/null 2>&1 && rs="--resume"
             echo "=== CHANG $CHANG $(date -u +%FT%TZ) ${rs:-tu dau} (GitHub Actions)" > $f.cur
             echo "=== MAY: $(nproc) nhan; $(grep -m1 "model name" /proc/cpuinfo | cut -d: -f2)" >> $f.cur
-            timeout ${{ matrix.phut || env.PHUT }}m mpirun -n ${{ matrix.nhan }} python3 -u benchmark_A.py \
+            timeout $(( ${{ matrix.phut || env.PHUT }} * 60 - SECONDS ))s mpirun -n ${{ matrix.nhan }} python3 -u benchmark_A.py \
               ${{ matrix.args }} --ckpt $ck $rs --out $tag >> $f.cur 2>&1
             echo "=== EXIT=$? $(date -u +%FT%TZ)" >> $f.cur
             cat $f.cur >> $f
           }
           if ! grep -q "PEAK LOAD" $f; then
             chay
-            if grep -q "PHAN HOACH KHAC\|KHONG CO DIEM KIEM CHUNG" $f.cur; then
+            # ca kiem diem kiem giua buoc: bi dung chu y (CKPT_MID_STOP) thi chay tiep ngay
+            while grep -q "CKPT-MID-STOP" $f.cur && ! grep -q "PEAK LOAD" $f && [ $SECONDS -lt 18000 ]; do chay; done
+            if [ -z "${{ matrix.can_ck }}" ] && grep -q "PHAN HOACH KHAC\|KHONG CO DIEM KIEM CHUNG" $f.cur; then
               rm -rf $ck; echo "=== diem kiem khong dung duoc -> chay lai tu dau" >> $f
               chay
             fi
@@ -213,7 +221,7 @@ jobs:
             sed -i "s/damage_${M}_ell${E//./\\.}\.h5/$tag.h5/g" $tag.xdmf
             python3 measure_kink.py $tag.xdmf --ell $E --dmin 0.2 --x0 0.60 --ve > goc_$tag.txt 2>&1 || true
           fi
-          D=../ket-qua/2026-12-22-vong14-C; mkdir -p $D/truong
+          D=../ket-qua/2026-12-22-vong14-C/noi; mkdir -p $D/truong
           cp -f $f $D/; [ -s goc_$tag.txt ] && cp -f goc_$tag.txt $D/ || true
           [ -s $tag.h5 ] && cp -f $tag.h5 $tag.xdmf $D/truong/ || true
           ls loaddisp_*$tag*.txt >/dev/null 2>&1 && cp -f loaddisp_*$tag*.txt $D/ || true
@@ -234,7 +242,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add ket-qua/2026-12-22-vong14-C || exit 0
+          git add ket-qua/2026-12-22-vong14-C/noi || exit 0
           git commit -qm "Actions: ${{ matrix.tag }} sau chang $CHANG (run ${{ github.run_id }})" || exit 0
           for i in 1 2 3 4 5; do (git pull -q --rebase -X theirs || git rebase --abort) && git push -q && break; sleep $((3*i)); done
 
@@ -280,19 +288,23 @@ jobs:
             [ -d ../ket-qua/diem-kiem/$ck ] && cp -r ../ket-qua/diem-kiem/$ck . && cp ../ket-qua/diem-kiem/$f . || true
             [ -d ../ket-qua/diem-kiem/B_$tag ] && cp -r ../ket-qua/diem-kiem/B_$tag . || true
           fi
+          [ -n "${{ matrix.stop }}" ] && export CKPT_MID_STOP="${{ matrix.stop }}"
+          if [ -n "${{ matrix.can_ck }}" ] && [ ! -d $ck ]; then echo "KHONG CO diem kiem $ck -- dung"; exit 1; fi
           touch $f
           chay(){
             rs=""; ls $ck/r0of${{ matrix.nhan }}_s*.npz >/dev/null 2>&1 && rs="--resume"
             echo "=== CHANG $CHANG $(date -u +%FT%TZ) ${rs:-tu dau} (GitHub Actions)" > $f.cur
             echo "=== MAY: $(nproc) nhan; $(grep -m1 "model name" /proc/cpuinfo | cut -d: -f2)" >> $f.cur
-            timeout ${{ matrix.phut || env.PHUT }}m mpirun -n ${{ matrix.nhan }} python3 -u benchmark_A.py \
+            timeout $(( ${{ matrix.phut || env.PHUT }} * 60 - SECONDS ))s mpirun -n ${{ matrix.nhan }} python3 -u benchmark_A.py \
               ${{ matrix.args }} --ckpt $ck $rs --out $tag >> $f.cur 2>&1
             echo "=== EXIT=$? $(date -u +%FT%TZ)" >> $f.cur
             cat $f.cur >> $f
           }
           if ! grep -q "PEAK LOAD" $f; then
             chay
-            if grep -q "PHAN HOACH KHAC\|KHONG CO DIEM KIEM CHUNG" $f.cur; then
+            # ca kiem diem kiem giua buoc: bi dung chu y (CKPT_MID_STOP) thi chay tiep ngay
+            while grep -q "CKPT-MID-STOP" $f.cur && ! grep -q "PEAK LOAD" $f && [ $SECONDS -lt 18000 ]; do chay; done
+            if [ -z "${{ matrix.can_ck }}" ] && grep -q "PHAN HOACH KHAC\|KHONG CO DIEM KIEM CHUNG" $f.cur; then
               rm -rf $ck; echo "=== diem kiem khong dung duoc -> chay lai tu dau" >> $f
               chay
             fi
@@ -305,7 +317,7 @@ jobs:
             sed -i "s/damage_${M}_ell${E//./\\.}\.h5/$tag.h5/g" $tag.xdmf
             python3 measure_kink.py $tag.xdmf --ell $E --dmin 0.2 --x0 0.60 --ve > goc_$tag.txt 2>&1 || true
           fi
-          D=../ket-qua/2026-12-22-vong14-C; mkdir -p $D/truong
+          D=../ket-qua/2026-12-22-vong14-C/noi; mkdir -p $D/truong
           cp -f $f $D/; [ -s goc_$tag.txt ] && cp -f goc_$tag.txt $D/ || true
           [ -s $tag.h5 ] && cp -f $tag.h5 $tag.xdmf $D/truong/ || true
           ls loaddisp_*$tag*.txt >/dev/null 2>&1 && cp -f loaddisp_*$tag*.txt $D/ || true
@@ -326,7 +338,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add ket-qua/2026-12-22-vong14-C || exit 0
+          git add ket-qua/2026-12-22-vong14-C/noi || exit 0
           git commit -qm "Actions: ${{ matrix.tag }} sau chang $CHANG (run ${{ github.run_id }})" || exit 0
           for i in 1 2 3 4 5; do (git pull -q --rebase -X theirs || git rebase --abort) && git push -q && break; sleep $((3*i)); done
 
@@ -372,19 +384,23 @@ jobs:
             [ -d ../ket-qua/diem-kiem/$ck ] && cp -r ../ket-qua/diem-kiem/$ck . && cp ../ket-qua/diem-kiem/$f . || true
             [ -d ../ket-qua/diem-kiem/B_$tag ] && cp -r ../ket-qua/diem-kiem/B_$tag . || true
           fi
+          [ -n "${{ matrix.stop }}" ] && export CKPT_MID_STOP="${{ matrix.stop }}"
+          if [ -n "${{ matrix.can_ck }}" ] && [ ! -d $ck ]; then echo "KHONG CO diem kiem $ck -- dung"; exit 1; fi
           touch $f
           chay(){
             rs=""; ls $ck/r0of${{ matrix.nhan }}_s*.npz >/dev/null 2>&1 && rs="--resume"
             echo "=== CHANG $CHANG $(date -u +%FT%TZ) ${rs:-tu dau} (GitHub Actions)" > $f.cur
             echo "=== MAY: $(nproc) nhan; $(grep -m1 "model name" /proc/cpuinfo | cut -d: -f2)" >> $f.cur
-            timeout ${{ matrix.phut || env.PHUT }}m mpirun -n ${{ matrix.nhan }} python3 -u benchmark_A.py \
+            timeout $(( ${{ matrix.phut || env.PHUT }} * 60 - SECONDS ))s mpirun -n ${{ matrix.nhan }} python3 -u benchmark_A.py \
               ${{ matrix.args }} --ckpt $ck $rs --out $tag >> $f.cur 2>&1
             echo "=== EXIT=$? $(date -u +%FT%TZ)" >> $f.cur
             cat $f.cur >> $f
           }
           if ! grep -q "PEAK LOAD" $f; then
             chay
-            if grep -q "PHAN HOACH KHAC\|KHONG CO DIEM KIEM CHUNG" $f.cur; then
+            # ca kiem diem kiem giua buoc: bi dung chu y (CKPT_MID_STOP) thi chay tiep ngay
+            while grep -q "CKPT-MID-STOP" $f.cur && ! grep -q "PEAK LOAD" $f && [ $SECONDS -lt 18000 ]; do chay; done
+            if [ -z "${{ matrix.can_ck }}" ] && grep -q "PHAN HOACH KHAC\|KHONG CO DIEM KIEM CHUNG" $f.cur; then
               rm -rf $ck; echo "=== diem kiem khong dung duoc -> chay lai tu dau" >> $f
               chay
             fi
@@ -397,7 +413,7 @@ jobs:
             sed -i "s/damage_${M}_ell${E//./\\.}\.h5/$tag.h5/g" $tag.xdmf
             python3 measure_kink.py $tag.xdmf --ell $E --dmin 0.2 --x0 0.60 --ve > goc_$tag.txt 2>&1 || true
           fi
-          D=../ket-qua/2026-12-22-vong14-C; mkdir -p $D/truong
+          D=../ket-qua/2026-12-22-vong14-C/noi; mkdir -p $D/truong
           cp -f $f $D/; [ -s goc_$tag.txt ] && cp -f goc_$tag.txt $D/ || true
           [ -s $tag.h5 ] && cp -f $tag.h5 $tag.xdmf $D/truong/ || true
           ls loaddisp_*$tag*.txt >/dev/null 2>&1 && cp -f loaddisp_*$tag*.txt $D/ || true
@@ -418,7 +434,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add ket-qua/2026-12-22-vong14-C || exit 0
+          git add ket-qua/2026-12-22-vong14-C/noi || exit 0
           git commit -qm "Actions: ${{ matrix.tag }} sau chang $CHANG (run ${{ github.run_id }})" || exit 0
           for i in 1 2 3 4 5; do (git pull -q --rebase -X theirs || git rebase --abort) && git push -q && break; sleep $((3*i)); done
 
@@ -464,19 +480,23 @@ jobs:
             [ -d ../ket-qua/diem-kiem/$ck ] && cp -r ../ket-qua/diem-kiem/$ck . && cp ../ket-qua/diem-kiem/$f . || true
             [ -d ../ket-qua/diem-kiem/B_$tag ] && cp -r ../ket-qua/diem-kiem/B_$tag . || true
           fi
+          [ -n "${{ matrix.stop }}" ] && export CKPT_MID_STOP="${{ matrix.stop }}"
+          if [ -n "${{ matrix.can_ck }}" ] && [ ! -d $ck ]; then echo "KHONG CO diem kiem $ck -- dung"; exit 1; fi
           touch $f
           chay(){
             rs=""; ls $ck/r0of${{ matrix.nhan }}_s*.npz >/dev/null 2>&1 && rs="--resume"
             echo "=== CHANG $CHANG $(date -u +%FT%TZ) ${rs:-tu dau} (GitHub Actions)" > $f.cur
             echo "=== MAY: $(nproc) nhan; $(grep -m1 "model name" /proc/cpuinfo | cut -d: -f2)" >> $f.cur
-            timeout ${{ matrix.phut || env.PHUT }}m mpirun -n ${{ matrix.nhan }} python3 -u benchmark_A.py \
+            timeout $(( ${{ matrix.phut || env.PHUT }} * 60 - SECONDS ))s mpirun -n ${{ matrix.nhan }} python3 -u benchmark_A.py \
               ${{ matrix.args }} --ckpt $ck $rs --out $tag >> $f.cur 2>&1
             echo "=== EXIT=$? $(date -u +%FT%TZ)" >> $f.cur
             cat $f.cur >> $f
           }
           if ! grep -q "PEAK LOAD" $f; then
             chay
-            if grep -q "PHAN HOACH KHAC\|KHONG CO DIEM KIEM CHUNG" $f.cur; then
+            # ca kiem diem kiem giua buoc: bi dung chu y (CKPT_MID_STOP) thi chay tiep ngay
+            while grep -q "CKPT-MID-STOP" $f.cur && ! grep -q "PEAK LOAD" $f && [ $SECONDS -lt 18000 ]; do chay; done
+            if [ -z "${{ matrix.can_ck }}" ] && grep -q "PHAN HOACH KHAC\|KHONG CO DIEM KIEM CHUNG" $f.cur; then
               rm -rf $ck; echo "=== diem kiem khong dung duoc -> chay lai tu dau" >> $f
               chay
             fi
@@ -489,7 +509,7 @@ jobs:
             sed -i "s/damage_${M}_ell${E//./\\.}\.h5/$tag.h5/g" $tag.xdmf
             python3 measure_kink.py $tag.xdmf --ell $E --dmin 0.2 --x0 0.60 --ve > goc_$tag.txt 2>&1 || true
           fi
-          D=../ket-qua/2026-12-22-vong14-C; mkdir -p $D/truong
+          D=../ket-qua/2026-12-22-vong14-C/noi; mkdir -p $D/truong
           cp -f $f $D/; [ -s goc_$tag.txt ] && cp -f goc_$tag.txt $D/ || true
           [ -s $tag.h5 ] && cp -f $tag.h5 $tag.xdmf $D/truong/ || true
           ls loaddisp_*$tag*.txt >/dev/null 2>&1 && cp -f loaddisp_*$tag*.txt $D/ || true
@@ -510,7 +530,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add ket-qua/2026-12-22-vong14-C || exit 0
+          git add ket-qua/2026-12-22-vong14-C/noi || exit 0
           git commit -qm "Actions: ${{ matrix.tag }} sau chang $CHANG (run ${{ github.run_id }})" || exit 0
           for i in 1 2 3 4 5; do (git pull -q --rebase -X theirs || git rebase --abort) && git push -q && break; sleep $((3*i)); done
 
@@ -556,19 +576,23 @@ jobs:
             [ -d ../ket-qua/diem-kiem/$ck ] && cp -r ../ket-qua/diem-kiem/$ck . && cp ../ket-qua/diem-kiem/$f . || true
             [ -d ../ket-qua/diem-kiem/B_$tag ] && cp -r ../ket-qua/diem-kiem/B_$tag . || true
           fi
+          [ -n "${{ matrix.stop }}" ] && export CKPT_MID_STOP="${{ matrix.stop }}"
+          if [ -n "${{ matrix.can_ck }}" ] && [ ! -d $ck ]; then echo "KHONG CO diem kiem $ck -- dung"; exit 1; fi
           touch $f
           chay(){
             rs=""; ls $ck/r0of${{ matrix.nhan }}_s*.npz >/dev/null 2>&1 && rs="--resume"
             echo "=== CHANG $CHANG $(date -u +%FT%TZ) ${rs:-tu dau} (GitHub Actions)" > $f.cur
             echo "=== MAY: $(nproc) nhan; $(grep -m1 "model name" /proc/cpuinfo | cut -d: -f2)" >> $f.cur
-            timeout ${{ matrix.phut || env.PHUT }}m mpirun -n ${{ matrix.nhan }} python3 -u benchmark_A.py \
+            timeout $(( ${{ matrix.phut || env.PHUT }} * 60 - SECONDS ))s mpirun -n ${{ matrix.nhan }} python3 -u benchmark_A.py \
               ${{ matrix.args }} --ckpt $ck $rs --out $tag >> $f.cur 2>&1
             echo "=== EXIT=$? $(date -u +%FT%TZ)" >> $f.cur
             cat $f.cur >> $f
           }
           if ! grep -q "PEAK LOAD" $f; then
             chay
-            if grep -q "PHAN HOACH KHAC\|KHONG CO DIEM KIEM CHUNG" $f.cur; then
+            # ca kiem diem kiem giua buoc: bi dung chu y (CKPT_MID_STOP) thi chay tiep ngay
+            while grep -q "CKPT-MID-STOP" $f.cur && ! grep -q "PEAK LOAD" $f && [ $SECONDS -lt 18000 ]; do chay; done
+            if [ -z "${{ matrix.can_ck }}" ] && grep -q "PHAN HOACH KHAC\|KHONG CO DIEM KIEM CHUNG" $f.cur; then
               rm -rf $ck; echo "=== diem kiem khong dung duoc -> chay lai tu dau" >> $f
               chay
             fi
@@ -581,7 +605,7 @@ jobs:
             sed -i "s/damage_${M}_ell${E//./\\.}\.h5/$tag.h5/g" $tag.xdmf
             python3 measure_kink.py $tag.xdmf --ell $E --dmin 0.2 --x0 0.60 --ve > goc_$tag.txt 2>&1 || true
           fi
-          D=../ket-qua/2026-12-22-vong14-C; mkdir -p $D/truong
+          D=../ket-qua/2026-12-22-vong14-C/noi; mkdir -p $D/truong
           cp -f $f $D/; [ -s goc_$tag.txt ] && cp -f goc_$tag.txt $D/ || true
           [ -s $tag.h5 ] && cp -f $tag.h5 $tag.xdmf $D/truong/ || true
           ls loaddisp_*$tag*.txt >/dev/null 2>&1 && cp -f loaddisp_*$tag*.txt $D/ || true
@@ -602,7 +626,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add ket-qua/2026-12-22-vong14-C || exit 0
+          git add ket-qua/2026-12-22-vong14-C/noi || exit 0
           git commit -qm "Actions: ${{ matrix.tag }} sau chang $CHANG (run ${{ github.run_id }})" || exit 0
           for i in 1 2 3 4 5; do (git pull -q --rebase -X theirs || git rebase --abort) && git push -q && break; sleep $((3*i)); done
 
@@ -648,19 +672,23 @@ jobs:
             [ -d ../ket-qua/diem-kiem/$ck ] && cp -r ../ket-qua/diem-kiem/$ck . && cp ../ket-qua/diem-kiem/$f . || true
             [ -d ../ket-qua/diem-kiem/B_$tag ] && cp -r ../ket-qua/diem-kiem/B_$tag . || true
           fi
+          [ -n "${{ matrix.stop }}" ] && export CKPT_MID_STOP="${{ matrix.stop }}"
+          if [ -n "${{ matrix.can_ck }}" ] && [ ! -d $ck ]; then echo "KHONG CO diem kiem $ck -- dung"; exit 1; fi
           touch $f
           chay(){
             rs=""; ls $ck/r0of${{ matrix.nhan }}_s*.npz >/dev/null 2>&1 && rs="--resume"
             echo "=== CHANG $CHANG $(date -u +%FT%TZ) ${rs:-tu dau} (GitHub Actions)" > $f.cur
             echo "=== MAY: $(nproc) nhan; $(grep -m1 "model name" /proc/cpuinfo | cut -d: -f2)" >> $f.cur
-            timeout ${{ matrix.phut || env.PHUT }}m mpirun -n ${{ matrix.nhan }} python3 -u benchmark_A.py \
+            timeout $(( ${{ matrix.phut || env.PHUT }} * 60 - SECONDS ))s mpirun -n ${{ matrix.nhan }} python3 -u benchmark_A.py \
               ${{ matrix.args }} --ckpt $ck $rs --out $tag >> $f.cur 2>&1
             echo "=== EXIT=$? $(date -u +%FT%TZ)" >> $f.cur
             cat $f.cur >> $f
           }
           if ! grep -q "PEAK LOAD" $f; then
             chay
-            if grep -q "PHAN HOACH KHAC\|KHONG CO DIEM KIEM CHUNG" $f.cur; then
+            # ca kiem diem kiem giua buoc: bi dung chu y (CKPT_MID_STOP) thi chay tiep ngay
+            while grep -q "CKPT-MID-STOP" $f.cur && ! grep -q "PEAK LOAD" $f && [ $SECONDS -lt 18000 ]; do chay; done
+            if [ -z "${{ matrix.can_ck }}" ] && grep -q "PHAN HOACH KHAC\|KHONG CO DIEM KIEM CHUNG" $f.cur; then
               rm -rf $ck; echo "=== diem kiem khong dung duoc -> chay lai tu dau" >> $f
               chay
             fi
@@ -673,7 +701,7 @@ jobs:
             sed -i "s/damage_${M}_ell${E//./\\.}\.h5/$tag.h5/g" $tag.xdmf
             python3 measure_kink.py $tag.xdmf --ell $E --dmin 0.2 --x0 0.60 --ve > goc_$tag.txt 2>&1 || true
           fi
-          D=../ket-qua/2026-12-22-vong14-C; mkdir -p $D/truong
+          D=../ket-qua/2026-12-22-vong14-C/noi; mkdir -p $D/truong
           cp -f $f $D/; [ -s goc_$tag.txt ] && cp -f goc_$tag.txt $D/ || true
           [ -s $tag.h5 ] && cp -f $tag.h5 $tag.xdmf $D/truong/ || true
           ls loaddisp_*$tag*.txt >/dev/null 2>&1 && cp -f loaddisp_*$tag*.txt $D/ || true
@@ -694,7 +722,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add ket-qua/2026-12-22-vong14-C || exit 0
+          git add ket-qua/2026-12-22-vong14-C/noi || exit 0
           git commit -qm "Actions: ${{ matrix.tag }} sau chang $CHANG (run ${{ github.run_id }})" || exit 0
           for i in 1 2 3 4 5; do (git pull -q --rebase -X theirs || git rebase --abort) && git push -q && break; sleep $((3*i)); done
 
@@ -740,19 +768,23 @@ jobs:
             [ -d ../ket-qua/diem-kiem/$ck ] && cp -r ../ket-qua/diem-kiem/$ck . && cp ../ket-qua/diem-kiem/$f . || true
             [ -d ../ket-qua/diem-kiem/B_$tag ] && cp -r ../ket-qua/diem-kiem/B_$tag . || true
           fi
+          [ -n "${{ matrix.stop }}" ] && export CKPT_MID_STOP="${{ matrix.stop }}"
+          if [ -n "${{ matrix.can_ck }}" ] && [ ! -d $ck ]; then echo "KHONG CO diem kiem $ck -- dung"; exit 1; fi
           touch $f
           chay(){
             rs=""; ls $ck/r0of${{ matrix.nhan }}_s*.npz >/dev/null 2>&1 && rs="--resume"
             echo "=== CHANG $CHANG $(date -u +%FT%TZ) ${rs:-tu dau} (GitHub Actions)" > $f.cur
             echo "=== MAY: $(nproc) nhan; $(grep -m1 "model name" /proc/cpuinfo | cut -d: -f2)" >> $f.cur
-            timeout ${{ matrix.phut || env.PHUT }}m mpirun -n ${{ matrix.nhan }} python3 -u benchmark_A.py \
+            timeout $(( ${{ matrix.phut || env.PHUT }} * 60 - SECONDS ))s mpirun -n ${{ matrix.nhan }} python3 -u benchmark_A.py \
               ${{ matrix.args }} --ckpt $ck $rs --out $tag >> $f.cur 2>&1
             echo "=== EXIT=$? $(date -u +%FT%TZ)" >> $f.cur
             cat $f.cur >> $f
           }
           if ! grep -q "PEAK LOAD" $f; then
             chay
-            if grep -q "PHAN HOACH KHAC\|KHONG CO DIEM KIEM CHUNG" $f.cur; then
+            # ca kiem diem kiem giua buoc: bi dung chu y (CKPT_MID_STOP) thi chay tiep ngay
+            while grep -q "CKPT-MID-STOP" $f.cur && ! grep -q "PEAK LOAD" $f && [ $SECONDS -lt 18000 ]; do chay; done
+            if [ -z "${{ matrix.can_ck }}" ] && grep -q "PHAN HOACH KHAC\|KHONG CO DIEM KIEM CHUNG" $f.cur; then
               rm -rf $ck; echo "=== diem kiem khong dung duoc -> chay lai tu dau" >> $f
               chay
             fi
@@ -765,7 +797,7 @@ jobs:
             sed -i "s/damage_${M}_ell${E//./\\.}\.h5/$tag.h5/g" $tag.xdmf
             python3 measure_kink.py $tag.xdmf --ell $E --dmin 0.2 --x0 0.60 --ve > goc_$tag.txt 2>&1 || true
           fi
-          D=../ket-qua/2026-12-22-vong14-C; mkdir -p $D/truong
+          D=../ket-qua/2026-12-22-vong14-C/noi; mkdir -p $D/truong
           cp -f $f $D/; [ -s goc_$tag.txt ] && cp -f goc_$tag.txt $D/ || true
           [ -s $tag.h5 ] && cp -f $tag.h5 $tag.xdmf $D/truong/ || true
           ls loaddisp_*$tag*.txt >/dev/null 2>&1 && cp -f loaddisp_*$tag*.txt $D/ || true
@@ -786,7 +818,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add ket-qua/2026-12-22-vong14-C || exit 0
+          git add ket-qua/2026-12-22-vong14-C/noi || exit 0
           git commit -qm "Actions: ${{ matrix.tag }} sau chang $CHANG (run ${{ github.run_id }})" || exit 0
           for i in 1 2 3 4 5; do (git pull -q --rebase -X theirs || git rebase --abort) && git push -q && break; sleep $((3*i)); done
 
@@ -832,19 +864,23 @@ jobs:
             [ -d ../ket-qua/diem-kiem/$ck ] && cp -r ../ket-qua/diem-kiem/$ck . && cp ../ket-qua/diem-kiem/$f . || true
             [ -d ../ket-qua/diem-kiem/B_$tag ] && cp -r ../ket-qua/diem-kiem/B_$tag . || true
           fi
+          [ -n "${{ matrix.stop }}" ] && export CKPT_MID_STOP="${{ matrix.stop }}"
+          if [ -n "${{ matrix.can_ck }}" ] && [ ! -d $ck ]; then echo "KHONG CO diem kiem $ck -- dung"; exit 1; fi
           touch $f
           chay(){
             rs=""; ls $ck/r0of${{ matrix.nhan }}_s*.npz >/dev/null 2>&1 && rs="--resume"
             echo "=== CHANG $CHANG $(date -u +%FT%TZ) ${rs:-tu dau} (GitHub Actions)" > $f.cur
             echo "=== MAY: $(nproc) nhan; $(grep -m1 "model name" /proc/cpuinfo | cut -d: -f2)" >> $f.cur
-            timeout ${{ matrix.phut || env.PHUT }}m mpirun -n ${{ matrix.nhan }} python3 -u benchmark_A.py \
+            timeout $(( ${{ matrix.phut || env.PHUT }} * 60 - SECONDS ))s mpirun -n ${{ matrix.nhan }} python3 -u benchmark_A.py \
               ${{ matrix.args }} --ckpt $ck $rs --out $tag >> $f.cur 2>&1
             echo "=== EXIT=$? $(date -u +%FT%TZ)" >> $f.cur
             cat $f.cur >> $f
           }
           if ! grep -q "PEAK LOAD" $f; then
             chay
-            if grep -q "PHAN HOACH KHAC\|KHONG CO DIEM KIEM CHUNG" $f.cur; then
+            # ca kiem diem kiem giua buoc: bi dung chu y (CKPT_MID_STOP) thi chay tiep ngay
+            while grep -q "CKPT-MID-STOP" $f.cur && ! grep -q "PEAK LOAD" $f && [ $SECONDS -lt 18000 ]; do chay; done
+            if [ -z "${{ matrix.can_ck }}" ] && grep -q "PHAN HOACH KHAC\|KHONG CO DIEM KIEM CHUNG" $f.cur; then
               rm -rf $ck; echo "=== diem kiem khong dung duoc -> chay lai tu dau" >> $f
               chay
             fi
@@ -857,7 +893,7 @@ jobs:
             sed -i "s/damage_${M}_ell${E//./\\.}\.h5/$tag.h5/g" $tag.xdmf
             python3 measure_kink.py $tag.xdmf --ell $E --dmin 0.2 --x0 0.60 --ve > goc_$tag.txt 2>&1 || true
           fi
-          D=../ket-qua/2026-12-22-vong14-C; mkdir -p $D/truong
+          D=../ket-qua/2026-12-22-vong14-C/noi; mkdir -p $D/truong
           cp -f $f $D/; [ -s goc_$tag.txt ] && cp -f goc_$tag.txt $D/ || true
           [ -s $tag.h5 ] && cp -f $tag.h5 $tag.xdmf $D/truong/ || true
           ls loaddisp_*$tag*.txt >/dev/null 2>&1 && cp -f loaddisp_*$tag*.txt $D/ || true
@@ -878,7 +914,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add ket-qua/2026-12-22-vong14-C || exit 0
+          git add ket-qua/2026-12-22-vong14-C/noi || exit 0
           git commit -qm "Actions: ${{ matrix.tag }} sau chang $CHANG (run ${{ github.run_id }})" || exit 0
           for i in 1 2 3 4 5; do (git pull -q --rebase -X theirs || git rebase --abort) && git push -q && break; sleep $((3*i)); done
 
@@ -924,19 +960,23 @@ jobs:
             [ -d ../ket-qua/diem-kiem/$ck ] && cp -r ../ket-qua/diem-kiem/$ck . && cp ../ket-qua/diem-kiem/$f . || true
             [ -d ../ket-qua/diem-kiem/B_$tag ] && cp -r ../ket-qua/diem-kiem/B_$tag . || true
           fi
+          [ -n "${{ matrix.stop }}" ] && export CKPT_MID_STOP="${{ matrix.stop }}"
+          if [ -n "${{ matrix.can_ck }}" ] && [ ! -d $ck ]; then echo "KHONG CO diem kiem $ck -- dung"; exit 1; fi
           touch $f
           chay(){
             rs=""; ls $ck/r0of${{ matrix.nhan }}_s*.npz >/dev/null 2>&1 && rs="--resume"
             echo "=== CHANG $CHANG $(date -u +%FT%TZ) ${rs:-tu dau} (GitHub Actions)" > $f.cur
             echo "=== MAY: $(nproc) nhan; $(grep -m1 "model name" /proc/cpuinfo | cut -d: -f2)" >> $f.cur
-            timeout ${{ matrix.phut || env.PHUT }}m mpirun -n ${{ matrix.nhan }} python3 -u benchmark_A.py \
+            timeout $(( ${{ matrix.phut || env.PHUT }} * 60 - SECONDS ))s mpirun -n ${{ matrix.nhan }} python3 -u benchmark_A.py \
               ${{ matrix.args }} --ckpt $ck $rs --out $tag >> $f.cur 2>&1
             echo "=== EXIT=$? $(date -u +%FT%TZ)" >> $f.cur
             cat $f.cur >> $f
           }
           if ! grep -q "PEAK LOAD" $f; then
             chay
-            if grep -q "PHAN HOACH KHAC\|KHONG CO DIEM KIEM CHUNG" $f.cur; then
+            # ca kiem diem kiem giua buoc: bi dung chu y (CKPT_MID_STOP) thi chay tiep ngay
+            while grep -q "CKPT-MID-STOP" $f.cur && ! grep -q "PEAK LOAD" $f && [ $SECONDS -lt 18000 ]; do chay; done
+            if [ -z "${{ matrix.can_ck }}" ] && grep -q "PHAN HOACH KHAC\|KHONG CO DIEM KIEM CHUNG" $f.cur; then
               rm -rf $ck; echo "=== diem kiem khong dung duoc -> chay lai tu dau" >> $f
               chay
             fi
@@ -949,7 +989,7 @@ jobs:
             sed -i "s/damage_${M}_ell${E//./\\.}\.h5/$tag.h5/g" $tag.xdmf
             python3 measure_kink.py $tag.xdmf --ell $E --dmin 0.2 --x0 0.60 --ve > goc_$tag.txt 2>&1 || true
           fi
-          D=../ket-qua/2026-12-22-vong14-C; mkdir -p $D/truong
+          D=../ket-qua/2026-12-22-vong14-C/noi; mkdir -p $D/truong
           cp -f $f $D/; [ -s goc_$tag.txt ] && cp -f goc_$tag.txt $D/ || true
           [ -s $tag.h5 ] && cp -f $tag.h5 $tag.xdmf $D/truong/ || true
           ls loaddisp_*$tag*.txt >/dev/null 2>&1 && cp -f loaddisp_*$tag*.txt $D/ || true
@@ -970,7 +1010,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add ket-qua/2026-12-22-vong14-C || exit 0
+          git add ket-qua/2026-12-22-vong14-C/noi || exit 0
           git commit -qm "Actions: ${{ matrix.tag }} sau chang $CHANG (run ${{ github.run_id }})" || exit 0
           for i in 1 2 3 4 5; do (git pull -q --rebase -X theirs || git rebase --abort) && git push -q && break; sleep $((3*i)); done
 
@@ -1016,19 +1056,23 @@ jobs:
             [ -d ../ket-qua/diem-kiem/$ck ] && cp -r ../ket-qua/diem-kiem/$ck . && cp ../ket-qua/diem-kiem/$f . || true
             [ -d ../ket-qua/diem-kiem/B_$tag ] && cp -r ../ket-qua/diem-kiem/B_$tag . || true
           fi
+          [ -n "${{ matrix.stop }}" ] && export CKPT_MID_STOP="${{ matrix.stop }}"
+          if [ -n "${{ matrix.can_ck }}" ] && [ ! -d $ck ]; then echo "KHONG CO diem kiem $ck -- dung"; exit 1; fi
           touch $f
           chay(){
             rs=""; ls $ck/r0of${{ matrix.nhan }}_s*.npz >/dev/null 2>&1 && rs="--resume"
             echo "=== CHANG $CHANG $(date -u +%FT%TZ) ${rs:-tu dau} (GitHub Actions)" > $f.cur
             echo "=== MAY: $(nproc) nhan; $(grep -m1 "model name" /proc/cpuinfo | cut -d: -f2)" >> $f.cur
-            timeout ${{ matrix.phut || env.PHUT }}m mpirun -n ${{ matrix.nhan }} python3 -u benchmark_A.py \
+            timeout $(( ${{ matrix.phut || env.PHUT }} * 60 - SECONDS ))s mpirun -n ${{ matrix.nhan }} python3 -u benchmark_A.py \
               ${{ matrix.args }} --ckpt $ck $rs --out $tag >> $f.cur 2>&1
             echo "=== EXIT=$? $(date -u +%FT%TZ)" >> $f.cur
             cat $f.cur >> $f
           }
           if ! grep -q "PEAK LOAD" $f; then
             chay
-            if grep -q "PHAN HOACH KHAC\|KHONG CO DIEM KIEM CHUNG" $f.cur; then
+            # ca kiem diem kiem giua buoc: bi dung chu y (CKPT_MID_STOP) thi chay tiep ngay
+            while grep -q "CKPT-MID-STOP" $f.cur && ! grep -q "PEAK LOAD" $f && [ $SECONDS -lt 18000 ]; do chay; done
+            if [ -z "${{ matrix.can_ck }}" ] && grep -q "PHAN HOACH KHAC\|KHONG CO DIEM KIEM CHUNG" $f.cur; then
               rm -rf $ck; echo "=== diem kiem khong dung duoc -> chay lai tu dau" >> $f
               chay
             fi
@@ -1041,7 +1085,7 @@ jobs:
             sed -i "s/damage_${M}_ell${E//./\\.}\.h5/$tag.h5/g" $tag.xdmf
             python3 measure_kink.py $tag.xdmf --ell $E --dmin 0.2 --x0 0.60 --ve > goc_$tag.txt 2>&1 || true
           fi
-          D=../ket-qua/2026-12-22-vong14-C; mkdir -p $D/truong
+          D=../ket-qua/2026-12-22-vong14-C/noi; mkdir -p $D/truong
           cp -f $f $D/; [ -s goc_$tag.txt ] && cp -f goc_$tag.txt $D/ || true
           [ -s $tag.h5 ] && cp -f $tag.h5 $tag.xdmf $D/truong/ || true
           ls loaddisp_*$tag*.txt >/dev/null 2>&1 && cp -f loaddisp_*$tag*.txt $D/ || true
@@ -1062,7 +1106,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add ket-qua/2026-12-22-vong14-C || exit 0
+          git add ket-qua/2026-12-22-vong14-C/noi || exit 0
           git commit -qm "Actions: ${{ matrix.tag }} sau chang $CHANG (run ${{ github.run_id }})" || exit 0
           for i in 1 2 3 4 5; do (git pull -q --rebase -X theirs || git rebase --abort) && git push -q && break; sleep $((3*i)); done
 
@@ -1108,19 +1152,23 @@ jobs:
             [ -d ../ket-qua/diem-kiem/$ck ] && cp -r ../ket-qua/diem-kiem/$ck . && cp ../ket-qua/diem-kiem/$f . || true
             [ -d ../ket-qua/diem-kiem/B_$tag ] && cp -r ../ket-qua/diem-kiem/B_$tag . || true
           fi
+          [ -n "${{ matrix.stop }}" ] && export CKPT_MID_STOP="${{ matrix.stop }}"
+          if [ -n "${{ matrix.can_ck }}" ] && [ ! -d $ck ]; then echo "KHONG CO diem kiem $ck -- dung"; exit 1; fi
           touch $f
           chay(){
             rs=""; ls $ck/r0of${{ matrix.nhan }}_s*.npz >/dev/null 2>&1 && rs="--resume"
             echo "=== CHANG $CHANG $(date -u +%FT%TZ) ${rs:-tu dau} (GitHub Actions)" > $f.cur
             echo "=== MAY: $(nproc) nhan; $(grep -m1 "model name" /proc/cpuinfo | cut -d: -f2)" >> $f.cur
-            timeout ${{ matrix.phut || env.PHUT }}m mpirun -n ${{ matrix.nhan }} python3 -u benchmark_A.py \
+            timeout $(( ${{ matrix.phut || env.PHUT }} * 60 - SECONDS ))s mpirun -n ${{ matrix.nhan }} python3 -u benchmark_A.py \
               ${{ matrix.args }} --ckpt $ck $rs --out $tag >> $f.cur 2>&1
             echo "=== EXIT=$? $(date -u +%FT%TZ)" >> $f.cur
             cat $f.cur >> $f
           }
           if ! grep -q "PEAK LOAD" $f; then
             chay
-            if grep -q "PHAN HOACH KHAC\|KHONG CO DIEM KIEM CHUNG" $f.cur; then
+            # ca kiem diem kiem giua buoc: bi dung chu y (CKPT_MID_STOP) thi chay tiep ngay
+            while grep -q "CKPT-MID-STOP" $f.cur && ! grep -q "PEAK LOAD" $f && [ $SECONDS -lt 18000 ]; do chay; done
+            if [ -z "${{ matrix.can_ck }}" ] && grep -q "PHAN HOACH KHAC\|KHONG CO DIEM KIEM CHUNG" $f.cur; then
               rm -rf $ck; echo "=== diem kiem khong dung duoc -> chay lai tu dau" >> $f
               chay
             fi
@@ -1133,7 +1181,7 @@ jobs:
             sed -i "s/damage_${M}_ell${E//./\\.}\.h5/$tag.h5/g" $tag.xdmf
             python3 measure_kink.py $tag.xdmf --ell $E --dmin 0.2 --x0 0.60 --ve > goc_$tag.txt 2>&1 || true
           fi
-          D=../ket-qua/2026-12-22-vong14-C; mkdir -p $D/truong
+          D=../ket-qua/2026-12-22-vong14-C/noi; mkdir -p $D/truong
           cp -f $f $D/; [ -s goc_$tag.txt ] && cp -f goc_$tag.txt $D/ || true
           [ -s $tag.h5 ] && cp -f $tag.h5 $tag.xdmf $D/truong/ || true
           ls loaddisp_*$tag*.txt >/dev/null 2>&1 && cp -f loaddisp_*$tag*.txt $D/ || true
@@ -1154,7 +1202,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add ket-qua/2026-12-22-vong14-C || exit 0
+          git add ket-qua/2026-12-22-vong14-C/noi || exit 0
           git commit -qm "Actions: ${{ matrix.tag }} sau chang $CHANG (run ${{ github.run_id }})" || exit 0
           for i in 1 2 3 4 5; do (git pull -q --rebase -X theirs || git rebase --abort) && git push -q && break; sleep $((3*i)); done
 
@@ -1200,19 +1248,23 @@ jobs:
             [ -d ../ket-qua/diem-kiem/$ck ] && cp -r ../ket-qua/diem-kiem/$ck . && cp ../ket-qua/diem-kiem/$f . || true
             [ -d ../ket-qua/diem-kiem/B_$tag ] && cp -r ../ket-qua/diem-kiem/B_$tag . || true
           fi
+          [ -n "${{ matrix.stop }}" ] && export CKPT_MID_STOP="${{ matrix.stop }}"
+          if [ -n "${{ matrix.can_ck }}" ] && [ ! -d $ck ]; then echo "KHONG CO diem kiem $ck -- dung"; exit 1; fi
           touch $f
           chay(){
             rs=""; ls $ck/r0of${{ matrix.nhan }}_s*.npz >/dev/null 2>&1 && rs="--resume"
             echo "=== CHANG $CHANG $(date -u +%FT%TZ) ${rs:-tu dau} (GitHub Actions)" > $f.cur
             echo "=== MAY: $(nproc) nhan; $(grep -m1 "model name" /proc/cpuinfo | cut -d: -f2)" >> $f.cur
-            timeout ${{ matrix.phut || env.PHUT }}m mpirun -n ${{ matrix.nhan }} python3 -u benchmark_A.py \
+            timeout $(( ${{ matrix.phut || env.PHUT }} * 60 - SECONDS ))s mpirun -n ${{ matrix.nhan }} python3 -u benchmark_A.py \
               ${{ matrix.args }} --ckpt $ck $rs --out $tag >> $f.cur 2>&1
             echo "=== EXIT=$? $(date -u +%FT%TZ)" >> $f.cur
             cat $f.cur >> $f
           }
           if ! grep -q "PEAK LOAD" $f; then
             chay
-            if grep -q "PHAN HOACH KHAC\|KHONG CO DIEM KIEM CHUNG" $f.cur; then
+            # ca kiem diem kiem giua buoc: bi dung chu y (CKPT_MID_STOP) thi chay tiep ngay
+            while grep -q "CKPT-MID-STOP" $f.cur && ! grep -q "PEAK LOAD" $f && [ $SECONDS -lt 18000 ]; do chay; done
+            if [ -z "${{ matrix.can_ck }}" ] && grep -q "PHAN HOACH KHAC\|KHONG CO DIEM KIEM CHUNG" $f.cur; then
               rm -rf $ck; echo "=== diem kiem khong dung duoc -> chay lai tu dau" >> $f
               chay
             fi
@@ -1225,7 +1277,7 @@ jobs:
             sed -i "s/damage_${M}_ell${E//./\\.}\.h5/$tag.h5/g" $tag.xdmf
             python3 measure_kink.py $tag.xdmf --ell $E --dmin 0.2 --x0 0.60 --ve > goc_$tag.txt 2>&1 || true
           fi
-          D=../ket-qua/2026-12-22-vong14-C; mkdir -p $D/truong
+          D=../ket-qua/2026-12-22-vong14-C/noi; mkdir -p $D/truong
           cp -f $f $D/; [ -s goc_$tag.txt ] && cp -f goc_$tag.txt $D/ || true
           [ -s $tag.h5 ] && cp -f $tag.h5 $tag.xdmf $D/truong/ || true
           ls loaddisp_*$tag*.txt >/dev/null 2>&1 && cp -f loaddisp_*$tag*.txt $D/ || true
@@ -1246,7 +1298,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add ket-qua/2026-12-22-vong14-C || exit 0
+          git add ket-qua/2026-12-22-vong14-C/noi || exit 0
           git commit -qm "Actions: ${{ matrix.tag }} sau chang $CHANG (run ${{ github.run_id }})" || exit 0
           for i in 1 2 3 4 5; do (git pull -q --rebase -X theirs || git rebase --abort) && git push -q && break; sleep $((3*i)); done
 
@@ -1292,19 +1344,23 @@ jobs:
             [ -d ../ket-qua/diem-kiem/$ck ] && cp -r ../ket-qua/diem-kiem/$ck . && cp ../ket-qua/diem-kiem/$f . || true
             [ -d ../ket-qua/diem-kiem/B_$tag ] && cp -r ../ket-qua/diem-kiem/B_$tag . || true
           fi
+          [ -n "${{ matrix.stop }}" ] && export CKPT_MID_STOP="${{ matrix.stop }}"
+          if [ -n "${{ matrix.can_ck }}" ] && [ ! -d $ck ]; then echo "KHONG CO diem kiem $ck -- dung"; exit 1; fi
           touch $f
           chay(){
             rs=""; ls $ck/r0of${{ matrix.nhan }}_s*.npz >/dev/null 2>&1 && rs="--resume"
             echo "=== CHANG $CHANG $(date -u +%FT%TZ) ${rs:-tu dau} (GitHub Actions)" > $f.cur
             echo "=== MAY: $(nproc) nhan; $(grep -m1 "model name" /proc/cpuinfo | cut -d: -f2)" >> $f.cur
-            timeout ${{ matrix.phut || env.PHUT }}m mpirun -n ${{ matrix.nhan }} python3 -u benchmark_A.py \
+            timeout $(( ${{ matrix.phut || env.PHUT }} * 60 - SECONDS ))s mpirun -n ${{ matrix.nhan }} python3 -u benchmark_A.py \
               ${{ matrix.args }} --ckpt $ck $rs --out $tag >> $f.cur 2>&1
             echo "=== EXIT=$? $(date -u +%FT%TZ)" >> $f.cur
             cat $f.cur >> $f
           }
           if ! grep -q "PEAK LOAD" $f; then
             chay
-            if grep -q "PHAN HOACH KHAC\|KHONG CO DIEM KIEM CHUNG" $f.cur; then
+            # ca kiem diem kiem giua buoc: bi dung chu y (CKPT_MID_STOP) thi chay tiep ngay
+            while grep -q "CKPT-MID-STOP" $f.cur && ! grep -q "PEAK LOAD" $f && [ $SECONDS -lt 18000 ]; do chay; done
+            if [ -z "${{ matrix.can_ck }}" ] && grep -q "PHAN HOACH KHAC\|KHONG CO DIEM KIEM CHUNG" $f.cur; then
               rm -rf $ck; echo "=== diem kiem khong dung duoc -> chay lai tu dau" >> $f
               chay
             fi
@@ -1317,7 +1373,7 @@ jobs:
             sed -i "s/damage_${M}_ell${E//./\\.}\.h5/$tag.h5/g" $tag.xdmf
             python3 measure_kink.py $tag.xdmf --ell $E --dmin 0.2 --x0 0.60 --ve > goc_$tag.txt 2>&1 || true
           fi
-          D=../ket-qua/2026-12-22-vong14-C; mkdir -p $D/truong
+          D=../ket-qua/2026-12-22-vong14-C/noi; mkdir -p $D/truong
           cp -f $f $D/; [ -s goc_$tag.txt ] && cp -f goc_$tag.txt $D/ || true
           [ -s $tag.h5 ] && cp -f $tag.h5 $tag.xdmf $D/truong/ || true
           ls loaddisp_*$tag*.txt >/dev/null 2>&1 && cp -f loaddisp_*$tag*.txt $D/ || true
@@ -1338,7 +1394,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add ket-qua/2026-12-22-vong14-C || exit 0
+          git add ket-qua/2026-12-22-vong14-C/noi || exit 0
           git commit -qm "Actions: ${{ matrix.tag }} sau chang $CHANG (run ${{ github.run_id }})" || exit 0
           for i in 1 2 3 4 5; do (git pull -q --rebase -X theirs || git rebase --abort) && git push -q && break; sleep $((3*i)); done
 
@@ -1384,19 +1440,23 @@ jobs:
             [ -d ../ket-qua/diem-kiem/$ck ] && cp -r ../ket-qua/diem-kiem/$ck . && cp ../ket-qua/diem-kiem/$f . || true
             [ -d ../ket-qua/diem-kiem/B_$tag ] && cp -r ../ket-qua/diem-kiem/B_$tag . || true
           fi
+          [ -n "${{ matrix.stop }}" ] && export CKPT_MID_STOP="${{ matrix.stop }}"
+          if [ -n "${{ matrix.can_ck }}" ] && [ ! -d $ck ]; then echo "KHONG CO diem kiem $ck -- dung"; exit 1; fi
           touch $f
           chay(){
             rs=""; ls $ck/r0of${{ matrix.nhan }}_s*.npz >/dev/null 2>&1 && rs="--resume"
             echo "=== CHANG $CHANG $(date -u +%FT%TZ) ${rs:-tu dau} (GitHub Actions)" > $f.cur
             echo "=== MAY: $(nproc) nhan; $(grep -m1 "model name" /proc/cpuinfo | cut -d: -f2)" >> $f.cur
-            timeout ${{ matrix.phut || env.PHUT }}m mpirun -n ${{ matrix.nhan }} python3 -u benchmark_A.py \
+            timeout $(( ${{ matrix.phut || env.PHUT }} * 60 - SECONDS ))s mpirun -n ${{ matrix.nhan }} python3 -u benchmark_A.py \
               ${{ matrix.args }} --ckpt $ck $rs --out $tag >> $f.cur 2>&1
             echo "=== EXIT=$? $(date -u +%FT%TZ)" >> $f.cur
             cat $f.cur >> $f
           }
           if ! grep -q "PEAK LOAD" $f; then
             chay
-            if grep -q "PHAN HOACH KHAC\|KHONG CO DIEM KIEM CHUNG" $f.cur; then
+            # ca kiem diem kiem giua buoc: bi dung chu y (CKPT_MID_STOP) thi chay tiep ngay
+            while grep -q "CKPT-MID-STOP" $f.cur && ! grep -q "PEAK LOAD" $f && [ $SECONDS -lt 18000 ]; do chay; done
+            if [ -z "${{ matrix.can_ck }}" ] && grep -q "PHAN HOACH KHAC\|KHONG CO DIEM KIEM CHUNG" $f.cur; then
               rm -rf $ck; echo "=== diem kiem khong dung duoc -> chay lai tu dau" >> $f
               chay
             fi
@@ -1409,7 +1469,7 @@ jobs:
             sed -i "s/damage_${M}_ell${E//./\\.}\.h5/$tag.h5/g" $tag.xdmf
             python3 measure_kink.py $tag.xdmf --ell $E --dmin 0.2 --x0 0.60 --ve > goc_$tag.txt 2>&1 || true
           fi
-          D=../ket-qua/2026-12-22-vong14-C; mkdir -p $D/truong
+          D=../ket-qua/2026-12-22-vong14-C/noi; mkdir -p $D/truong
           cp -f $f $D/; [ -s goc_$tag.txt ] && cp -f goc_$tag.txt $D/ || true
           [ -s $tag.h5 ] && cp -f $tag.h5 $tag.xdmf $D/truong/ || true
           ls loaddisp_*$tag*.txt >/dev/null 2>&1 && cp -f loaddisp_*$tag*.txt $D/ || true
@@ -1430,7 +1490,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add ket-qua/2026-12-22-vong14-C || exit 0
+          git add ket-qua/2026-12-22-vong14-C/noi || exit 0
           git commit -qm "Actions: ${{ matrix.tag }} sau chang $CHANG (run ${{ github.run_id }})" || exit 0
           for i in 1 2 3 4 5; do (git pull -q --rebase -X theirs || git rebase --abort) && git push -q && break; sleep $((3*i)); done
 
@@ -1476,19 +1536,23 @@ jobs:
             [ -d ../ket-qua/diem-kiem/$ck ] && cp -r ../ket-qua/diem-kiem/$ck . && cp ../ket-qua/diem-kiem/$f . || true
             [ -d ../ket-qua/diem-kiem/B_$tag ] && cp -r ../ket-qua/diem-kiem/B_$tag . || true
           fi
+          [ -n "${{ matrix.stop }}" ] && export CKPT_MID_STOP="${{ matrix.stop }}"
+          if [ -n "${{ matrix.can_ck }}" ] && [ ! -d $ck ]; then echo "KHONG CO diem kiem $ck -- dung"; exit 1; fi
           touch $f
           chay(){
             rs=""; ls $ck/r0of${{ matrix.nhan }}_s*.npz >/dev/null 2>&1 && rs="--resume"
             echo "=== CHANG $CHANG $(date -u +%FT%TZ) ${rs:-tu dau} (GitHub Actions)" > $f.cur
             echo "=== MAY: $(nproc) nhan; $(grep -m1 "model name" /proc/cpuinfo | cut -d: -f2)" >> $f.cur
-            timeout ${{ matrix.phut || env.PHUT }}m mpirun -n ${{ matrix.nhan }} python3 -u benchmark_A.py \
+            timeout $(( ${{ matrix.phut || env.PHUT }} * 60 - SECONDS ))s mpirun -n ${{ matrix.nhan }} python3 -u benchmark_A.py \
               ${{ matrix.args }} --ckpt $ck $rs --out $tag >> $f.cur 2>&1
             echo "=== EXIT=$? $(date -u +%FT%TZ)" >> $f.cur
             cat $f.cur >> $f
           }
           if ! grep -q "PEAK LOAD" $f; then
             chay
-            if grep -q "PHAN HOACH KHAC\|KHONG CO DIEM KIEM CHUNG" $f.cur; then
+            # ca kiem diem kiem giua buoc: bi dung chu y (CKPT_MID_STOP) thi chay tiep ngay
+            while grep -q "CKPT-MID-STOP" $f.cur && ! grep -q "PEAK LOAD" $f && [ $SECONDS -lt 18000 ]; do chay; done
+            if [ -z "${{ matrix.can_ck }}" ] && grep -q "PHAN HOACH KHAC\|KHONG CO DIEM KIEM CHUNG" $f.cur; then
               rm -rf $ck; echo "=== diem kiem khong dung duoc -> chay lai tu dau" >> $f
               chay
             fi
@@ -1501,7 +1565,7 @@ jobs:
             sed -i "s/damage_${M}_ell${E//./\\.}\.h5/$tag.h5/g" $tag.xdmf
             python3 measure_kink.py $tag.xdmf --ell $E --dmin 0.2 --x0 0.60 --ve > goc_$tag.txt 2>&1 || true
           fi
-          D=../ket-qua/2026-12-22-vong14-C; mkdir -p $D/truong
+          D=../ket-qua/2026-12-22-vong14-C/noi; mkdir -p $D/truong
           cp -f $f $D/; [ -s goc_$tag.txt ] && cp -f goc_$tag.txt $D/ || true
           [ -s $tag.h5 ] && cp -f $tag.h5 $tag.xdmf $D/truong/ || true
           ls loaddisp_*$tag*.txt >/dev/null 2>&1 && cp -f loaddisp_*$tag*.txt $D/ || true
@@ -1522,7 +1586,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add ket-qua/2026-12-22-vong14-C || exit 0
+          git add ket-qua/2026-12-22-vong14-C/noi || exit 0
           git commit -qm "Actions: ${{ matrix.tag }} sau chang $CHANG (run ${{ github.run_id }})" || exit 0
           for i in 1 2 3 4 5; do (git pull -q --rebase -X theirs || git rebase --abort) && git push -q && break; sleep $((3*i)); done
 
@@ -1568,19 +1632,23 @@ jobs:
             [ -d ../ket-qua/diem-kiem/$ck ] && cp -r ../ket-qua/diem-kiem/$ck . && cp ../ket-qua/diem-kiem/$f . || true
             [ -d ../ket-qua/diem-kiem/B_$tag ] && cp -r ../ket-qua/diem-kiem/B_$tag . || true
           fi
+          [ -n "${{ matrix.stop }}" ] && export CKPT_MID_STOP="${{ matrix.stop }}"
+          if [ -n "${{ matrix.can_ck }}" ] && [ ! -d $ck ]; then echo "KHONG CO diem kiem $ck -- dung"; exit 1; fi
           touch $f
           chay(){
             rs=""; ls $ck/r0of${{ matrix.nhan }}_s*.npz >/dev/null 2>&1 && rs="--resume"
             echo "=== CHANG $CHANG $(date -u +%FT%TZ) ${rs:-tu dau} (GitHub Actions)" > $f.cur
             echo "=== MAY: $(nproc) nhan; $(grep -m1 "model name" /proc/cpuinfo | cut -d: -f2)" >> $f.cur
-            timeout ${{ matrix.phut || env.PHUT }}m mpirun -n ${{ matrix.nhan }} python3 -u benchmark_A.py \
+            timeout $(( ${{ matrix.phut || env.PHUT }} * 60 - SECONDS ))s mpirun -n ${{ matrix.nhan }} python3 -u benchmark_A.py \
               ${{ matrix.args }} --ckpt $ck $rs --out $tag >> $f.cur 2>&1
             echo "=== EXIT=$? $(date -u +%FT%TZ)" >> $f.cur
             cat $f.cur >> $f
           }
           if ! grep -q "PEAK LOAD" $f; then
             chay
-            if grep -q "PHAN HOACH KHAC\|KHONG CO DIEM KIEM CHUNG" $f.cur; then
+            # ca kiem diem kiem giua buoc: bi dung chu y (CKPT_MID_STOP) thi chay tiep ngay
+            while grep -q "CKPT-MID-STOP" $f.cur && ! grep -q "PEAK LOAD" $f && [ $SECONDS -lt 18000 ]; do chay; done
+            if [ -z "${{ matrix.can_ck }}" ] && grep -q "PHAN HOACH KHAC\|KHONG CO DIEM KIEM CHUNG" $f.cur; then
               rm -rf $ck; echo "=== diem kiem khong dung duoc -> chay lai tu dau" >> $f
               chay
             fi
@@ -1593,7 +1661,7 @@ jobs:
             sed -i "s/damage_${M}_ell${E//./\\.}\.h5/$tag.h5/g" $tag.xdmf
             python3 measure_kink.py $tag.xdmf --ell $E --dmin 0.2 --x0 0.60 --ve > goc_$tag.txt 2>&1 || true
           fi
-          D=../ket-qua/2026-12-22-vong14-C; mkdir -p $D/truong
+          D=../ket-qua/2026-12-22-vong14-C/noi; mkdir -p $D/truong
           cp -f $f $D/; [ -s goc_$tag.txt ] && cp -f goc_$tag.txt $D/ || true
           [ -s $tag.h5 ] && cp -f $tag.h5 $tag.xdmf $D/truong/ || true
           ls loaddisp_*$tag*.txt >/dev/null 2>&1 && cp -f loaddisp_*$tag*.txt $D/ || true
@@ -1614,7 +1682,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add ket-qua/2026-12-22-vong14-C || exit 0
+          git add ket-qua/2026-12-22-vong14-C/noi || exit 0
           git commit -qm "Actions: ${{ matrix.tag }} sau chang $CHANG (run ${{ github.run_id }})" || exit 0
           for i in 1 2 3 4 5; do (git pull -q --rebase -X theirs || git rebase --abort) && git push -q && break; sleep $((3*i)); done
 
@@ -1660,19 +1728,23 @@ jobs:
             [ -d ../ket-qua/diem-kiem/$ck ] && cp -r ../ket-qua/diem-kiem/$ck . && cp ../ket-qua/diem-kiem/$f . || true
             [ -d ../ket-qua/diem-kiem/B_$tag ] && cp -r ../ket-qua/diem-kiem/B_$tag . || true
           fi
+          [ -n "${{ matrix.stop }}" ] && export CKPT_MID_STOP="${{ matrix.stop }}"
+          if [ -n "${{ matrix.can_ck }}" ] && [ ! -d $ck ]; then echo "KHONG CO diem kiem $ck -- dung"; exit 1; fi
           touch $f
           chay(){
             rs=""; ls $ck/r0of${{ matrix.nhan }}_s*.npz >/dev/null 2>&1 && rs="--resume"
             echo "=== CHANG $CHANG $(date -u +%FT%TZ) ${rs:-tu dau} (GitHub Actions)" > $f.cur
             echo "=== MAY: $(nproc) nhan; $(grep -m1 "model name" /proc/cpuinfo | cut -d: -f2)" >> $f.cur
-            timeout ${{ matrix.phut || env.PHUT }}m mpirun -n ${{ matrix.nhan }} python3 -u benchmark_A.py \
+            timeout $(( ${{ matrix.phut || env.PHUT }} * 60 - SECONDS ))s mpirun -n ${{ matrix.nhan }} python3 -u benchmark_A.py \
               ${{ matrix.args }} --ckpt $ck $rs --out $tag >> $f.cur 2>&1
             echo "=== EXIT=$? $(date -u +%FT%TZ)" >> $f.cur
             cat $f.cur >> $f
           }
           if ! grep -q "PEAK LOAD" $f; then
             chay
-            if grep -q "PHAN HOACH KHAC\|KHONG CO DIEM KIEM CHUNG" $f.cur; then
+            # ca kiem diem kiem giua buoc: bi dung chu y (CKPT_MID_STOP) thi chay tiep ngay
+            while grep -q "CKPT-MID-STOP" $f.cur && ! grep -q "PEAK LOAD" $f && [ $SECONDS -lt 18000 ]; do chay; done
+            if [ -z "${{ matrix.can_ck }}" ] && grep -q "PHAN HOACH KHAC\|KHONG CO DIEM KIEM CHUNG" $f.cur; then
               rm -rf $ck; echo "=== diem kiem khong dung duoc -> chay lai tu dau" >> $f
               chay
             fi
@@ -1685,7 +1757,7 @@ jobs:
             sed -i "s/damage_${M}_ell${E//./\\.}\.h5/$tag.h5/g" $tag.xdmf
             python3 measure_kink.py $tag.xdmf --ell $E --dmin 0.2 --x0 0.60 --ve > goc_$tag.txt 2>&1 || true
           fi
-          D=../ket-qua/2026-12-22-vong14-C; mkdir -p $D/truong
+          D=../ket-qua/2026-12-22-vong14-C/noi; mkdir -p $D/truong
           cp -f $f $D/; [ -s goc_$tag.txt ] && cp -f goc_$tag.txt $D/ || true
           [ -s $tag.h5 ] && cp -f $tag.h5 $tag.xdmf $D/truong/ || true
           ls loaddisp_*$tag*.txt >/dev/null 2>&1 && cp -f loaddisp_*$tag*.txt $D/ || true
@@ -1706,7 +1778,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add ket-qua/2026-12-22-vong14-C || exit 0
+          git add ket-qua/2026-12-22-vong14-C/noi || exit 0
           git commit -qm "Actions: ${{ matrix.tag }} sau chang $CHANG (run ${{ github.run_id }})" || exit 0
           for i in 1 2 3 4 5; do (git pull -q --rebase -X theirs || git rebase --abort) && git push -q && break; sleep $((3*i)); done
 
@@ -1752,19 +1824,23 @@ jobs:
             [ -d ../ket-qua/diem-kiem/$ck ] && cp -r ../ket-qua/diem-kiem/$ck . && cp ../ket-qua/diem-kiem/$f . || true
             [ -d ../ket-qua/diem-kiem/B_$tag ] && cp -r ../ket-qua/diem-kiem/B_$tag . || true
           fi
+          [ -n "${{ matrix.stop }}" ] && export CKPT_MID_STOP="${{ matrix.stop }}"
+          if [ -n "${{ matrix.can_ck }}" ] && [ ! -d $ck ]; then echo "KHONG CO diem kiem $ck -- dung"; exit 1; fi
           touch $f
           chay(){
             rs=""; ls $ck/r0of${{ matrix.nhan }}_s*.npz >/dev/null 2>&1 && rs="--resume"
             echo "=== CHANG $CHANG $(date -u +%FT%TZ) ${rs:-tu dau} (GitHub Actions)" > $f.cur
             echo "=== MAY: $(nproc) nhan; $(grep -m1 "model name" /proc/cpuinfo | cut -d: -f2)" >> $f.cur
-            timeout ${{ matrix.phut || env.PHUT }}m mpirun -n ${{ matrix.nhan }} python3 -u benchmark_A.py \
+            timeout $(( ${{ matrix.phut || env.PHUT }} * 60 - SECONDS ))s mpirun -n ${{ matrix.nhan }} python3 -u benchmark_A.py \
               ${{ matrix.args }} --ckpt $ck $rs --out $tag >> $f.cur 2>&1
             echo "=== EXIT=$? $(date -u +%FT%TZ)" >> $f.cur
             cat $f.cur >> $f
           }
           if ! grep -q "PEAK LOAD" $f; then
             chay
-            if grep -q "PHAN HOACH KHAC\|KHONG CO DIEM KIEM CHUNG" $f.cur; then
+            # ca kiem diem kiem giua buoc: bi dung chu y (CKPT_MID_STOP) thi chay tiep ngay
+            while grep -q "CKPT-MID-STOP" $f.cur && ! grep -q "PEAK LOAD" $f && [ $SECONDS -lt 18000 ]; do chay; done
+            if [ -z "${{ matrix.can_ck }}" ] && grep -q "PHAN HOACH KHAC\|KHONG CO DIEM KIEM CHUNG" $f.cur; then
               rm -rf $ck; echo "=== diem kiem khong dung duoc -> chay lai tu dau" >> $f
               chay
             fi
@@ -1777,7 +1853,7 @@ jobs:
             sed -i "s/damage_${M}_ell${E//./\\.}\.h5/$tag.h5/g" $tag.xdmf
             python3 measure_kink.py $tag.xdmf --ell $E --dmin 0.2 --x0 0.60 --ve > goc_$tag.txt 2>&1 || true
           fi
-          D=../ket-qua/2026-12-22-vong14-C; mkdir -p $D/truong
+          D=../ket-qua/2026-12-22-vong14-C/noi; mkdir -p $D/truong
           cp -f $f $D/; [ -s goc_$tag.txt ] && cp -f goc_$tag.txt $D/ || true
           [ -s $tag.h5 ] && cp -f $tag.h5 $tag.xdmf $D/truong/ || true
           ls loaddisp_*$tag*.txt >/dev/null 2>&1 && cp -f loaddisp_*$tag*.txt $D/ || true
@@ -1798,7 +1874,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add ket-qua/2026-12-22-vong14-C || exit 0
+          git add ket-qua/2026-12-22-vong14-C/noi || exit 0
           git commit -qm "Actions: ${{ matrix.tag }} sau chang $CHANG (run ${{ github.run_id }})" || exit 0
           for i in 1 2 3 4 5; do (git pull -q --rebase -X theirs || git rebase --abort) && git push -q && break; sleep $((3*i)); done
 
@@ -1844,19 +1920,23 @@ jobs:
             [ -d ../ket-qua/diem-kiem/$ck ] && cp -r ../ket-qua/diem-kiem/$ck . && cp ../ket-qua/diem-kiem/$f . || true
             [ -d ../ket-qua/diem-kiem/B_$tag ] && cp -r ../ket-qua/diem-kiem/B_$tag . || true
           fi
+          [ -n "${{ matrix.stop }}" ] && export CKPT_MID_STOP="${{ matrix.stop }}"
+          if [ -n "${{ matrix.can_ck }}" ] && [ ! -d $ck ]; then echo "KHONG CO diem kiem $ck -- dung"; exit 1; fi
           touch $f
           chay(){
             rs=""; ls $ck/r0of${{ matrix.nhan }}_s*.npz >/dev/null 2>&1 && rs="--resume"
             echo "=== CHANG $CHANG $(date -u +%FT%TZ) ${rs:-tu dau} (GitHub Actions)" > $f.cur
             echo "=== MAY: $(nproc) nhan; $(grep -m1 "model name" /proc/cpuinfo | cut -d: -f2)" >> $f.cur
-            timeout ${{ matrix.phut || env.PHUT }}m mpirun -n ${{ matrix.nhan }} python3 -u benchmark_A.py \
+            timeout $(( ${{ matrix.phut || env.PHUT }} * 60 - SECONDS ))s mpirun -n ${{ matrix.nhan }} python3 -u benchmark_A.py \
               ${{ matrix.args }} --ckpt $ck $rs --out $tag >> $f.cur 2>&1
             echo "=== EXIT=$? $(date -u +%FT%TZ)" >> $f.cur
             cat $f.cur >> $f
           }
           if ! grep -q "PEAK LOAD" $f; then
             chay
-            if grep -q "PHAN HOACH KHAC\|KHONG CO DIEM KIEM CHUNG" $f.cur; then
+            # ca kiem diem kiem giua buoc: bi dung chu y (CKPT_MID_STOP) thi chay tiep ngay
+            while grep -q "CKPT-MID-STOP" $f.cur && ! grep -q "PEAK LOAD" $f && [ $SECONDS -lt 18000 ]; do chay; done
+            if [ -z "${{ matrix.can_ck }}" ] && grep -q "PHAN HOACH KHAC\|KHONG CO DIEM KIEM CHUNG" $f.cur; then
               rm -rf $ck; echo "=== diem kiem khong dung duoc -> chay lai tu dau" >> $f
               chay
             fi
@@ -1869,7 +1949,7 @@ jobs:
             sed -i "s/damage_${M}_ell${E//./\\.}\.h5/$tag.h5/g" $tag.xdmf
             python3 measure_kink.py $tag.xdmf --ell $E --dmin 0.2 --x0 0.60 --ve > goc_$tag.txt 2>&1 || true
           fi
-          D=../ket-qua/2026-12-22-vong14-C; mkdir -p $D/truong
+          D=../ket-qua/2026-12-22-vong14-C/noi; mkdir -p $D/truong
           cp -f $f $D/; [ -s goc_$tag.txt ] && cp -f goc_$tag.txt $D/ || true
           [ -s $tag.h5 ] && cp -f $tag.h5 $tag.xdmf $D/truong/ || true
           ls loaddisp_*$tag*.txt >/dev/null 2>&1 && cp -f loaddisp_*$tag*.txt $D/ || true
@@ -1890,7 +1970,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add ket-qua/2026-12-22-vong14-C || exit 0
+          git add ket-qua/2026-12-22-vong14-C/noi || exit 0
           git commit -qm "Actions: ${{ matrix.tag }} sau chang $CHANG (run ${{ github.run_id }})" || exit 0
           for i in 1 2 3 4 5; do (git pull -q --rebase -X theirs || git rebase --abort) && git push -q && break; sleep $((3*i)); done
 
@@ -1936,19 +2016,23 @@ jobs:
             [ -d ../ket-qua/diem-kiem/$ck ] && cp -r ../ket-qua/diem-kiem/$ck . && cp ../ket-qua/diem-kiem/$f . || true
             [ -d ../ket-qua/diem-kiem/B_$tag ] && cp -r ../ket-qua/diem-kiem/B_$tag . || true
           fi
+          [ -n "${{ matrix.stop }}" ] && export CKPT_MID_STOP="${{ matrix.stop }}"
+          if [ -n "${{ matrix.can_ck }}" ] && [ ! -d $ck ]; then echo "KHONG CO diem kiem $ck -- dung"; exit 1; fi
           touch $f
           chay(){
             rs=""; ls $ck/r0of${{ matrix.nhan }}_s*.npz >/dev/null 2>&1 && rs="--resume"
             echo "=== CHANG $CHANG $(date -u +%FT%TZ) ${rs:-tu dau} (GitHub Actions)" > $f.cur
             echo "=== MAY: $(nproc) nhan; $(grep -m1 "model name" /proc/cpuinfo | cut -d: -f2)" >> $f.cur
-            timeout ${{ matrix.phut || env.PHUT }}m mpirun -n ${{ matrix.nhan }} python3 -u benchmark_A.py \
+            timeout $(( ${{ matrix.phut || env.PHUT }} * 60 - SECONDS ))s mpirun -n ${{ matrix.nhan }} python3 -u benchmark_A.py \
               ${{ matrix.args }} --ckpt $ck $rs --out $tag >> $f.cur 2>&1
             echo "=== EXIT=$? $(date -u +%FT%TZ)" >> $f.cur
             cat $f.cur >> $f
           }
           if ! grep -q "PEAK LOAD" $f; then
             chay
-            if grep -q "PHAN HOACH KHAC\|KHONG CO DIEM KIEM CHUNG" $f.cur; then
+            # ca kiem diem kiem giua buoc: bi dung chu y (CKPT_MID_STOP) thi chay tiep ngay
+            while grep -q "CKPT-MID-STOP" $f.cur && ! grep -q "PEAK LOAD" $f && [ $SECONDS -lt 18000 ]; do chay; done
+            if [ -z "${{ matrix.can_ck }}" ] && grep -q "PHAN HOACH KHAC\|KHONG CO DIEM KIEM CHUNG" $f.cur; then
               rm -rf $ck; echo "=== diem kiem khong dung duoc -> chay lai tu dau" >> $f
               chay
             fi
@@ -1961,7 +2045,7 @@ jobs:
             sed -i "s/damage_${M}_ell${E//./\\.}\.h5/$tag.h5/g" $tag.xdmf
             python3 measure_kink.py $tag.xdmf --ell $E --dmin 0.2 --x0 0.60 --ve > goc_$tag.txt 2>&1 || true
           fi
-          D=../ket-qua/2026-12-22-vong14-C; mkdir -p $D/truong
+          D=../ket-qua/2026-12-22-vong14-C/noi; mkdir -p $D/truong
           cp -f $f $D/; [ -s goc_$tag.txt ] && cp -f goc_$tag.txt $D/ || true
           [ -s $tag.h5 ] && cp -f $tag.h5 $tag.xdmf $D/truong/ || true
           ls loaddisp_*$tag*.txt >/dev/null 2>&1 && cp -f loaddisp_*$tag*.txt $D/ || true
@@ -1982,7 +2066,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add ket-qua/2026-12-22-vong14-C || exit 0
+          git add ket-qua/2026-12-22-vong14-C/noi || exit 0
           git commit -qm "Actions: ${{ matrix.tag }} sau chang $CHANG (run ${{ github.run_id }})" || exit 0
           for i in 1 2 3 4 5; do (git pull -q --rebase -X theirs || git rebase --abort) && git push -q && break; sleep $((3*i)); done
 
@@ -2028,19 +2112,23 @@ jobs:
             [ -d ../ket-qua/diem-kiem/$ck ] && cp -r ../ket-qua/diem-kiem/$ck . && cp ../ket-qua/diem-kiem/$f . || true
             [ -d ../ket-qua/diem-kiem/B_$tag ] && cp -r ../ket-qua/diem-kiem/B_$tag . || true
           fi
+          [ -n "${{ matrix.stop }}" ] && export CKPT_MID_STOP="${{ matrix.stop }}"
+          if [ -n "${{ matrix.can_ck }}" ] && [ ! -d $ck ]; then echo "KHONG CO diem kiem $ck -- dung"; exit 1; fi
           touch $f
           chay(){
             rs=""; ls $ck/r0of${{ matrix.nhan }}_s*.npz >/dev/null 2>&1 && rs="--resume"
             echo "=== CHANG $CHANG $(date -u +%FT%TZ) ${rs:-tu dau} (GitHub Actions)" > $f.cur
             echo "=== MAY: $(nproc) nhan; $(grep -m1 "model name" /proc/cpuinfo | cut -d: -f2)" >> $f.cur
-            timeout ${{ matrix.phut || env.PHUT }}m mpirun -n ${{ matrix.nhan }} python3 -u benchmark_A.py \
+            timeout $(( ${{ matrix.phut || env.PHUT }} * 60 - SECONDS ))s mpirun -n ${{ matrix.nhan }} python3 -u benchmark_A.py \
               ${{ matrix.args }} --ckpt $ck $rs --out $tag >> $f.cur 2>&1
             echo "=== EXIT=$? $(date -u +%FT%TZ)" >> $f.cur
             cat $f.cur >> $f
           }
           if ! grep -q "PEAK LOAD" $f; then
             chay
-            if grep -q "PHAN HOACH KHAC\|KHONG CO DIEM KIEM CHUNG" $f.cur; then
+            # ca kiem diem kiem giua buoc: bi dung chu y (CKPT_MID_STOP) thi chay tiep ngay
+            while grep -q "CKPT-MID-STOP" $f.cur && ! grep -q "PEAK LOAD" $f && [ $SECONDS -lt 18000 ]; do chay; done
+            if [ -z "${{ matrix.can_ck }}" ] && grep -q "PHAN HOACH KHAC\|KHONG CO DIEM KIEM CHUNG" $f.cur; then
               rm -rf $ck; echo "=== diem kiem khong dung duoc -> chay lai tu dau" >> $f
               chay
             fi
@@ -2053,7 +2141,7 @@ jobs:
             sed -i "s/damage_${M}_ell${E//./\\.}\.h5/$tag.h5/g" $tag.xdmf
             python3 measure_kink.py $tag.xdmf --ell $E --dmin 0.2 --x0 0.60 --ve > goc_$tag.txt 2>&1 || true
           fi
-          D=../ket-qua/2026-12-22-vong14-C; mkdir -p $D/truong
+          D=../ket-qua/2026-12-22-vong14-C/noi; mkdir -p $D/truong
           cp -f $f $D/; [ -s goc_$tag.txt ] && cp -f goc_$tag.txt $D/ || true
           [ -s $tag.h5 ] && cp -f $tag.h5 $tag.xdmf $D/truong/ || true
           ls loaddisp_*$tag*.txt >/dev/null 2>&1 && cp -f loaddisp_*$tag*.txt $D/ || true
@@ -2074,7 +2162,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add ket-qua/2026-12-22-vong14-C || exit 0
+          git add ket-qua/2026-12-22-vong14-C/noi || exit 0
           git commit -qm "Actions: ${{ matrix.tag }} sau chang $CHANG (run ${{ github.run_id }})" || exit 0
           for i in 1 2 3 4 5; do (git pull -q --rebase -X theirs || git rebase --abort) && git push -q && break; sleep $((3*i)); done
 
@@ -2120,19 +2208,23 @@ jobs:
             [ -d ../ket-qua/diem-kiem/$ck ] && cp -r ../ket-qua/diem-kiem/$ck . && cp ../ket-qua/diem-kiem/$f . || true
             [ -d ../ket-qua/diem-kiem/B_$tag ] && cp -r ../ket-qua/diem-kiem/B_$tag . || true
           fi
+          [ -n "${{ matrix.stop }}" ] && export CKPT_MID_STOP="${{ matrix.stop }}"
+          if [ -n "${{ matrix.can_ck }}" ] && [ ! -d $ck ]; then echo "KHONG CO diem kiem $ck -- dung"; exit 1; fi
           touch $f
           chay(){
             rs=""; ls $ck/r0of${{ matrix.nhan }}_s*.npz >/dev/null 2>&1 && rs="--resume"
             echo "=== CHANG $CHANG $(date -u +%FT%TZ) ${rs:-tu dau} (GitHub Actions)" > $f.cur
             echo "=== MAY: $(nproc) nhan; $(grep -m1 "model name" /proc/cpuinfo | cut -d: -f2)" >> $f.cur
-            timeout ${{ matrix.phut || env.PHUT }}m mpirun -n ${{ matrix.nhan }} python3 -u benchmark_A.py \
+            timeout $(( ${{ matrix.phut || env.PHUT }} * 60 - SECONDS ))s mpirun -n ${{ matrix.nhan }} python3 -u benchmark_A.py \
               ${{ matrix.args }} --ckpt $ck $rs --out $tag >> $f.cur 2>&1
             echo "=== EXIT=$? $(date -u +%FT%TZ)" >> $f.cur
             cat $f.cur >> $f
           }
           if ! grep -q "PEAK LOAD" $f; then
             chay
-            if grep -q "PHAN HOACH KHAC\|KHONG CO DIEM KIEM CHUNG" $f.cur; then
+            # ca kiem diem kiem giua buoc: bi dung chu y (CKPT_MID_STOP) thi chay tiep ngay
+            while grep -q "CKPT-MID-STOP" $f.cur && ! grep -q "PEAK LOAD" $f && [ $SECONDS -lt 18000 ]; do chay; done
+            if [ -z "${{ matrix.can_ck }}" ] && grep -q "PHAN HOACH KHAC\|KHONG CO DIEM KIEM CHUNG" $f.cur; then
               rm -rf $ck; echo "=== diem kiem khong dung duoc -> chay lai tu dau" >> $f
               chay
             fi
@@ -2145,7 +2237,7 @@ jobs:
             sed -i "s/damage_${M}_ell${E//./\\.}\.h5/$tag.h5/g" $tag.xdmf
             python3 measure_kink.py $tag.xdmf --ell $E --dmin 0.2 --x0 0.60 --ve > goc_$tag.txt 2>&1 || true
           fi
-          D=../ket-qua/2026-12-22-vong14-C; mkdir -p $D/truong
+          D=../ket-qua/2026-12-22-vong14-C/noi; mkdir -p $D/truong
           cp -f $f $D/; [ -s goc_$tag.txt ] && cp -f goc_$tag.txt $D/ || true
           [ -s $tag.h5 ] && cp -f $tag.h5 $tag.xdmf $D/truong/ || true
           ls loaddisp_*$tag*.txt >/dev/null 2>&1 && cp -f loaddisp_*$tag*.txt $D/ || true
@@ -2166,7 +2258,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add ket-qua/2026-12-22-vong14-C || exit 0
+          git add ket-qua/2026-12-22-vong14-C/noi || exit 0
           git commit -qm "Actions: ${{ matrix.tag }} sau chang $CHANG (run ${{ github.run_id }})" || exit 0
           for i in 1 2 3 4 5; do (git pull -q --rebase -X theirs || git rebase --abort) && git push -q && break; sleep $((3*i)); done
 
@@ -2212,19 +2304,23 @@ jobs:
             [ -d ../ket-qua/diem-kiem/$ck ] && cp -r ../ket-qua/diem-kiem/$ck . && cp ../ket-qua/diem-kiem/$f . || true
             [ -d ../ket-qua/diem-kiem/B_$tag ] && cp -r ../ket-qua/diem-kiem/B_$tag . || true
           fi
+          [ -n "${{ matrix.stop }}" ] && export CKPT_MID_STOP="${{ matrix.stop }}"
+          if [ -n "${{ matrix.can_ck }}" ] && [ ! -d $ck ]; then echo "KHONG CO diem kiem $ck -- dung"; exit 1; fi
           touch $f
           chay(){
             rs=""; ls $ck/r0of${{ matrix.nhan }}_s*.npz >/dev/null 2>&1 && rs="--resume"
             echo "=== CHANG $CHANG $(date -u +%FT%TZ) ${rs:-tu dau} (GitHub Actions)" > $f.cur
             echo "=== MAY: $(nproc) nhan; $(grep -m1 "model name" /proc/cpuinfo | cut -d: -f2)" >> $f.cur
-            timeout ${{ matrix.phut || env.PHUT }}m mpirun -n ${{ matrix.nhan }} python3 -u benchmark_A.py \
+            timeout $(( ${{ matrix.phut || env.PHUT }} * 60 - SECONDS ))s mpirun -n ${{ matrix.nhan }} python3 -u benchmark_A.py \
               ${{ matrix.args }} --ckpt $ck $rs --out $tag >> $f.cur 2>&1
             echo "=== EXIT=$? $(date -u +%FT%TZ)" >> $f.cur
             cat $f.cur >> $f
           }
           if ! grep -q "PEAK LOAD" $f; then
             chay
-            if grep -q "PHAN HOACH KHAC\|KHONG CO DIEM KIEM CHUNG" $f.cur; then
+            # ca kiem diem kiem giua buoc: bi dung chu y (CKPT_MID_STOP) thi chay tiep ngay
+            while grep -q "CKPT-MID-STOP" $f.cur && ! grep -q "PEAK LOAD" $f && [ $SECONDS -lt 18000 ]; do chay; done
+            if [ -z "${{ matrix.can_ck }}" ] && grep -q "PHAN HOACH KHAC\|KHONG CO DIEM KIEM CHUNG" $f.cur; then
               rm -rf $ck; echo "=== diem kiem khong dung duoc -> chay lai tu dau" >> $f
               chay
             fi
@@ -2237,7 +2333,7 @@ jobs:
             sed -i "s/damage_${M}_ell${E//./\\.}\.h5/$tag.h5/g" $tag.xdmf
             python3 measure_kink.py $tag.xdmf --ell $E --dmin 0.2 --x0 0.60 --ve > goc_$tag.txt 2>&1 || true
           fi
-          D=../ket-qua/2026-12-22-vong14-C; mkdir -p $D/truong
+          D=../ket-qua/2026-12-22-vong14-C/noi; mkdir -p $D/truong
           cp -f $f $D/; [ -s goc_$tag.txt ] && cp -f goc_$tag.txt $D/ || true
           [ -s $tag.h5 ] && cp -f $tag.h5 $tag.xdmf $D/truong/ || true
           ls loaddisp_*$tag*.txt >/dev/null 2>&1 && cp -f loaddisp_*$tag*.txt $D/ || true
@@ -2258,7 +2354,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add ket-qua/2026-12-22-vong14-C || exit 0
+          git add ket-qua/2026-12-22-vong14-C/noi || exit 0
           git commit -qm "Actions: ${{ matrix.tag }} sau chang $CHANG (run ${{ github.run_id }})" || exit 0
           for i in 1 2 3 4 5; do (git pull -q --rebase -X theirs || git rebase --abort) && git push -q && break; sleep $((3*i)); done
 
@@ -2304,19 +2400,23 @@ jobs:
             [ -d ../ket-qua/diem-kiem/$ck ] && cp -r ../ket-qua/diem-kiem/$ck . && cp ../ket-qua/diem-kiem/$f . || true
             [ -d ../ket-qua/diem-kiem/B_$tag ] && cp -r ../ket-qua/diem-kiem/B_$tag . || true
           fi
+          [ -n "${{ matrix.stop }}" ] && export CKPT_MID_STOP="${{ matrix.stop }}"
+          if [ -n "${{ matrix.can_ck }}" ] && [ ! -d $ck ]; then echo "KHONG CO diem kiem $ck -- dung"; exit 1; fi
           touch $f
           chay(){
             rs=""; ls $ck/r0of${{ matrix.nhan }}_s*.npz >/dev/null 2>&1 && rs="--resume"
             echo "=== CHANG $CHANG $(date -u +%FT%TZ) ${rs:-tu dau} (GitHub Actions)" > $f.cur
             echo "=== MAY: $(nproc) nhan; $(grep -m1 "model name" /proc/cpuinfo | cut -d: -f2)" >> $f.cur
-            timeout ${{ matrix.phut || env.PHUT }}m mpirun -n ${{ matrix.nhan }} python3 -u benchmark_A.py \
+            timeout $(( ${{ matrix.phut || env.PHUT }} * 60 - SECONDS ))s mpirun -n ${{ matrix.nhan }} python3 -u benchmark_A.py \
               ${{ matrix.args }} --ckpt $ck $rs --out $tag >> $f.cur 2>&1
             echo "=== EXIT=$? $(date -u +%FT%TZ)" >> $f.cur
             cat $f.cur >> $f
           }
           if ! grep -q "PEAK LOAD" $f; then
             chay
-            if grep -q "PHAN HOACH KHAC\|KHONG CO DIEM KIEM CHUNG" $f.cur; then
+            # ca kiem diem kiem giua buoc: bi dung chu y (CKPT_MID_STOP) thi chay tiep ngay
+            while grep -q "CKPT-MID-STOP" $f.cur && ! grep -q "PEAK LOAD" $f && [ $SECONDS -lt 18000 ]; do chay; done
+            if [ -z "${{ matrix.can_ck }}" ] && grep -q "PHAN HOACH KHAC\|KHONG CO DIEM KIEM CHUNG" $f.cur; then
               rm -rf $ck; echo "=== diem kiem khong dung duoc -> chay lai tu dau" >> $f
               chay
             fi
@@ -2329,7 +2429,7 @@ jobs:
             sed -i "s/damage_${M}_ell${E//./\\.}\.h5/$tag.h5/g" $tag.xdmf
             python3 measure_kink.py $tag.xdmf --ell $E --dmin 0.2 --x0 0.60 --ve > goc_$tag.txt 2>&1 || true
           fi
-          D=../ket-qua/2026-12-22-vong14-C; mkdir -p $D/truong
+          D=../ket-qua/2026-12-22-vong14-C/noi; mkdir -p $D/truong
           cp -f $f $D/; [ -s goc_$tag.txt ] && cp -f goc_$tag.txt $D/ || true
           [ -s $tag.h5 ] && cp -f $tag.h5 $tag.xdmf $D/truong/ || true
           ls loaddisp_*$tag*.txt >/dev/null 2>&1 && cp -f loaddisp_*$tag*.txt $D/ || true
@@ -2350,7 +2450,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add ket-qua/2026-12-22-vong14-C || exit 0
+          git add ket-qua/2026-12-22-vong14-C/noi || exit 0
           git commit -qm "Actions: ${{ matrix.tag }} sau chang $CHANG (run ${{ github.run_id }})" || exit 0
           for i in 1 2 3 4 5; do (git pull -q --rebase -X theirs || git rebase --abort) && git push -q && break; sleep $((3*i)); done
 
@@ -2396,19 +2496,23 @@ jobs:
             [ -d ../ket-qua/diem-kiem/$ck ] && cp -r ../ket-qua/diem-kiem/$ck . && cp ../ket-qua/diem-kiem/$f . || true
             [ -d ../ket-qua/diem-kiem/B_$tag ] && cp -r ../ket-qua/diem-kiem/B_$tag . || true
           fi
+          [ -n "${{ matrix.stop }}" ] && export CKPT_MID_STOP="${{ matrix.stop }}"
+          if [ -n "${{ matrix.can_ck }}" ] && [ ! -d $ck ]; then echo "KHONG CO diem kiem $ck -- dung"; exit 1; fi
           touch $f
           chay(){
             rs=""; ls $ck/r0of${{ matrix.nhan }}_s*.npz >/dev/null 2>&1 && rs="--resume"
             echo "=== CHANG $CHANG $(date -u +%FT%TZ) ${rs:-tu dau} (GitHub Actions)" > $f.cur
             echo "=== MAY: $(nproc) nhan; $(grep -m1 "model name" /proc/cpuinfo | cut -d: -f2)" >> $f.cur
-            timeout ${{ matrix.phut || env.PHUT }}m mpirun -n ${{ matrix.nhan }} python3 -u benchmark_A.py \
+            timeout $(( ${{ matrix.phut || env.PHUT }} * 60 - SECONDS ))s mpirun -n ${{ matrix.nhan }} python3 -u benchmark_A.py \
               ${{ matrix.args }} --ckpt $ck $rs --out $tag >> $f.cur 2>&1
             echo "=== EXIT=$? $(date -u +%FT%TZ)" >> $f.cur
             cat $f.cur >> $f
           }
           if ! grep -q "PEAK LOAD" $f; then
             chay
-            if grep -q "PHAN HOACH KHAC\|KHONG CO DIEM KIEM CHUNG" $f.cur; then
+            # ca kiem diem kiem giua buoc: bi dung chu y (CKPT_MID_STOP) thi chay tiep ngay
+            while grep -q "CKPT-MID-STOP" $f.cur && ! grep -q "PEAK LOAD" $f && [ $SECONDS -lt 18000 ]; do chay; done
+            if [ -z "${{ matrix.can_ck }}" ] && grep -q "PHAN HOACH KHAC\|KHONG CO DIEM KIEM CHUNG" $f.cur; then
               rm -rf $ck; echo "=== diem kiem khong dung duoc -> chay lai tu dau" >> $f
               chay
             fi
@@ -2421,7 +2525,7 @@ jobs:
             sed -i "s/damage_${M}_ell${E//./\\.}\.h5/$tag.h5/g" $tag.xdmf
             python3 measure_kink.py $tag.xdmf --ell $E --dmin 0.2 --x0 0.60 --ve > goc_$tag.txt 2>&1 || true
           fi
-          D=../ket-qua/2026-12-22-vong14-C; mkdir -p $D/truong
+          D=../ket-qua/2026-12-22-vong14-C/noi; mkdir -p $D/truong
           cp -f $f $D/; [ -s goc_$tag.txt ] && cp -f goc_$tag.txt $D/ || true
           [ -s $tag.h5 ] && cp -f $tag.h5 $tag.xdmf $D/truong/ || true
           ls loaddisp_*$tag*.txt >/dev/null 2>&1 && cp -f loaddisp_*$tag*.txt $D/ || true
@@ -2442,7 +2546,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add ket-qua/2026-12-22-vong14-C || exit 0
+          git add ket-qua/2026-12-22-vong14-C/noi || exit 0
           git commit -qm "Actions: ${{ matrix.tag }} sau chang $CHANG (run ${{ github.run_id }})" || exit 0
           for i in 1 2 3 4 5; do (git pull -q --rebase -X theirs || git rebase --abort) && git push -q && break; sleep $((3*i)); done
 
@@ -2488,19 +2592,23 @@ jobs:
             [ -d ../ket-qua/diem-kiem/$ck ] && cp -r ../ket-qua/diem-kiem/$ck . && cp ../ket-qua/diem-kiem/$f . || true
             [ -d ../ket-qua/diem-kiem/B_$tag ] && cp -r ../ket-qua/diem-kiem/B_$tag . || true
           fi
+          [ -n "${{ matrix.stop }}" ] && export CKPT_MID_STOP="${{ matrix.stop }}"
+          if [ -n "${{ matrix.can_ck }}" ] && [ ! -d $ck ]; then echo "KHONG CO diem kiem $ck -- dung"; exit 1; fi
           touch $f
           chay(){
             rs=""; ls $ck/r0of${{ matrix.nhan }}_s*.npz >/dev/null 2>&1 && rs="--resume"
             echo "=== CHANG $CHANG $(date -u +%FT%TZ) ${rs:-tu dau} (GitHub Actions)" > $f.cur
             echo "=== MAY: $(nproc) nhan; $(grep -m1 "model name" /proc/cpuinfo | cut -d: -f2)" >> $f.cur
-            timeout ${{ matrix.phut || env.PHUT }}m mpirun -n ${{ matrix.nhan }} python3 -u benchmark_A.py \
+            timeout $(( ${{ matrix.phut || env.PHUT }} * 60 - SECONDS ))s mpirun -n ${{ matrix.nhan }} python3 -u benchmark_A.py \
               ${{ matrix.args }} --ckpt $ck $rs --out $tag >> $f.cur 2>&1
             echo "=== EXIT=$? $(date -u +%FT%TZ)" >> $f.cur
             cat $f.cur >> $f
           }
           if ! grep -q "PEAK LOAD" $f; then
             chay
-            if grep -q "PHAN HOACH KHAC\|KHONG CO DIEM KIEM CHUNG" $f.cur; then
+            # ca kiem diem kiem giua buoc: bi dung chu y (CKPT_MID_STOP) thi chay tiep ngay
+            while grep -q "CKPT-MID-STOP" $f.cur && ! grep -q "PEAK LOAD" $f && [ $SECONDS -lt 18000 ]; do chay; done
+            if [ -z "${{ matrix.can_ck }}" ] && grep -q "PHAN HOACH KHAC\|KHONG CO DIEM KIEM CHUNG" $f.cur; then
               rm -rf $ck; echo "=== diem kiem khong dung duoc -> chay lai tu dau" >> $f
               chay
             fi
@@ -2513,7 +2621,7 @@ jobs:
             sed -i "s/damage_${M}_ell${E//./\\.}\.h5/$tag.h5/g" $tag.xdmf
             python3 measure_kink.py $tag.xdmf --ell $E --dmin 0.2 --x0 0.60 --ve > goc_$tag.txt 2>&1 || true
           fi
-          D=../ket-qua/2026-12-22-vong14-C; mkdir -p $D/truong
+          D=../ket-qua/2026-12-22-vong14-C/noi; mkdir -p $D/truong
           cp -f $f $D/; [ -s goc_$tag.txt ] && cp -f goc_$tag.txt $D/ || true
           [ -s $tag.h5 ] && cp -f $tag.h5 $tag.xdmf $D/truong/ || true
           ls loaddisp_*$tag*.txt >/dev/null 2>&1 && cp -f loaddisp_*$tag*.txt $D/ || true
@@ -2534,7 +2642,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add ket-qua/2026-12-22-vong14-C || exit 0
+          git add ket-qua/2026-12-22-vong14-C/noi || exit 0
           git commit -qm "Actions: ${{ matrix.tag }} sau chang $CHANG (run ${{ github.run_id }})" || exit 0
           for i in 1 2 3 4 5; do (git pull -q --rebase -X theirs || git rebase --abort) && git push -q && break; sleep $((3*i)); done
 
@@ -2580,19 +2688,23 @@ jobs:
             [ -d ../ket-qua/diem-kiem/$ck ] && cp -r ../ket-qua/diem-kiem/$ck . && cp ../ket-qua/diem-kiem/$f . || true
             [ -d ../ket-qua/diem-kiem/B_$tag ] && cp -r ../ket-qua/diem-kiem/B_$tag . || true
           fi
+          [ -n "${{ matrix.stop }}" ] && export CKPT_MID_STOP="${{ matrix.stop }}"
+          if [ -n "${{ matrix.can_ck }}" ] && [ ! -d $ck ]; then echo "KHONG CO diem kiem $ck -- dung"; exit 1; fi
           touch $f
           chay(){
             rs=""; ls $ck/r0of${{ matrix.nhan }}_s*.npz >/dev/null 2>&1 && rs="--resume"
             echo "=== CHANG $CHANG $(date -u +%FT%TZ) ${rs:-tu dau} (GitHub Actions)" > $f.cur
             echo "=== MAY: $(nproc) nhan; $(grep -m1 "model name" /proc/cpuinfo | cut -d: -f2)" >> $f.cur
-            timeout ${{ matrix.phut || env.PHUT }}m mpirun -n ${{ matrix.nhan }} python3 -u benchmark_A.py \
+            timeout $(( ${{ matrix.phut || env.PHUT }} * 60 - SECONDS ))s mpirun -n ${{ matrix.nhan }} python3 -u benchmark_A.py \
               ${{ matrix.args }} --ckpt $ck $rs --out $tag >> $f.cur 2>&1
             echo "=== EXIT=$? $(date -u +%FT%TZ)" >> $f.cur
             cat $f.cur >> $f
           }
           if ! grep -q "PEAK LOAD" $f; then
             chay
-            if grep -q "PHAN HOACH KHAC\|KHONG CO DIEM KIEM CHUNG" $f.cur; then
+            # ca kiem diem kiem giua buoc: bi dung chu y (CKPT_MID_STOP) thi chay tiep ngay
+            while grep -q "CKPT-MID-STOP" $f.cur && ! grep -q "PEAK LOAD" $f && [ $SECONDS -lt 18000 ]; do chay; done
+            if [ -z "${{ matrix.can_ck }}" ] && grep -q "PHAN HOACH KHAC\|KHONG CO DIEM KIEM CHUNG" $f.cur; then
               rm -rf $ck; echo "=== diem kiem khong dung duoc -> chay lai tu dau" >> $f
               chay
             fi
@@ -2605,7 +2717,7 @@ jobs:
             sed -i "s/damage_${M}_ell${E//./\\.}\.h5/$tag.h5/g" $tag.xdmf
             python3 measure_kink.py $tag.xdmf --ell $E --dmin 0.2 --x0 0.60 --ve > goc_$tag.txt 2>&1 || true
           fi
-          D=../ket-qua/2026-12-22-vong14-C; mkdir -p $D/truong
+          D=../ket-qua/2026-12-22-vong14-C/noi; mkdir -p $D/truong
           cp -f $f $D/; [ -s goc_$tag.txt ] && cp -f goc_$tag.txt $D/ || true
           [ -s $tag.h5 ] && cp -f $tag.h5 $tag.xdmf $D/truong/ || true
           ls loaddisp_*$tag*.txt >/dev/null 2>&1 && cp -f loaddisp_*$tag*.txt $D/ || true
@@ -2626,6 +2738,6 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add ket-qua/2026-12-22-vong14-C || exit 0
+          git add ket-qua/2026-12-22-vong14-C/noi || exit 0
           git commit -qm "Actions: ${{ matrix.tag }} sau chang $CHANG (run ${{ github.run_id }})" || exit 0
           for i in 1 2 3 4 5; do (git pull -q --rebase -X theirs || git rebase --abort) && git push -q && break; sleep $((3*i)); done
