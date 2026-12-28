@@ -1163,3 +1163,35 @@ model=AT2  ell=0.01 mm  nx=400  h=0.0025 mm  h/ell=0.25
 [0]PETSC ERROR: Try option -start_in_debugger or -on_error_attach_debugger
 [0]PETSC ERROR: or see https://petsc.org/release/faq/#valgrind and https://petsc.org/release/faq/
 === EXIT=124 2026-12-28T09:27:20Z
+=== CHANG 1 2026-12-28T10:24:02Z --resume (GitHub Actions)
+=== MAY: 4 nhan;  Intel(R) Xeon(R) 6975P-C
+  w_c = 2Gc/ft = 1.54286 mm ; elastic limit = 1.667e-05 mm (92571x smaller)
+  ramp: 100 fine steps to 1.000e-03 (step 1.00e-05), then 700 steps to 8.000e-03 (step 1.00e-05)
+model=AT2  ell=0.01 mm  nx=400  h=0.0025 mm  h/ell=0.25
+  KHIA: --notch geom  khe hinh hoc, 402 nut nhan doi tren y = 0.5, x < 0.5 (ban sao y + 1e-08); khong dat d = 1
+  TINH CUC BO: --refine-tip 0.03 --refine-levels 4 --refine-band 2  N = 804 o/phuong  h mui khe = 1.562500e-04 (1/6400)  h tho = 2.500000e-03  vung min |s-0.5| <= 0.03
+  PHAN HOACH: --phanhoach mac-dinh --xao 0  nhan = 4  o so huu/ghost = [161437, 161675, 161243, 162061]/[867, 430, 752, 447]  thieu = 0  crc = 560aec3d  cot qua y=0.5 khac nhan = 203/400
+  LUOI: --cell quad  (tu giac Q1)  so phan tu = 646416  so dinh = 648427
+  NHIEU LUOI: --jitter 0 --seed 0   (tat)
+  KHONG GIAN H: --hspace dg0
+  PHEP TACH NANG LUONG: --split amor
+  DIEU KIEN NGAM: --grip clamp  (u_x = 0 tren ca hai canh)
+  NOTCH DOFS (nhan 0, cuc bo) = 0   --notch geom
+  damage threshold H_crit = 1.3500e+02 ; ft^2/(2E) = 2.9167e-05
+  RESUME: chay tiep tu buoc 538 (diem kiem buoc 537)
+  RESUME: giua buoc 538, chay tiep tu vong 191
+  step 538  u = 5.380e-03  F = 314.6601  d_tip = 1.000  a = 0.3809  H/Hc = 880678.19  stagg = 200  SNES=-5
+  step 539  u = 5.390e-03  F = 100.5228  d_tip = 1.000  a = 0.5770  H/Hc = 1083175.99  stagg = 200  SNES=-5
+  load has fallen below 25 % of peak -- stopping
+
+============================================================
+  model AT2   ell = 0.01 mm
+  PEAK LOAD = 703.7466 N/mm   at step 536 of 539
+  nominal peak stress = 703.7466 MPa   (f_t = 3.5 MPa)
+  expected for a half-ligament notch: 1.750 MPa
+  final load = 14.3 % of peak ; final d ahead of the tip = 1.000 ; crack extension = 0.5770 mm (57.7 ell)
+  fracture peak confirmed: load fell past 60 % and a crack ran
+  *** 504 of 539 steps had a failed damage solve
+  wrote loaddisp_L14C_dg0_k4.txt
+============================================================
+=== EXIT=0 2026-12-28T14:55:20Z
