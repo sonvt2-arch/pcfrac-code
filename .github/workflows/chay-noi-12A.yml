@@ -22,7 +22,7 @@ jobs:
       fail-fast: false
       max-parallel: 1
       matrix:
-        tag: [L14C_dg0_k4]
+        tag: [L14C_dg0_k4, L14C_cg1nmean_k4]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -38,6 +38,7 @@ jobs:
           pip install -q numpy
           D=ket-qua/2026-12-22-vong14-C; t=${{ matrix.tag }}
           python3 $D/duong_tam_ck.py truoc/ck_$t > $D/duong_tam_$t.txt; cat $D/duong_tam_$t.txt
+          python3 $D/duong_tam_ck.py truoc/ck_$t --tron > $D/duong_tam_${t}_tron.txt; cat $D/duong_tam_${t}_tron.txt
           python3 code/goc_tu_diem_kiem.py truoc/ck_$t --ell 0.01 --dmin 0.2 --x0 0.60 --ve > $D/goc_$t.txt 2>&1
           python3 $D/tu_diem_kiem.py truoc/ck_$t $D/loaddisp_$t.txt
           grep -E "DIEM KIEM|duong tam:|^     0\.0600" $D/goc_$t.txt
