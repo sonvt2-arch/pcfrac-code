@@ -14,6 +14,8 @@ Code, workflows and numerical logs accompanying a manuscript in preparation.
 - `.github/workflows/chay-noi.yml` + `.github/chay-noi.json` — long runs chained across
   6-hour jobs through checkpoints; logs are committed to `ket-qua/`.
 - `ket-qua/` — logs, load–displacement curves and angle measurements.
+- `v14/` — independent phase-field code, crack-tip problem, test of the transfer law, concrete
+  beams and figures (Sections S20, S27 and S28 of the Supplementary Material); see `v14/README.md`.
 - `docs/code-survey-links-L1-L35.md` — links L1 to L35 of the survey of public codes
   (Table S11, Section S12 of the Supplementary Material).
 
