@@ -113,6 +113,9 @@ p.add_argument("--surf-nr", dest="surf_nr", type=int, default=10,
                help="surfing: so buoc tang K tai xc = 0.5 truoc khi dich")
 p.add_argument("--ckpt", default=None,
                help="thu muc diem kiem; ghi trang thai sau moi buoc tai")
+p.add_argument("--ckpt-mid", dest="ckpt_mid", type=int, default=0,
+               help="N > 0: trong mot buoc, moi N vong staggered ghi diem kiem GIUA buoc "
+                    "(d, H, so vong) de --resume chay tiep dung vong do")
 p.add_argument("--resume", action="store_true",
                help="chay tiep tu diem kiem chung moi nhat (phai cung so nhan)")
 p.add_argument("--jitter", type=float, default=0.0,
@@ -1396,6 +1399,54 @@ def _ck_remap(z):
         pm = np.empty(len(i_n), dtype=np.int64); pm[i_n] = io
         out[ten] = pm
     return out
+# Diem kiem GIUA buoc (vong 14-C).  Trang thai giua hai vong staggered chi gom d va H:
+# u duoc giai lai tu d (KSP xuat phat tu 0), d_old duoc ghi de dau moi vong.
+def _ck_mid_path(slot):
+    return _os.path.join(_ck_dir, f"r{comm.rank}of{comm.size}_mid{slot}.npz")
+def _ck_mid_save(step, k):
+    f = _ck_mid_path((k // args.ckpt_mid) % 2)
+    tmp = f + ".tmp.npz"
+    np.savez(tmp, step=step, k=k, xyz=_ck_xyz(), u=u.x.array, d=d.x.array, H=H.x.array)
+    _os.replace(tmp, f)
+    comm.barrier()
+    # Chi de KIEM diem kiem: CKPT_MID_STOP="buoc:vong,..." thi dung ngay sau khi ghi.
+    if f"{step}:{k}" in _os.environ.get("CKPT_MID_STOP", "").split(","):
+        if comm.rank == 0:
+            print(f"  CKPT-MID-STOP buoc {step} vong {k}", flush=True)
+        comm.barrier()
+        raise SystemExit(75)
+def _ck_mid_load(step):
+    """So vong da xong cua buoc `step` (0 neu khong co), nap d, H, u."""
+    have = {}
+    for slot in (0, 1):
+        try:
+            with np.load(_ck_mid_path(slot)) as z:
+                if int(z["step"]) == step:
+                    have[int(z["k"])] = slot
+        except (OSError, KeyError, ValueError):
+            pass
+    ks = comm.allgather(sorted(have))
+    chung = set(ks[0]).intersection(*map(set, ks[1:]))
+    if not chung:
+        return 0
+    k = max(chung)
+    with np.load(_ck_mid_path(have[k])) as z:
+        same = np.array_equal(z["xyz"], _ck_xyz())
+        perm = None if same else _ck_remap(z)
+        if not comm.allreduce(1 if (same or perm is not None) else 0, op=MPI.MIN):
+            raise SystemExit("PHAN HOACH KHAC diem kiem giua buoc -- khong chay tiep")
+        for ten, fn in (("u", u), ("d", d), ("H", H)):
+            a = z[ten]
+            if perm is not None:
+                a = (a.reshape(-1, 2)[perm["u"]].ravel() if ten == "u"
+                     else a[perm[ten]])
+            fn.x.array[:] = a
+            fn.x.scatter_forward()
+    if comm.rank == 0:
+        print(f"  RESUME: giua buoc {step}, chay tiep tu vong {k + 1}", flush=True)
+    return k
+if args.ckpt_mid and (not _ck_dir or args.bo_giai != "staggered"):
+    raise SystemExit("--ckpt-mid can --ckpt va --bo-giai staggered")
 if args.resume:
     if not _ck_dir:
         raise SystemExit("--resume can --ckpt")
@@ -1733,7 +1784,8 @@ for step in range(start_step, args.steps + 1):
     if _DD is not None:
         _DD.truoc()
 
-    for k in range(args.maxstagg):                         # staggered loop
+    _k0 = _ck_mid_load(step) if (args.ckpt_mid and args.resume and step == start_step) else 0
+    for k in range(_k0, args.maxstagg):                    # staggered loop
         if args.bo_giai == "monolithic" and k == 0:        # vong 13-U
             _km, reason = _giai_dong_thoi()
             if reason > 0:
@@ -1790,6 +1842,8 @@ for step in range(start_step, args.steps + 1):
         dd = comm.allreduce(dd, op=MPI.MAX)
         if dd < 1e-6 and (args.stagtol is None or dd < args.stagtol):
             break
+        if args.ckpt_mid and (k + 1) % args.ckpt_mid == 0 and k + 1 < args.maxstagg:
+            _ck_mid_save(step, k + 1)
 
     if step in (1, 40):
         # Chi cong cac bac tu do THUOC SO HUU: mang cuc bo con chua o ghost,
