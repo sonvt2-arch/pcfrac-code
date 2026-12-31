@@ -12,7 +12,7 @@ plt.rcParams.update({"font.family": "Liberation Serif", "mathtext.fontset": "sti
     "legend.fontsize": 9, "axes.linewidth": .6, "xtick.major.width": .6, "ytick.major.width": .6, "xtick.major.size": 2.5, "ytick.major.size": 2.5, "lines.linewidth": 1.1, "pdf.fonttype": 42, "savefig.dpi": 600})
 INK = '#1a1a19'
 M = {'dg0': ('DG0', INK, 'o', '-'), 'quad': ('Quadrature points', '#7a7a78', 'D', '-'), 'l2': ('$L^2$ projection', '#c98500', 'v', (0, (5, 1.5))), 'nmean': ('Nodal mean', '#1c5cab', '^', (0, (1.2, 1.2))),
-     'nmax': ('Nodal maximum', '#c0392b', 's', '-'), 'avg': ('Area-weighted average', '#2e8b57', 'P', (0, (4, 1.2, 1, 1.2))), 'ow': ('Overwrite', '#7b3fa0', 'X', '-')}
+     'nmax': ('Nodal maximum', '#c0392b', 's', '-'), 'avg': ('Area-weighted average', '#2e8b57', 'P', (0, (4, 1.2, 1, 1.2))), 'ow': ('Overwrite', '#7b3fa0', 'X', (0, (8, 1.2, 1, 1.2)))}
 def luu(f, ten):
     f.canvas.draw(); c = [t.get_fontsize() for t in f.findobj(matplotlib.text.Text) if t.get_text().strip() and t.get_visible()]; assert min(c) == max(c) == 9, (ten, set(c))
     for e in ('pdf', 'png'): f.savefig(f'{O}/{ten}.{e}', bbox_inches='tight', pad_inches=.03, **({'dpi': 200} if e == 'png' else {}))
