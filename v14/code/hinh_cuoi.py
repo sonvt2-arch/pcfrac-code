@@ -79,36 +79,39 @@ def h7():
     f.legend(*ax[0].get_legend_handles_labels(), ncol=3, loc='lower center', frameon=False, handletextpad=.3); f.tight_layout(rect=(0, .08, 1, 1), w_pad=1.5); luu(f, 'Figure_convergence')
 
 def h8():
-    f, ax = plt.subplots(1, 3, figsize=(W, .48*W), gridspec_kw=dict(width_ratios=[1.3, 1, 1])); k = [r for r in rd('kappa.csv') if r['nu'] == '.3' and r['R'] == '2000']
+    B = '../../v15/B/ket_qua/'; rb = lambda t: list(__import__('csv').DictReader(open(B+t)))
+    f, ax = plt.subplots(1, 3, figsize=(W, .48*W), gridspec_kw=dict(width_ratios=[1.3, 1, 1])); k = [r for r in rd('kappa.csv') if r['nu'] == '.3' and r['R'] == '2000' and r['khe_hong'] == '0']
     for c in ('dg0', 'quad', 'l2', 'nmean', 'nmax'):
-        t, m, d, _ = M[c]
-        for kh in ('0', '1'):
-            z = sorted((1/float(r['ell_tren_h']), float(r['kappa'])**2) for r in k if r['cach'] == c and r['khe_hong'] == kh)
-            if len(z) > 1: ax[0].plot(*zip(*z), color=m, marker=d, ms=4, mfc=m if kh == '0' else 'white', ls='-' if kh == '0' else (0, (3, 1.5)), label=t if kh == '0' else None)
-    ax[0].set_xscale('log', base=2); ax[0].set_xticks([.0625, .125, .25, .5]); ax[0].set_xticklabels(['1/16', '1/8', '1/4', '1/2']); ax[0].minorticks_off(); ax[0].axhline(1, color='.45', lw=.8, ls=':', zorder=1); ax[0].set_xlabel(r'$h/\ell$'); ax[0].set_ylabel(r'Apparent toughness $\kappa^2$'); nhan(ax[0], '(a)')
+        t, m, d, _ = M[c]; z = sorted((1/float(r['ell_tren_h']), float(r['kappa'])**2) for r in k if r['cach'] == c); ax[0].plot(*zip(*z), color=m, marker=d, ms=4, label=t)
+        if c in ('dg0', 'nmax'): z = sorted((1/float(r['ell_tren_h']), float(r['kappa2'])) for r in rb('doi_chieu_B3.csv') if r['cach'] == c); ax[0].plot(*zip(*z), color=m, marker=d, ms=4, mfc='white', ls=(0, (3, 1.5)))
+    ax[0].set_xscale('log', base=2); ax[0].set_xticks([2.**-i for i in range(5, 0, -1)]); ax[0].set_xticklabels(['1/32', '1/16', '1/8', '1/4', '1/2']); ax[0].minorticks_off(); ax[0].axhline(1, color='.45', lw=.8, ls=':', zorder=1); ax[0].set_xlabel(r'$h/\ell$'); ax[0].set_ylabel(r'Apparent toughness $\kappa^2$'); nhan(ax[0], '(a)')
     for a, n, l in ((ax[1], '2', '(b)'), (ax[2], '4', '(c)')):
         x = np.linspace(0, .1, 50)
         for c in ('dg0', 'nmean', 'nmax'):
             t, m, d, _ = M[c]; kp, cc = KA[n, c]; a.plot(x, kp/np.sqrt(1+cc*x), color=m, zorder=2)
-            q = [(float(r['ell_dlnG_da']), float(r['ty_so'])) for r in rd('tap_kiem.csv') if r['ell_tren_h'] == n and r['cach'] == c]; a.plot(*zip(*[z for z in q if z[0] <= .1]), d, color=m, ms=4.5, mfc='white', mew=1, zorder=3)
+            q = [(float(r['ell_dlnG_da']), float(r['ty_so'])) for r in rd('tap_kiem.csv') if r['ell_tren_h'] == n and r['cach'] == c and float(r['ell_dlnG_da']) <= .1]; a.plot(*zip(*q), d, color=m, ms=4.5, mfc='white', mew=1, zorder=3)
+            q = [(float(r['x']), float(r['F_so_tren_FG'])) for r in rb('doi_chieu_B2.csv') if r['ell_tren_h'] == n and r['cach'] == c and r['ca'][0] == 'N']; a.plot(*zip(*q), d, color=m, ms=3.2, zorder=3)
         a.set_xlim(0, .1); a.set_ylim(.85, 1.3); a.set_xticks([0, .05, .1]); a.set_xticklabels(['0', '0.05', '0.1']); a.set_xlabel(r'$\ell\,\mathrm{d}\ln G/\mathrm{d}a$'); nhan(a, f'{l} $h/\\ell$ = 1/{n}')
     ax[1].set_ylabel(r'$F_\mathrm{max}/F_\mathrm{G}$'); ax[2].set_yticklabels([])
     for a in ax: [a.spines[s].set_visible(False) for s in ('top', 'right')]
     f.legend(*ax[0].get_legend_handles_labels(), ncol=3, loc='lower center', frameon=False, columnspacing=1.4); f.tight_layout(rect=(0, .16, 1, 1), w_pad=.8); luu(f, 'Figure_transfer')
 
 def h9():
-    g = {}; [g.setdefault((r['khe'], r['D_danh_dinh']), []).append(float(r['F_tren_b_N_mm'])) for r in rd('gregoire_do.csv')]; C = rd('doi_chieu_C.csv'); mu = {(r['cach'], r['ten']): float(r['F_max']) for r in rd('gregoire_du_bao_mu.csv')}
-    f, ax = plt.subplots(1, 2, figsize=(W, .47*W), sharey=True); Ds = ['50', '100', '200', '400']
-    for a, al, l in zip(ax, ('0.5', '0.2'), 'ab'):
-        a.axhline(1, color='.45', lw=.6, zorder=1)
-        for i, D in enumerate(Ds):
-            v = g[al, D]; tb = np.mean(v); a.add_patch(Rectangle((i-.32, min(v)/tb), .64, (max(v)-min(v))/tb, fc='#d9d8d3', ec='none', zorder=0))
-            for c, dx in (('dg0', -.14), ('nmax', .14)):
-                _, m, mk, _ = M[c]; a.plot(i+dx, mu[c, f'G{D}_{al}_n4']/tb, mk, color=m, ms=5); a.plot(i+dx, next(float(r['F_so_N_mm']) for r in C if (r['cach'], r['D'], r['khe']) == (c, D, al))/tb, mk, mfc='white', mec=m, mew=1, ms=5)
-        a.set_xticks(range(4)); a.set_xticklabels(Ds); a.set_xlim(-.5, 3.5); a.set_ylim(0, 4); a.set_xlabel(r'Beam depth $D_\mathrm{b}$ (mm)'); nhan(a, f'({l}) notch {al}$D_\\mathrm{{b}}$')
+    """Sai lech tai sau khi khop hai hang so; chi can cot lech_% (khong dung so do cua Hoover)."""
+    f, ax = plt.subplots(1, 2, figsize=(W, .47*W), sharey=True)
+    for a, tep, al, l in ((ax[0], 'b6_E1.csv', 'khe', 'a'), (ax[1], 'b6_E2.csv', 'alpha', 'b')):
+        r = list(__import__('csv').DictReader(open('../../v15/B/ket_qua/'+tep))); nh = sorted({float(z[al]) for z in r}, reverse=True); x0 = 0; tk = []
+        a.axhspan(-15, 15, color='#e9e8e4', lw=0, zorder=0); a.axhline(0, color='.45', lw=.6, zorder=1)
+        for q in nh:
+            Ds = sorted({float(z['D']) for z in r if float(z[al]) == q}); tk.append((x0+(len(Ds)-1)/2, f'{q:g}'))
+            for c, dx in (('dg0', -.15), ('nmax', .15)):
+                z = {float(y['D']): y for y in r if y['cach'] == c and float(y[al]) == q}; _, m, mk, _ = M[c]; khop = z[Ds[0]]['vai_tro'] == 'khop'
+                a.plot([x0+i+dx for i in range(len(Ds))], [float(z[D]['lech_%']) for D in Ds], mk, ls='-', lw=.8, color=m, mfc='white' if khop else m, ms=4.5)
+            x0 += len(Ds)+1
+        a.set_xticks([t[0] for t in tk]); a.set_xticklabels([t[1] for t in tk]); a.set_xlabel('Notch depth / beam depth'); nhan(a, f'({l})'); a.set_ylim(-45, 45)
         for s in ('top', 'right'): a.spines[s].set_visible(False)
-    ax[0].set_ylabel('Computed / measured load'); L = lambda c, r: Line2D([], [], ls='', marker=M[c][2], mfc=M[c][1] if r else 'white', mec=M[c][1], ms=5)
-    f.legend([L('dg0', 1), L('dg0', 0), L('nmax', 1), L('nmax', 0), Rectangle((0, 0), 1, 1, fc='#d9d8d3')], ['DG0, blind', 'DG0, calibrated', 'Nodal maximum, blind', 'Nodal maximum, calibrated', 'Range of tests'], ncol=3, loc='lower center', frameon=False, columnspacing=1.4, handletextpad=.4)
+    ax[0].set_ylabel('Load error (%)'); L = lambda c, r: Line2D([], [], ls='', marker=M[c][2], mfc=M[c][1] if r else 'white', mec=M[c][1], ms=5)
+    f.legend([L('dg0', 0), L('dg0', 1), L('nmax', 0), L('nmax', 1)], ['DG0, fitted', 'DG0, predicted', 'Nodal maximum, fitted', 'Nodal maximum, predicted'], ncol=2, loc='lower center', frameon=False, columnspacing=1.4, handletextpad=.4)
     f.tight_layout(rect=(0, .16, 1, 1), w_pad=1); luu(f, 'Figure_beams')
 if __name__ == '__main__':
     for h in (h1, h2, h3, h7, h8, h9): h()

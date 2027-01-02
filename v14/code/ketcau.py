@@ -13,6 +13,8 @@ def dung_mo_hinh(hh, W, a, H, h, L, E, nu, Gc, ell, cach, plane, hong=False):
     if hh == 'tpb': mask = lambda c: ~((np.hypot(c[:, 0] - W, c[:, 1]) < .15 * W) | (np.hypot(c[:, 0], c[:, 1] - H) < .15 * W))
     elif hh == 'ct': mask = lambda c: ~(np.hypot(c[:, 0] - .2 * W, c[:, 1] - .3 * W) < .15 * W)
     else: mask = lambda c: c[:, 1] < .8 * H
+    if hh == 'ct':      # duong luoi di qua dung diem dat luc; neu khong do mem nhay theo nut gan nhat khi a doi (sua 01/01/2027)
+        X[np.argmin(abs(X - .2 * W))] = .2 * W; Y[np.argmin(abs(Y - .3 * W))] = .3 * W
     s = PF(X, Y, a, E, nu, Gc, ell, cach, plane=plane, khe_hong=hong, mask=mask)
     x, y = s.xy.T; e = 1e-9 * W; f = np.zeros(2 * s.nn, bool); v = np.zeros(2 * s.nn); g = np.zeros(2 * s.nn)
     f[1::2] = s.lk
